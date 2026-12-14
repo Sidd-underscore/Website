@@ -1,4 +1,5 @@
-<img width="960" height="540" alt="sidd workmark" src="https://github.com/user-attachments/assets/1052240b-b171-478d-a74e-0181694d14d2" />
+<img width="1200" height="630" alt="sidd.studio" src="https://github.com/user-attachments/assets/fb71a0a8-36e4-4388-952f-5d74bd277034" />
+
 
 This repo stores the code for my personal website, [sidd.studio](https://sidd.studio). Feel free to browse through the files if you are looking to mimic (or ~~steal~~ borrow) any components in my website! I love open source, and how it allows people to build better, together.
 
