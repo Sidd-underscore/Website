@@ -29,7 +29,12 @@ function FileView({ folder, item }) {
       <h3 className="text-title leading-tight font-bold">{item.title}</h3>
 
       {item.image ? (
-        <Photo src={item.image} alt="" sizes="(min-width: 64rem) 30vw, 100vw" />
+        <Photo
+          src={item.image}
+          alt=""
+          sizes="(min-width: 64rem) 30vw, 100vw"
+          eager
+        />
       ) : null}
       <p className={cn("pixel uppercase", textColour(folder.color))}>
         {item.meta}
@@ -57,7 +62,6 @@ function FileView({ folder, item }) {
   );
 }
 
-/** One file in the folder: its thumbnail and its name, highlighted when selected. */
 function FileTile({ item, color, selected, focusable, onSelect, onOpen, id }) {
   return (
     <li
@@ -111,7 +115,6 @@ export function Explorer({ folders }) {
   const [folderId, setFolderId] = useState(folders[0].id);
   const [selectedKey, setSelectedKey] = useState(null);
 
-  // A file is always selected: the one picked, or else the folder's first.
   const folder = folders.find((entry) => entry.id === folderId);
   const items = folder.items;
   const index = Math.max(
@@ -126,13 +129,11 @@ export function Explorer({ folders }) {
     setSelectedKey(null);
   }
 
-  /** Picking a file from the address box opens its folder on it. */
   function jumpTo(nextFolder, nextKey) {
     setFolderId(nextFolder);
     setSelectedKey(nextKey);
   }
 
-  /** Go: open the file, or the whole section when the file has no page. */
   function go() {
     if (item.href) open(item);
     else router.push(folder.href);
@@ -209,7 +210,7 @@ export function Explorer({ folders }) {
               aria-controls={`${id}-panel`}
               tabIndex={current ? 0 : -1}
               onClick={() => openFolder(entry.id)}
-              className="win-button flex items-center gap-x-[0.6ch] px-[1ch] py-[3px] uppercase"
+              className="win-button flex items-center gap-x-[0.6ch] px-[1ch] py-1 uppercase"
             >
               <span className="flex items-center gap-x-[0.6ch]">
                 <FileIcon kind="folder" color={entry.color} />
@@ -222,8 +223,7 @@ export function Explorer({ folders }) {
       </div>
       <div className="flex min-w-[16rem] flex-1 items-center gap-x-[1ch] pl-[0.5ch]">
         <span id={`${id}-address`}>Address</span>
-        {/* Windows 98's address box, as the site's drop-down: every file in
-            every folder, so any of them is one pick away, and Go opens it. */}
+
         <DropMenu
           label="Address"
           className="flex min-w-0 flex-1"
@@ -249,36 +249,34 @@ export function Explorer({ folders }) {
           }
           menuClassName="min-w-full"
         >
-          {({ close }) =>
-            folders.map((entry) => (
-              <MenuGroup
-                key={entry.id}
-                label={`C:\\Sidd\\${entry.name}\\`}
-                icon={<FileIcon kind="folder" color={entry.color} />}
-              >
-                {entry.items.map((file) => (
-                  <MenuItem
-                    key={file.key}
-                    role="menuitemradio"
-                    checked={entry.id === folder.id && file.key === item.key}
-                    detail={file.href ? opensAt(file) : null}
-                    onSelect={() => {
-                      jumpTo(entry.id, file.key);
-                      close(true);
-                    }}
-                  >
-                    {file.title}
-                  </MenuItem>
-                ))}
-              </MenuGroup>
-            ))
-          }
+          {folders.map((entry) => (
+            <MenuGroup
+              key={entry.id}
+              label={`C:\\Sidd\\${entry.name}\\`}
+              icon={<FileIcon kind="folder" color={entry.color} />}
+            >
+              {entry.items.map((file) => (
+                <MenuItem
+                  key={file.key}
+                  role="menuitemradio"
+                  checked={entry.id === folder.id && file.key === item.key}
+                  detail={file.href ? opensAt(file) : null}
+                  closes
+                  onSelect={() => jumpTo(entry.id, file.key)}
+                >
+                  {file.title}
+                </MenuItem>
+              ))}
+            </MenuGroup>
+          ))}
         </DropMenu>
         <button
           type="button"
           onClick={go}
-          title={item.href ? `Open ${item.title}` : `Open all of ${folder.name}`}
-          className="win-button flex items-center gap-x-[0.5ch] px-[1ch] py-[3px] uppercase"
+          title={
+            item.href ? `Open ${item.title}` : `Open all of ${folder.name}`
+          }
+          className="win-button flex items-center gap-x-[0.5ch] px-[1ch] py-1 uppercase"
         >
           <span className="flex items-center gap-x-[0.5ch]">
             Go
@@ -313,11 +311,8 @@ export function Explorer({ folders }) {
           ref={viewRef}
           className="lg:border-line scroll-mt-24 lg:border-r lg:pr-8"
         >
-          {/* Keyed so a new file never shows the last one's picture while
-              its own loads. */}
           <FileView key={item.key} folder={folder} item={item} />
         </div>
-        {/* The files, then Sidd's helper in the corner below them. */}
         <div className="flex min-w-0 flex-col gap-y-8">
           <ul
             ref={listRef}

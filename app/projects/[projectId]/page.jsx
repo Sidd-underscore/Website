@@ -36,7 +36,9 @@ export default async function ProjectPage(props) {
   if (!project) notFound();
 
   const number = projectNumber(project);
-  const technologies = (project.technologies ?? []).map((technology) => technology.name);
+  const technologies = (project.technologies ?? []).map(
+    (technology) => technology.name,
+  );
 
   return (
     <Frame className="flex flex-col gap-y-12 pt-8">
@@ -47,13 +49,17 @@ export default async function ProjectPage(props) {
           <p className="text-title leading-snug font-medium">
             {project.description.trim()}
           </p>
-          <dl className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 gap-y-2 border-y border-line py-4">
-            <dt className="text-sm font-bold text-mute">Type</dt>
-            <dd className="pixel text-paper uppercase">{project.type.join(", ")}</dd>
+          <dl className="border-line grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 gap-y-2 border-y py-4">
+            <dt className="text-mute text-sm font-bold">Type</dt>
+            <dd className="pixel text-paper uppercase">
+              {project.type.join(", ")}
+            </dd>
             {technologies.length > 0 ? (
               <>
-                <dt className="text-sm font-bold text-mute">Built with</dt>
-                <dd className="pixel text-green uppercase">{technologies.join(", ")}</dd>
+                <dt className="text-mute text-sm font-bold">Built with</dt>
+                <dd className="pixel text-green uppercase">
+                  {technologies.join(", ")}
+                </dd>
               </>
             ) : null}
           </dl>
@@ -79,7 +85,7 @@ export default async function ProjectPage(props) {
             name={project.name}
             ratio="4 / 3"
             sizes="(min-width: 64rem) 45vw, 100vw"
-            priority
+            eager
           />
         ) : null}
       </div>

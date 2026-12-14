@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { useReducedMotion } from "@/components/site/state";
 import { blockColour } from "@/components/site/text";
@@ -8,12 +8,11 @@ import { PixelIcon } from "@/components/ui/pixel-icon";
 
 /*
   Things that flip on their own: the Lights renders. A bar fills while a
-  render is up, and when it fills the next one
-  comes up. They stop with their own PAUSE key, while the
-  pointer or keyboard focus is inside, off screen, and for reduced motion.
+  render is up, and when it fills the next one comes up. They stop with
+  their own PAUSE key, while the pointer or keyboard focus is inside, off
+  screen, and for reduced motion.
 */
 
-/** Whether an element is on screen. */
 function useOnScreen(ref) {
   const [onScreen, setOnScreen] = useState(false);
   useEffect(() => {
@@ -34,11 +33,9 @@ function useOnScreen(ref) {
  */
 export function useAutoFlip(count, rootRef) {
   const [index, setIndex] = useState(0);
-  const [held, setHeld] = useState(false);
+  const [holding, setHolding] = useState(false);
   const [paused, setPaused] = useState(false);
   const onScreen = useOnScreen(rootRef);
-
-  const holding = held;
   const running = count > 1 && !holding && !paused && onScreen;
 
   return {
@@ -47,7 +44,7 @@ export function useAutoFlip(count, rootRef) {
     running,
     setIndex,
     step: (delta) => setIndex((value) => (value + delta + count) % count),
-    toggle: () => setHeld((value) => !value),
+    toggle: () => setHolding((value) => !value),
     // Spread on the carousel's root element.
     pauseProps: {
       onPointerEnter: () => setPaused(true),
@@ -60,20 +57,50 @@ export function useAutoFlip(count, rootRef) {
   };
 }
 
+// A block and the gap after it, and the bevel plus air round the blocks.
+// These mirror .win-progress in globals.css.
+const BLOCK_STEP = 10;
+const BLOCK_GAP = 2;
+const WELL_INSET = 4;
+
+/** How many whole blocks fit across the well, kept up to date on resize. */
+function useBlockCount(ref) {
+  const [count, setCount] = useState(0);
+  useLayoutEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    const measure = () => {
+      const inner = element.clientWidth - 2 * WELL_INSET;
+      setCount(Math.max(1, Math.floor((inner + BLOCK_GAP) / BLOCK_STEP)));
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [ref]);
+  return count;
+}
+
 /**
- * The bar that fills while a page is up. Key it by page so it starts over;
- * it calls `onDone` when it fills. With reduced motion it stays empty and
- * nothing flips.
+ * The bar that fills while a page is up: a Windows 98 progress bar, a sunken
+ * well that fills a block at a time. Key it by page so it starts over; it
+ * calls `onDone` when the last block lands. With reduced motion it stays
+ * empty and nothing flips.
  */
 export function FlipProgress({ running, duration, onDone, color = "paper", className }) {
   const reducedMotion = useReducedMotion();
+  const wellRef = useRef(null);
+  const blocks = useBlockCount(wellRef);
   return (
-    <div aria-hidden="true" className={cn("h-[2px] bg-line", className)}>
-      {reducedMotion ? null : (
+    <div ref={wellRef} aria-hidden="true" className={cn("win-progress", className)}>
+      {reducedMotion || !blocks ? null : (
         <div
-          className={cn("flip-progress h-full", blockColour(color))}
+          className={cn("win-progress-fill", blockColour(color))}
           style={{
             "--flip": `${duration}ms`,
+            "--blocks": blocks,
+            // One step per block, starting empty and ending full.
+            animationTimingFunction: `steps(${blocks + 1}, jump-none)`,
             animationPlayState: running ? "running" : "paused",
           }}
           onAnimationEnd={onDone}

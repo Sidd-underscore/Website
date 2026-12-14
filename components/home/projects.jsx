@@ -1,19 +1,14 @@
 import { projects } from "@/data/projects";
 import { projectNumber } from "@/lib/pages";
-import { formatArrayIntoSentence } from "@/lib/utils";
+import { titleList } from "@/lib/utils";
 import { ProjectDirectory } from "@/components/home/project-directory";
 
 const PHOTO_TYPES = ["technical theatre", "video", "lighting"];
 
-/** Software projects show a screenshot; stage work shows a photograph. */
 export function isScreenshot(project) {
   return !project.type.some((type) => PHOTO_TYPES.includes(type));
 }
 
-/*
-  P500 PROJECTS. The server reads the data and hands the list only what it
-  shows, so the long write-ups never ship to the browser for a listing.
-*/
 export function Projects({
   className,
   defaultProjectTypes,
@@ -45,19 +40,14 @@ export function Projects({
     }));
 
   const types = defaultProjectTypes ?? [];
-  const prefix = formatArrayIntoSentence(
-    types,
-    ", ",
-    types.length === 2 ? " and " : ", and ",
-    true,
-  );
+  const prefix = titleList(types);
 
   return (
     <ProjectDirectory
       items={items}
       title={title ?? `${prefix ? prefix + " " : ""}Projects`}
       intro={intro}
-      defaultTypes={defaultProjectTypes ?? []}
+      defaultTypes={types}
       defaultTech={(defaultTechnologies ?? []).map((technology) => technology.name)}
       headingLevel={headingLevel}
       className={className}

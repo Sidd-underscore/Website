@@ -1,11 +1,8 @@
 import { work } from "@/data/work";
 import { workNumber } from "@/lib/pages";
-import { formatArrayIntoSentence } from "@/lib/utils";
+import { titleList } from "@/lib/utils";
 import { WorkListings } from "@/components/home/work-listings";
 
-/*
-  P600 WORK
-*/
 export function Work({
   className,
   defaultWorkTypes,
@@ -27,19 +24,14 @@ export function Work({
     }));
 
   const types = defaultWorkTypes ?? [];
-  const prefix = formatArrayIntoSentence(
-    types,
-    ", ",
-    types.length === 2 ? " and " : ", and ",
-    true,
-  );
+  const prefix = titleList(types);
 
   return (
     <WorkListings
       items={items}
       title={title ?? `${prefix ? prefix + " " : ""}Work`}
       intro={intro}
-      defaultTypes={defaultWorkTypes ?? []}
+      defaultTypes={types}
       headingLevel={headingLevel}
       className={className}
     />

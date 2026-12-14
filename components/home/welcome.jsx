@@ -4,19 +4,12 @@ import { PageRow, SectionTitle } from "@/components/site/text";
 import { WinFrame } from "@/components/ui/win-frame";
 import { Sprite } from "@/components/ui/sprite";
 
-/*
-  The top of the index as Windows 98's Welcome screen: one window with the
-  wordmark and the lede on its black screen, beside the index of every page.
-  The status bar counts the pages the way Explorer counts objects.
-*/
-
 export function Welcome() {
   const pages = FIXED_PAGES.filter((page) => page.number !== 100);
 
   return (
     <WinFrame
       as="section"
-      title="SIDD.STUDIO"
       icon={<Sprite name="site-icon" width="16px" height="16px" className="shrink-0" />}
       status={[`${pages.length} object(s)`, "P100"]}
       bodyClassName="win-screen"
@@ -43,7 +36,6 @@ export function Welcome() {
                   label={page.title.toUpperCase()}
                   number={page.number}
                   color={page.color}
-                  external={page.external}
                   className="py-[0.15em]"
                 />
               </li>

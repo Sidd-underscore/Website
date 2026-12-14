@@ -1,4 +1,4 @@
-import { SITE } from "@/lib/agent-content.mjs";
+import { SITE } from "@/data/site.mjs";
 
 export default function robots() {
   return {

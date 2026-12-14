@@ -2,12 +2,12 @@ import { FilmPage } from "@/components/film/p400";
 import { Projects } from "@/components/home/projects";
 import { Work } from "@/components/home/work";
 import { Frame, PageTitle } from "@/components/site/text";
-import {Link} from "@/components/ui/link"
+import { Link } from "@/components/ui/link";
 
 export const metadata = {
   title: "Film",
   description:
-    "Projections for Lincoln High's Amélie, church livestreams and lightshow renders: Sidd's film and video work.",
+    "Sidd's film and video work: Hole in the Sock Films production company, projections for Lincoln High School's Amélie, church livestreams and lightshow renders.",
 };
 
 export default function FilmRoute() {

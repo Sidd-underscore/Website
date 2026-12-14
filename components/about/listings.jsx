@@ -5,23 +5,14 @@ import { useId, useState } from "react";
 import { cn } from "@/lib/utils";
 import { FilterKey } from "@/components/site/filters";
 
-/*
-  The timeline: everything Sidd has done, newest first, in ruled rows and
-  filterable by type (code, lights, film). The entries live in data/about.js;
-  the About page resolves their links and hands them in.
-*/
-
 const TYPES = {
   CODE: { text: "text-green", color: "green" },
   LIGHTS: { text: "text-yellow", color: "yellow" },
   FILM: { text: "text-magenta", color: "magenta" },
 };
 
-
 const FILTERS = ["ALL", "CODE", "LIGHTS", "FILM"];
 
-// WHEN and TYPE stack in one column on phones and sit side by side from
-// md up; the entry takes the rest, and its page number closes the row.
 const GRID =
   "grid grid-cols-[4.5rem_minmax(0,1fr)_auto] gap-x-4 md:grid-cols-[4rem_5.5rem_minmax(0,1fr)_auto]";
 
@@ -34,11 +25,13 @@ function ListingLine({ item }) {
         <span className={type.text}>{item.type}</span>
       </span>
       <span className="min-w-0">
-        <span className="block font-bold text-paper decoration-1 underline-offset-[0.2em] group-hover:underline">
+        <span className="text-paper block font-bold decoration-1 underline-offset-[0.2em] group-hover:underline">
           {item.title}
         </span>
       </span>
-      <span className="pixel text-right text-mute">{item.page ? `P${item.page}` : ""}</span>
+      <span className="pixel text-mute text-right">
+        {item.page ? `P${item.page}` : ""}
+      </span>
     </>
   );
 
@@ -46,7 +39,10 @@ function ListingLine({ item }) {
 
   if (!item.href) return <div className={grid}>{body}</div>;
   return (
-    <NextLink href={item.href} className={cn(grid, "group hover:bg-paper/5 focus-visible:bg-paper/5")}>
+    <NextLink
+      href={item.href}
+      className={cn(grid, "group hover:bg-paper/5 focus-visible:bg-paper/5")}
+    >
       {body}
     </NextLink>
   );
@@ -56,14 +52,12 @@ export function Listings({ items }) {
   const id = useId();
   const [filter, setFilter] = useState("ALL");
   const shown =
-    filter === "ALL"
-      ? items
-      : items.filter((item) => item.type === filter);
+    filter === "ALL" ? items : items.filter((item) => item.type === filter);
 
   return (
     <div className="flex flex-col gap-y-4">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-        <span id={id} className="text-sm font-bold text-mute">
+        <span id={id} className="text-mute text-sm font-bold">
           Type
         </span>
         <div role="group" aria-labelledby={id} className="flex flex-wrap gap-2">
@@ -78,12 +72,15 @@ export function Listings({ items }) {
             </FilterKey>
           ))}
         </div>
-        <p className="text-sm text-mute sm:ml-auto" aria-live="polite">
+        <p className="text-mute text-sm sm:ml-auto" aria-live="polite">
           Showing {shown.length} of {items.length}
         </p>
       </div>
       <div>
-        <div className={cn(GRID, "pixel border-b border-edge pb-1 text-mute")} aria-hidden="true">
+        <div
+          className={cn(GRID, "pixel border-edge text-mute border-b pb-1")}
+          aria-hidden="true"
+        >
           <span className="flex flex-col md:contents">
             <span>WHEN</span>
             <span className="hidden md:block">TYPE</span>
@@ -102,3 +99,5 @@ export function Listings({ items }) {
     </div>
   );
 }
+
+// will anybody ever ever read this? I don't know. But if you do,

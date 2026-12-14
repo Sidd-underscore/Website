@@ -1,8 +1,3 @@
-/*
-  Hole in the Sock Films (films.sidd.studio): media by Sidd and Sammy.
-  Its first release is Chicago, filmed live at Lincoln High School.
-*/
-
 export const HOLE_IN_THE_SOCK_URL = "https://films.sidd.studio";
 
 export const CHICAGO = {
@@ -18,7 +13,7 @@ export const CHICAGO = {
     url: "https://www.dropbox.com/scl/fi/y9wa95e4g586mmayrngeu/CHICAGO-LIVE-AT-LINCOLN-HIGH-SCHOOL.mp4?rlkey=zkrz0vlmn9880mwotbu01t4ou&st=evxql69y&dl=0",
     size: "46.41 GB",
   },
-  // The full show and the trailer, then every number as its own clip.
+
   films: [
     { id: "ccI1HCREFGM", title: "Full movie" },
     { id: "NistXwABV9c", title: "Trailer" },

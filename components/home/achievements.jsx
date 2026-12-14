@@ -1,11 +1,6 @@
 import { achievements } from "@/data/achievements";
 import { ResultsBoard } from "@/components/home/results-board";
 
-/**
- * The most recent year an entry mentions, in its date or its scores, so
- * "2024 - Present" with a 2025 score sorts as 2025. Free-text dates
- * ("March 9th, 2024") only need their years read.
- */
 function latestYear(achievement) {
   const dates = [
     achievement.date,
@@ -15,9 +10,6 @@ function latestYear(achievement) {
   return Math.max(0, ...years.map(Number));
 }
 
-/*
-  P700 ACHIEVEMENTS, newest first. Same-year entries keep their data order.
-*/
 export function Achievements({
   className,
   defaultAchievementTypes,

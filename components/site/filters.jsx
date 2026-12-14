@@ -14,14 +14,12 @@ const ACTIVE = {
   accent: "border-accent bg-accent text-ink",
 };
 
-/** Toggles a value in or out of a list. */
 function toggleIn(list, value) {
   return list.includes(value)
     ? list.filter((item) => item !== value)
     : [...list, value];
 }
 
-/** One filter key: outlined when off, filled with a tick when on. */
 export function FilterKey({ pressed, color = "accent", onClick, children }) {
   return (
     <button
@@ -39,6 +37,16 @@ export function FilterKey({ pressed, color = "accent", onClick, children }) {
       {children}
     </button>
   );
+}
+
+/** Every value under `key` (an array field), in the order they first appear. */
+export function allValues(items, key) {
+  return [...new Set(items.flatMap((item) => item[key]))];
+}
+
+/** Whether an item's values pass a filter: nothing picked, or any of them picked. */
+export function passes(values, selected) {
+  return selected.length === 0 || values.some((value) => selected.includes(value));
 }
 
 /** How many items carry each value under `key` (an array field). */
@@ -80,34 +88,25 @@ function FilterMenu({ label, values, selected, counts, onChange }) {
         </>
       )}
     >
-      {({ close }) => (
+      {values.map((value) => (
+        <MenuItem
+          key={value}
+          role="menuitemcheckbox"
+          checked={selected.includes(value)}
+          detail={counts?.[value]}
+          onSelect={() => onChange(toggleIn(selected, value))}
+        >
+          {value}
+        </MenuItem>
+      ))}
+      {on ? (
         <>
-          {values.map((value) => (
-            <MenuItem
-              key={value}
-              role="menuitemcheckbox"
-              checked={selected.includes(value)}
-              detail={counts?.[value]}
-              onSelect={() => onChange(toggleIn(selected, value))}
-            >
-              {value}
-            </MenuItem>
-          ))}
-          {on ? (
-            <>
-              <MenuSeparator />
-              <MenuItem
-                onSelect={() => {
-                  onChange([]);
-                  close(true);
-                }}
-              >
-                Clear {label.toLowerCase()}
-              </MenuItem>
-            </>
-          ) : null}
+          <MenuSeparator />
+          <MenuItem closes onSelect={() => onChange([])}>
+            Clear {label.toLowerCase()}
+          </MenuItem>
         </>
-      )}
+      ) : null}
     </DropMenu>
   );
 }

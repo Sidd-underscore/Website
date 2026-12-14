@@ -1,13 +1,6 @@
 import { Searching } from "@/components/site/searching";
 import { StatusDirectory, StatusScreen } from "@/components/site/status";
-import { numberedWork } from "@/lib/pages";
-
-const workPages = numberedWork.map(({ workItem, number }) => ({
-  number,
-  path: "/work/" + workItem.id,
-  title: workItem.name,
-  color: "paper",
-}));
+import { workPages } from "@/lib/pages";
 
 export default function WorkNotFound() {
   return (

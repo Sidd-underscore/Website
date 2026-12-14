@@ -7,10 +7,6 @@ function pad(value) {
   return String(value).padStart(2, "0");
 }
 
-/**
- * A strip of screenshots that scrolls sideways. PREV and NEXT cut straight to
- * the next picture: no easing, like everything else on the service.
- */
 export function PhotoGallery({ photos }) {
   const strip = useRef(null);
   const [index, setIndex] = useState(0);

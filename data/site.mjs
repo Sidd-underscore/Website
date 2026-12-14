@@ -1,9 +1,3 @@
-/*
-  Who runs the site and how to reach him, in one place: the footer, Say hi,
-  About, the Lights page, the JSON-LD and the agent files all read from here.
-  It imports nothing, so the Edge runtime and plain Node can load it too.
-*/
-
 export const SITE = {
   name: "Sidd",
   url: "https://sidd.studio",

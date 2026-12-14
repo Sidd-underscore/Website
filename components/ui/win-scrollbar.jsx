@@ -9,26 +9,11 @@ import {
 } from "react";
 import { cn } from "@/lib/utils";
 
-/*
-  A Windows 98 scrollbar drawn in HTML, for browsers that won't draw the CSS
-  one (Firefox, whose own bar is a thin line that fades away). The
-  ScrollbarScript in app/layout.jsx marks <html> with .drawn-scrollbars where it is
-  needed; everywhere else the CSS ::-webkit-scrollbar does the job and these
-  stay switched off.
+const KEY = 16;
+const LINE = 40;
+const DELAY = 300;
+const REPEAT = 50;
 
-  The element still scrolls natively, with its own bar hidden: this only
-  mirrors the scroll position and drives it with the arrow keys, the track
-  and the thumb, as Windows 98 did.
-*/
-
-const KEY = 16; // the arrow keys are square, and the thumb never smaller
-const LINE = 40; // one arrow press, in px
-const DELAY = 300; // ms before a held key starts repeating
-const REPEAT = 50; // ms between repeats
-
-// Marks <html> where the bars have to be drawn. The "win98-scrollbars" key set
-// to "draw" forces them on in any browser, for testing them in Chrome. It uses
-// only browser globals, because it also runs as an inline script.
 function markDrawnScrollbars() {
   try {
     if (
@@ -44,15 +29,7 @@ const SCROLLBAR_SCRIPT = `(${markDrawnScrollbars.toString()})()`;
 
 const noSubscribe = () => () => {};
 
-/**
- * Runs `markDrawnScrollbars` before anything paints. In the server HTML that
- * is an inline <script>. When React builds the layout in the browser instead
- * (the error and not-found screens do), a <script> would never run, so the
- * check runs in a layout effect and no script is rendered.
- */
 export function ScrollbarScript() {
-  // The server snapshot (true) is used for SSR and for hydration, so the
-  // inline script hydrates in place; a fresh client render reads false.
   const fromServer = useSyncExternalStore(
     noSubscribe,
     () => false,
@@ -83,9 +60,6 @@ function drawn() {
  * @param {string} [props.className]
  */
 export function ScrollBar({ axis = "y", page = false, target, className }) {
-  // The page's bar is in the server HTML, so it is there from the first paint
-  // (CSS hides it where it isn't needed). An element's bar waits for the
-  // browser check.
   const [on, setOn] = useState(page);
   const barRef = useRef(null);
   const trackRef = useRef(null);
@@ -137,8 +111,6 @@ export function ScrollBar({ axis = "y", page = false, target, className }) {
       const scrollable = max() > 0.5;
 
       if (!page) {
-        // The box makes room for the bar the way a native one would, with a
-        // 16px border on that side (see .drawn-scrollbars in globals.css).
         if (scrollable) box.dataset.overflowing = "";
         else delete box.dataset.overflowing;
         bar.hidden = !scrollable;
@@ -185,7 +157,6 @@ export function ScrollBar({ axis = "y", page = false, target, className }) {
       for (const child of box.children) resize.observe(child);
     }
 
-    // A held key or track press repeats after a beat, as on Windows.
     let timer = 0;
     function hold(element, step) {
       clearTimeout(timer);
@@ -222,7 +193,6 @@ export function ScrollBar({ axis = "y", page = false, target, className }) {
     const onBack = onKey(-1);
     const onForward = onKey(1);
 
-    // Pressing the track pages towards the pointer until the thumb reaches it.
     function onTrack(event) {
       if (event.target !== track || !start(event)) return;
       let pointer = 0;
@@ -263,7 +233,6 @@ export function ScrollBar({ axis = "y", page = false, target, className }) {
       );
     }
 
-    // The wheel over an element's bar scrolls that element, not the page.
     function onWheel(event) {
       const unit =
         event.deltaMode === 1 ? LINE : event.deltaMode === 2 ? size() : 1;

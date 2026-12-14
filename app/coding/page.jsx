@@ -19,7 +19,7 @@ export default function CodingPage() {
           I started coding in 2019, initially learning JavaScript to create Discord bots before expanding into web development and UI/UX design. Since then, I&apos;ve worked with technologies like React, Next.js, Tailwind CSS, and Figma to build websites and applications. I&apos;ve gained experience through freelance projects, serving as a Replit Community Ambassador, participating in Replit Bounties, and competing in events like the Congressional App Challenge, where I received an honorable mention in 2025. I also interned in a medical clinic as a research assistant in 2025 to develop software tools for analysis of patient data for research purposes. Today, I&apos;m a software development intern at PayLynxs, and I build projects for freelance clients, school, and myself.
         </p>
       </PageTitle>
-      <Work defaultWorkTypes={["coding", "engineering"]}/>
+      <Work defaultWorkTypes={["coding", "engineering"]} />
       <Projects
         defaultProjectTypes={["coding"]}
         defaultTechnologies={[

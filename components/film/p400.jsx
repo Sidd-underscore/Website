@@ -34,7 +34,7 @@ export function FilmPage() {
               <li>
                 <PageRow
                   href={CHICAGO.download.url}
-                  label={`DOWNLOAD THE MOVIE FOR FREE`}
+                  label="DOWNLOAD THE MOVIE FOR FREE"
                   number="OPEN"
                   color="paper"
                   className="-mx-[0.5ch]"
@@ -53,10 +53,6 @@ export function FilmPage() {
           </div>
         </div>
       </section>
-
-
-
-
     </>
   );
 }

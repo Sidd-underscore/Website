@@ -1,9 +1,10 @@
 import { FIXED_PAGES } from "@/data/pages";
 import { MosaicText } from "@/components/site/mosaic";
-import { Frame, PageRow, PageTitle } from "@/components/site/text";
+import { Frame, PageRow, PageTitle, textColour } from "@/components/site/text";
 
 /*
-  Error screens
+  The status screens (401, 403, 404, 500): the number in teletext graphics,
+  a word on what happened, and the directory to go somewhere else.
 */
 
 export function StatusScreen({
@@ -25,9 +26,9 @@ export function StatusScreen({
                 text={String(number)}
                 cols={36}
                 rows={8}
-                color={color}
                 separated
                 alt={String(number)}
+                className={textColour(color)}
               />
             )}
           </div>
@@ -53,7 +54,6 @@ export function StatusDirectory({ title = "Directory", pages = FIXED_PAGES }) {
               label={page.title.toUpperCase()}
               number={page.number}
               color={page.color}
-              external={page.external}
             />
           </li>
         ))}
@@ -98,146 +98,44 @@ export function TestCard({ caption = "SIDD.STUDIO" }) {
   );
 }
 
-// Shade blocks and teletext sextants from Symbols for Legacy Computing.
-
-import { useMemo } from "react";
-
+// Shade blocks, teletext sextants from Symbols for Legacy Computing, and
+// a few technical symbols.
 const SCRAMBLE = [
   ..."░▒▓█▚▞",
-  ...Array.from({ length: 30 }, (_, i) =>
-    String.fromCodePoint(0x1fb00 + i * 2),
-  ),
+  ...Array.from({ length: 30 }, (_, i) => String.fromCodePoint(0x1fb00 + i * 2)),
   ..."⟁⌁⌬⍟⎔⏣⧖⧗⧫◈◇◆",
 ];
 
+/** Rows of drifting, flickering glyph noise: a locked page's static. */
 export function Scrambled({ rows = 8, cols = 48 }) {
-  const lines = useMemo(
-    () =>
-      Array.from({ length: rows }, (_, row) => {
-        return Array.from({ length: cols }, (_, col) => {
-          const seed = Math.abs(
-            Math.sin((row + 1) * 91.7 + col * 13.3) * 10000,
-          );
-          return SCRAMBLE[Math.floor(seed) % SCRAMBLE.length];
-        }).join("");
-      }),
-    [rows, cols],
+  const lines = Array.from({ length: rows }, (_, row) =>
+    Array.from({ length: cols }, (_, col) => {
+      const seed = Math.abs(Math.sin((row + 1) * 91.7 + col * 13.3) * 10000);
+      return SCRAMBLE[Math.floor(seed) % SCRAMBLE.length];
+    }).join(""),
   );
 
   return (
-    <>
-      <div
-        aria-hidden="true"
-        className="scramble-container relative overflow-hidden leading-[1.15] whitespace-pre"
-      >
-        {lines.map((line, row) => (
-          <p
-            key={row}
-            className={`scramble-row scramble-row-${row % 4} w-max`}
-            style={{
-              animationDelay: `${row * -0.7}s`,
-              animationDirection: row % 2 ? "reverse" : "normal",
-              opacity: 0.2 + ((row * 7) % 5) * 0.12,
-            }}
-          >
-            {line}
-            {line}
-          </p>
-        ))}
-
-        <div className="scramble-scanline" />
-        <div className="scramble-glow" />
-      </div>
-
-      <style>{`
-        .scramble-container {
-          mask-image: linear-gradient(
-            to bottom,
-            transparent,
-            black 12%,
-            black 85%,
-            transparent
-          );
-        }
-
-        .scramble-row {
-          animation: drift 18s linear infinite,
-                     flicker 5s steps(8) infinite;
-          will-change: transform, opacity;
-          letter-spacing: 0.08em;
-        }
-
-        .scramble-row-0 {
-          color: currentColor;
-          filter: blur(0.3px);
-        }
-
-        .scramble-row-1 {
-          animation-duration: 25s, 7s;
-          filter: blur(0.7px);
-        }
-
-        .scramble-row-2 {
-          animation-duration: 15s, 4s;
-          opacity: 0.35;
-        }
-
-        .scramble-row-3 {
-          animation-duration: 32s, 9s;
-          filter: blur(1px);
-        }
-
-        .scramble-scanline {
-          position: absolute;
-          inset: 0;
-          pointer-events: none;
-          background: repeating-linear-gradient(
-            to bottom,
-            transparent 0px,
-            transparent 3px,
-            currentColor 4px
-          );
-          opacity: 0.035;
-        }
-
-        .scramble-glow {
-          position: absolute;
-          inset: 0;
-          pointer-events: none;
-          background: radial-gradient(
-            ellipse at 50% 50%,
-            transparent 15%,
-            currentColor 150%
-          );
-          opacity: 0.08;
-        }
-
-        @keyframes drift {
-          from {
-            transform: translateX(-18%);
-          }
-          to {
-            transform: translateX(-3%);
-          }
-        }
-
-        @keyframes flicker {
-          0%, 100% { opacity: 0.7; }
-          12% { opacity: 0.9; }
-          13% { opacity: 0.25; }
-          14% { opacity: 0.8; }
-          45% { opacity: 0.65; }
-          46% { opacity: 0.95; }
-          47% { opacity: 0.35; }
-          48% { opacity: 0.8; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .scramble-row {
-            animation: none;
-          }
-        }
-      `}</style>
-    </>
+    <div
+      aria-hidden="true"
+      className="scramble relative overflow-hidden leading-[1.15] whitespace-pre"
+    >
+      {lines.map((line, row) => (
+        <p
+          key={row}
+          className={`scramble-row scramble-row-${row % 4} w-max`}
+          style={{
+            animationDelay: `${row * -0.7}s`,
+            animationDirection: row % 2 ? "reverse" : "normal",
+            opacity: 0.2 + ((row * 7) % 5) * 0.12,
+          }}
+        >
+          {line}
+          {line}
+        </p>
+      ))}
+      <div className="scramble-scanlines" />
+      <div className="scramble-glow" />
+    </div>
   );
 }

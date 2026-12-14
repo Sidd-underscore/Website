@@ -1,13 +1,6 @@
 import { Searching } from "@/components/site/searching";
 import { StatusDirectory, StatusScreen } from "@/components/site/status";
-import { numberedProjects } from "@/lib/pages";
-
-const projectPages = numberedProjects.map(({ project, number }) => ({
-  number,
-  path: "/projects/" + project.id,
-  title: project.name,
-  color: "green",
-}));
+import { projectPages } from "@/lib/pages";
 
 export default function ProjectNotFound() {
   return (

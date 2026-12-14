@@ -1,12 +1,6 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-/**
- * A photograph or screenshot, shown as itself in a box of a fixed shape, so
- * swapping one for another never moves the page. A dark checker shows while
- * it loads and through any transparent edges. A paper frame lifts it off the
- * black page; inside a link or button the frame lights yellow on hover.
- */
 export function Photo({
   src,
   alt = "",
@@ -14,7 +8,7 @@ export function Photo({
   fit = "cover",
   position,
   sizes = "100vw",
-  priority = false,
+  eager = false,
   frame = true,
   className,
   children,
@@ -31,7 +25,8 @@ export function Photo({
           alt={alt}
           fill
           sizes={sizes}
-          priority={priority}
+          loading={eager ? "eager" : undefined}
+          fetchPriority={eager ? "high" : undefined}
           className={fit === "contain" ? "object-contain" : "object-cover"}
           style={position ? { objectPosition: position } : undefined}
         />

@@ -4,21 +4,11 @@ import NextLink from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { PixelIcon } from "@/components/ui/pixel-icon";
-import { useReducedMotion, useSite } from "@/components/site/state";
+import { isTyping, useReducedMotion, useSite } from "@/components/site/state";
 import { BADGE_PAGES, FIXED_PAGES } from "@/data/pages";
-
-/*
-  The remote: a little silver handset (public/models/remote.glb, modelled in
-  Blender) parked in the bottom-right corner. Clicking it lifts it up to face
-  you; its keys are the real controls, and the directory floats beside it as
-  a Windows 98 window. three.js loads after the page does, so the corner is
-  empty for a moment on a cold visit. Keyboard users get the same keys as
-  hidden buttons; focusing one lights its key on the model.
-*/
 
 const MODEL_URL = "/models/remote.glb";
 
-// What each key on the model is called, says and does.
 const COLOR_KEYS = Object.fromEntries(
   BADGE_PAGES.map((badge) => [`key_${badge.key}`, badge]),
 );
@@ -65,14 +55,6 @@ function keyInfo(name) {
   }
 }
 
-/*
-  Windows 98 shading. Every face takes one of the bevel tones by which way
-  it faces, lit from the top left of the screen whatever angle the handset
-  is held at: facing the light is white, the face is the colour itself,
-  sides catching some light are a step lighter, faces turned away go to
-  the shadow grey and the far sides to near black. On silver (#c0c0c0)
-  that gives exactly #ffffff, #c0c0c0, #dfdfdf, #808080 and a dark edge.
-*/
 const WIN98_VERTEX = `
   varying vec3 vNormal;
   void main() {
@@ -97,7 +79,6 @@ const WIN98_FRAGMENT = `
 
 const PAGE_NUMBERS = FIXED_PAGES.map((page) => page.number);
 
-/** The page P+ or P- tunes to from `current`, wrapping round the dial. */
 function stepPage(current, direction) {
   if (direction > 0) {
     return PAGE_NUMBERS.find((n) => n > current) ?? PAGE_NUMBERS[0];
@@ -108,7 +89,6 @@ function stepPage(current, direction) {
   );
 }
 
-/** How big the remote's corner is, from the window's size. */
 function dockSize() {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
@@ -145,11 +125,10 @@ export function RemoteDock({
   const canvasRef = useRef(null);
   const buttonRef = useRef(null);
   const keypadRef = useRef(null);
-  // The three.js side reads everything through here, so it never needs to
-  // be rebuilt when React state moves.
+
   const scene = useRef({});
   const live = useRef({});
-  // Declared first, so the effects below always read this render's values.
+
   useEffect(() => {
     live.current = {
       open,
@@ -170,7 +149,6 @@ export function RemoteDock({
     [onOpenChange],
   );
 
-  // A key on the remote, pressed by mouse, finger or hidden button.
   const press = useCallback(
     (name) => {
       scene.current.pulse?.(name);
@@ -207,7 +185,6 @@ export function RemoteDock({
     return () => window.removeEventListener("resize", update);
   }, []);
 
-  /* ---------------------------------------------------------------- three */
   useEffect(() => {
     let cancelled = false;
     let cleanup = () => {};
@@ -229,7 +206,7 @@ export function RemoteDock({
         setStatus("failed");
         return;
       }
-      // Full screen resolution, capped at 2x to keep big screens cheap.
+
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setClearColor(0x000000, 0);
 
@@ -256,8 +233,6 @@ export function RemoteDock({
         return;
       }
 
-      // pose: where the handset sits; model: the handset turned upright,
-      // front end up and keys toward you.
       const pose = new THREE.Group();
       const model = gltf.scene;
       model.rotation.x = Math.PI / 2;
@@ -270,8 +245,7 @@ export function RemoteDock({
       let lcd = null;
       const indicators = [];
       const decalHosts = [];
-      // The light, in the handset's own frame: up and left on the screen
-      // (-x, -z) and out toward you (+y).
+
       const light = new THREE.Vector3(-1, 1.4, -1).normalize();
 
       model.traverse((object) => {
@@ -294,9 +268,7 @@ export function RemoteDock({
         });
         if (object.name === "ir" || object.name === "led")
           indicators.push(object);
-        if (object.name.startsWith("status_")) {
-          decalHosts.push(object);
-        }
+        if (object.name.startsWith("status_")) decalHosts.push(object);
         if (object.name.startsWith("key_")) {
           object.geometry.computeBoundingBox();
           const box = object.geometry.boundingBox;
@@ -312,9 +284,8 @@ export function RemoteDock({
         }
       });
 
-      // Printed text on the title bar and status bar.
       const PRINTS = {
-        status_l: { text: "Ready", ink: "#000000", from: 0.06, to: 1 },
+        status_l: { text: "sidd inc. (tm)", ink: "#000000", from: 0.06, to: 1 },
       };
       for (const host of decalHosts) {
         const print = PRINTS[host.name];
@@ -328,7 +299,7 @@ export function RemoteDock({
         canvas2d.height = Math.round((512 * d) / w);
         const ctx = canvas2d.getContext("2d");
         ctx.fillStyle = print.ink;
-        // As tall as the strip allows, then shrunk to fit its width.
+
         let size = Math.round(canvas2d.height * 0.95);
         ctx.font = `${size}px ${fontFamily}`;
         const fit = ctx.measureText(print.text).width;
@@ -358,7 +329,6 @@ export function RemoteDock({
         disposables.push(texture, geometry, material);
       }
 
-      // Each key's legend, printed on a decal laid over its top.
       for (const [name, key] of keyMeshes) {
         const info = keyInfo(name);
         if (!info.label && !info.icon) continue;
@@ -374,8 +344,6 @@ export function RemoteDock({
         ctx.fillStyle = "#000000";
         ctx.strokeStyle = "#000000";
         if (info.icon === "power") {
-          // The power symbol in white on the red key, square-ended like
-          // Windows' own glyphs.
           const h = label.height;
           const u = h / 9;
           const cx = px / 2;
@@ -396,8 +364,6 @@ export function RemoteDock({
           ctx.lineTo(cx, h / 2 - u * 0.2);
           ctx.stroke();
         } else {
-          // VT323 is a hairline face; a light stroke gives it the weight
-          // of a printed key legend.
           const height = Math.min(
             label.height * (info.label.length > 1 ? 0.9 : 1.15),
             (px * 1.5) / info.label.length,
@@ -428,9 +394,8 @@ export function RemoteDock({
         disposables.push(texture, geometry, material);
       }
 
-      // The readout: yellow on black, like a teletext page number.
       const lcdCanvas = document.createElement("canvas");
-      // Drawn at 2x so the readout stays sharp when the remote is in hand.
+
       lcdCanvas.width = 640;
       lcdCanvas.height = 256;
       const lcdTexture = new THREE.CanvasTexture(lcdCanvas);
@@ -479,7 +444,6 @@ export function RemoteDock({
       }
       drawLcd();
 
-      /* ----------------------------------------------------------- motion */
       const raycaster = new THREE.Raycaster();
       const ndc = new THREE.Vector2();
       const state = {
@@ -631,8 +595,7 @@ export function RemoteDock({
 
       function aimAt(event) {
         const rect = canvas.getBoundingClientRect();
-        // A lean toward the cursor, kept small in hand so a key stays put
-        // under the pointer that's aiming at it.
+
         const reach = live.current.open ? 0.06 : 0.3;
         state.aimX = ((event.clientX - rect.left) / rect.width - 0.5) * reach;
         state.aimY =
@@ -675,7 +638,6 @@ export function RemoteDock({
         if (!live.current.open) return;
         const { hit, key } = pickKey(event);
         if (!hit) {
-          // Empty glass around the handset: put it down.
           scene.current.close?.();
           return;
         }
@@ -729,13 +691,10 @@ export function RemoteDock({
           drawLcd();
           kick();
         },
-        // A key pressed some other way: dip it and flash the IR window.
         pulse(name) {
           const key = keyMeshes.get(name);
           state.irGlow = 1;
-          if (key && key.target === 0) {
-            key.press = 1;
-          }
+          if (key && key.target === 0) key.press = 1;
           kick();
         },
         focus(name) {
@@ -781,7 +740,6 @@ export function RemoteDock({
       };
     }
 
-    // Wait for the page to settle before fetching three.js and the model.
     const idle = window.requestIdleCallback ?? ((fn) => setTimeout(fn, 200));
     const cancelIdle = window.cancelIdleCallback ?? clearTimeout;
     const handle = idle(() => start(), { timeout: 1500 });
@@ -792,24 +750,20 @@ export function RemoteDock({
     };
   }, [close]);
 
-  // Redraw the readout whenever what it shows changes.
   useEffect(() => {
     scene.current.redraw?.();
   }, [entry, searching, currentNumber, status]);
 
-  // A jump sets the IR window glowing.
   useEffect(() => {
     if (searching !== null) scene.current.pulse?.(null);
   }, [searching]);
 
-  // The cursor blinks while a number is half keyed in.
   useEffect(() => {
     if (!entry || entry.length >= 3) return;
     const id = setInterval(() => scene.current.blink?.(), 500);
     return () => clearInterval(id);
   }, [entry]);
 
-  // Opening and closing animate on the model.
   useEffect(() => {
     scene.current.kick?.();
     if (!open) {
@@ -821,7 +775,6 @@ export function RemoteDock({
       ?.focus({ preventScroll: true });
   }, [open]);
 
-  // Every so often the parked remote wiggles, a nudge that it does something.
   useEffect(() => {
     if (status !== "ready") return;
     const first = setTimeout(() => scene.current.nudge?.(), 4000);
@@ -832,28 +785,17 @@ export function RemoteDock({
     };
   }, [status]);
 
-  // Digits typed on the keyboard press the same keys on the model.
   useEffect(() => {
     if (!keys) return;
     function onKeyDown(event) {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
-      if (!/^[0-9]$/.test(event.key)) return;
-      const target = event.target;
-      if (
-        target instanceof Element &&
-        target.closest(
-          "input, textarea, select, [contenteditable='true'], [contenteditable='']",
-        )
-      ) {
-        return;
-      }
+      if (!/^[0-9]$/.test(event.key) || isTyping(event)) return;
       scene.current.pulse?.(`key_${event.key}`);
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [keys]);
 
-  // Escape or a click anywhere else puts the remote down.
   useEffect(() => {
     if (!open) return;
     function onPointerDown(event) {
@@ -892,7 +834,6 @@ export function RemoteDock({
         )}
       />
 
-      {/* The parked handset is this button; the model draws behind it. */}
       <button
         ref={buttonRef}
         type="button"
@@ -907,8 +848,8 @@ export function RemoteDock({
           "focus-visible:outline-yellow absolute right-0 bottom-0 focus-visible:outline-2 focus-visible:outline-dashed",
           open ? "pointer-events-none" : "pointer-events-auto",
           failed
-            ? "win-button pixel flex h-[31px] w-[88px] items-center justify-center gap-x-[0.6ch]"
-            : "h-[170px] w-[110px] cursor-pointer",
+            ? "win-button pixel flex h-8 w-22 items-center justify-center gap-x-[0.6ch]"
+            : "h-42 w-28 cursor-pointer",
         )}
       >
         {failed ? (
@@ -921,8 +862,6 @@ export function RemoteDock({
 
       {open ? (
         <div id="remote" role="group" aria-label="Remote">
-          {/* The model's keys for the keyboard and screen readers. Focus one
-              and its key lights up on the handset. */}
           {!failed ? (
             <div ref={keypadRef} className="sr-only">
               {KEY_ORDER.map((name) => (
@@ -940,30 +879,27 @@ export function RemoteDock({
             </div>
           ) : null}
 
-          {/* remote.exe: the handset's window, with the page directory in it.
-              Minimise and close put the remote down; maximise is greyed out,
-              as on a fixed-size Windows dialog. */}
           <section
             aria-labelledby="remote-directory-title"
             className={cn(
-              "win win-raised remote-in pointer-events-auto absolute p-[2px]",
+              "win win-raised remote-in pointer-events-auto absolute p-0.5",
               failed
-                ? "right-0 bottom-[calc(31px+8px)] w-[15rem]"
-                : "top-[7%] right-[calc(100%+10px)] w-[13rem] max-w-[calc(100vw-100%-1.75rem)]",
+                ? "right-0 bottom-10 w-60"
+                : "top-[7%] right-[calc(100%+10px)] w-52 max-w-[calc(100vw-100%-1.75rem)]",
             )}
           >
-            <div className="pixel bg-blue text-paper flex items-center gap-x-[0.6ch] py-[2px] pr-[2px] pl-[0.5ch]">
+            <div className="pixel bg-blue text-paper flex items-center gap-x-[0.6ch] py-1 pr-1 pl-[0.5ch]">
               <PixelIcon name="keypad" className="shrink-0" />
               <h2
                 id="remote-directory-title"
                 className="min-w-0 flex-1 truncate"
               >
-                REMOTE.EXE
+                REMOTE
               </h2>
-              <span className="flex shrink-0 gap-[2px]">
+              <span className="flex shrink-0 gap-1">
                 <button
                   type="button"
-                  aria-label="Minimize, put the remote down"
+                  aria-label="Put the remote down"
                   onClick={() => close(true)}
                   className="win-button flex h-[1.05rem] w-[1.2rem] items-center justify-center text-[0.85em] leading-none"
                 >
@@ -978,7 +914,7 @@ export function RemoteDock({
                 <button
                   type="button"
                   onClick={() => close(true)}
-                  className="win-button ml-[2px] flex h-[1.05rem] w-[1.2rem] items-center justify-center"
+                  className="win-button ml-0.5 flex h-[1.05rem] w-[1.2rem] items-center justify-center"
                 >
                   <PixelIcon
                     name="close"
@@ -989,9 +925,9 @@ export function RemoteDock({
               </span>
             </div>
 
-            <p className="pixel text-ink mx-[3px] mt-[4px]">Directory:</p>
+            <p className="pixel text-ink mx-1 mt-1">Directory:</p>
 
-            <ul className="win-sunken bg-paper pixel mx-[3px] mt-[2px] p-[3px]">
+            <ul className="win-sunken bg-paper pixel mx-1 mt-1 p-1">
               {pages.map((page) => {
                 const here = page.number === currentNumber;
                 return (
@@ -1024,8 +960,8 @@ export function RemoteDock({
             </ul>
 
             {failed ? (
-              <div className="pixel mx-[3px] mt-[6px] grid grid-cols-3 gap-[6px]">
-                {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((digit) => (
+              <div className="pixel mx-1 mt-1 grid grid-cols-3 gap-1">
+                {[..."123456789"].map((digit) => (
                   <button
                     key={digit}
                     type="button"
@@ -1052,7 +988,7 @@ export function RemoteDock({
               </div>
             ) : null}
 
-            <div className="pixel mx-[3px] mt-[6px] hidden items-center sm:flex">
+            <div className="pixel mx-1 mt-1 hidden items-center sm:flex">
               <button
                 type="button"
                 role="checkbox"
@@ -1072,7 +1008,7 @@ export function RemoteDock({
               </button>
             </div>
 
-            <div className="pixel mt-[5px] flex gap-[2px]">
+            <div className="pixel mt-1 flex gap-1">
               <output
                 aria-label="Number keyed in"
                 className="win-sunken min-w-0 flex-1 px-[0.8ch]"
@@ -1086,7 +1022,7 @@ export function RemoteDock({
                 ) : null}
               </output>
               <span className="win-sunken px-[0.8ch]">
-                {searching !== null ? "TUNING" : `CH ${currentNumber}`}
+                {searching !== null ? "TUNING" : `P${currentNumber}`}
               </span>
             </div>
           </section>

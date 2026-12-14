@@ -1,8 +1,6 @@
-import { SITE } from "@/lib/agent-content.mjs";
+import { SITE } from "@/data/site.mjs";
 import { projects } from "@/data/projects";
 import { work } from "@/data/work";
-
-const BASE_URL = SITE.url;
 
 export default function sitemap() {
   const lastModified = new Date();
@@ -31,7 +29,7 @@ export default function sitemap() {
   ];
 
   return pages.map(({ path, ...rest }) => ({
-    url: BASE_URL + path,
+    url: SITE.url + path,
     lastModified,
     ...rest,
   }));

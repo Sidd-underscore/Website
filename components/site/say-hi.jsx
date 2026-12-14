@@ -8,17 +8,17 @@ export function SayHi() {
   return (
     <section
       aria-labelledby="say-hi"
-      className="ground-blue relative overflow-hidden px-[var(--gutter)] py-8"
+      className="ground-blue relative overflow-hidden px-(--gutter) py-8"
     >
       <div className="flex min-w-0 flex-col items-start gap-y-5">
         <h2
           id="say-hi"
           className="poster flex items-center gap-x-[0.2em] text-[clamp(4.5rem,2.5rem+8vw,10rem)]"
         >
-          Say hello ˙ ͜ʟ˙
+          Say hello
         </h2>
         <p className="text-body-lg max-w-[48ch] leading-snug">
-          I&apos;m always down to talk or make cool stuff.
+          I&apos;m always ready to talk or make cool stuff.
         </p>
         <a
           href={"mailto:" + SITE.email}
@@ -47,7 +47,7 @@ export function SayHi() {
           />
         </li>
       </ul>
-      <GlobeMark className="absolute top-6 right-[var(--gutter)] text-[clamp(2rem,1.4rem+2vw,3.4rem)]" />
+      <GlobeMark className="absolute top-6 right-(--gutter) text-[clamp(2rem,1.4rem+2vw,3.4rem)]" />
     </section>
   );
 }

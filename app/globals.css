@@ -60,15 +60,6 @@
   --ease-step: steps(2);
   --ease-cut: steps(1);
 
-  --gradient-chrome: linear-gradient(
-    180deg,
-    #ffffff 0%,
-    #d9dde6 34%,
-    #6f7584 50%,
-    #f4f6fa 64%,
-    #9aa0ad 100%
-  );
-
   --radius-xs: 0;
   --radius-sm: 0;
   --radius-md: 0;
@@ -345,25 +336,42 @@
   content: "................................................................................................................................";
 }
 
-/* The bar that fills while a page waits to turn over. It drives the turn:
-   when it fills, the next page comes up. */
-.flip-progress {
-  transform-origin: 0 50%;
-  animation: flip-progress var(--flip, 6s) linear both;
+/* The bar that fills while a page waits to turn over, drawn as a Windows 98
+   progress bar: a sunken well that fills a block at a time (8px blocks, 2px
+   gaps). It drives the turn: when the last block lands, the next page comes
+   up. FlipProgress counts how many blocks fit and sets the steps, so keep
+   the sizes here in step with components/site/live.jsx. */
+.win-progress {
+  height: 18px;
+  padding: 4px;
+  background: var(--color-well);
+  box-shadow: var(--shadow-win-sunken);
 }
 
-@keyframes flip-progress {
+.win-progress-fill {
+  width: calc(var(--blocks, 0) * 10px);
+  height: 100%;
+  mask-image: repeating-linear-gradient(
+    to right,
+    #000 0 8px,
+    transparent 8px 10px
+  );
+  animation: win-progress var(--flip, 6s) both;
+}
+
+@keyframes win-progress {
   from {
-    transform: scaleX(0);
+    clip-path: inset(0 100% 0 0);
   }
   to {
-    transform: scaleX(1);
+    clip-path: inset(0 0 0 0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .flip-progress {
+  .win-progress-fill {
     animation: none;
+    visibility: hidden;
   }
 }
 
@@ -703,10 +711,6 @@ p div {
     var(--color-pink) 23rem
   );
   background-attachment: fixed;
-}
-
-.y2k-chrome {
-  background-image: var(--gradient-chrome);
 }
 
 /* The poster ground: a flat blue field with paper type, the way the tour
@@ -1108,15 +1112,88 @@ p div {
   animation: blink 1s steps(1) infinite;
 }
 
-/* ░▒▓ A locked page's noise drifts sideways in jumps. */
+/* ░▒▓ A locked page's noise: rows drifting sideways at their own speeds,
+   flickering, under scanlines and a faint glow, faded out top and bottom. */
+.scramble {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 12%,
+    black 85%,
+    transparent
+  );
+}
+
 .scramble-row {
-  animation: scramble-drift 6s steps(12) infinite;
+  animation:
+    scramble-drift 18s linear infinite,
+    scramble-flicker 5s steps(8) infinite;
+  will-change: transform, opacity;
+  letter-spacing: 0.08em;
+}
+
+.scramble-row-0 {
+  filter: blur(0.3px);
+}
+
+.scramble-row-1 {
+  animation-duration: 25s, 7s;
+  filter: blur(0.7px);
+}
+
+.scramble-row-2 {
+  animation-duration: 15s, 4s;
+}
+
+.scramble-row-3 {
+  animation-duration: 32s, 9s;
+  filter: blur(1px);
+}
+
+.scramble-scanlines,
+.scramble-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.scramble-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    currentColor 4px
+  );
+  opacity: 0.035;
+}
+
+.scramble-glow {
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    transparent 15%,
+    currentColor 150%
+  );
+  opacity: 0.08;
 }
 
 @keyframes scramble-drift {
-  to {
-    translate: -50% 0;
+  from {
+    transform: translateX(-18%);
   }
+  to {
+    transform: translateX(-3%);
+  }
+}
+
+@keyframes scramble-flicker {
+  0%, 100% { opacity: 0.7; }
+  12% { opacity: 0.9; }
+  13% { opacity: 0.25; }
+  14% { opacity: 0.8; }
+  45% { opacity: 0.65; }
+  46% { opacity: 0.95; }
+  47% { opacity: 0.35; }
+  48% { opacity: 0.8; }
 }
 
 /* ✦ Small-print bullets in write-ups. */

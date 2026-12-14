@@ -3,11 +3,6 @@
 import { CHICAGO } from "@/data/films";
 import { VideoPlayer } from "@/components/ui/video-player";
 
-/*
-  Chicago in the shared media player: the full movie and the trailer as
-  two keys, then every song in a list box, all 16 at once so none hide
-  behind a scrollbar. One poster stands in for every video.
-*/
 export function ChicagoPlayer() {
   return (
     <VideoPlayer

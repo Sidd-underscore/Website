@@ -5,17 +5,6 @@ import { cn } from "@/lib/utils";
 import { PixelIcon } from "@/components/ui/pixel-icon";
 import { ScrollBar } from "@/components/ui/win-scrollbar";
 
-/*
-  The site's drop-down: a button that drops a Windows 98 menu. The button is
-  whatever its caller draws (a filter key, an address box); the menu is
-  always the same silver panel of rows. Opened, focus goes to the row that's
-  on, or else the first; arrows, Home and End move; Escape closes and
-  returns to the button, and Tab or a click elsewhere closes it.
-
-  `children` is the menu's rows, or a function given `close(refocus)` that
-  returns them, for rows that should shut the menu when picked.
-*/
-
 const ROW_SELECTOR = "[role^=menuitem]";
 
 export function DropMenu({
@@ -40,8 +29,10 @@ export function DropMenu({
 
   function show() {
     const rect = buttonRef.current.getBoundingClientRect();
-    // A menu that would run off the right of a phone opens leftwards.
-    setAlignRight(rect.left + Math.max(256, rect.width) > window.innerWidth - 8);
+
+    setAlignRight(
+      rect.left + Math.max(256, rect.width) > window.innerWidth - 8,
+    );
     setOpen(true);
   }
 
@@ -50,7 +41,6 @@ export function DropMenu({
     if (refocus) buttonRef.current?.focus();
   }
 
-  // Opened, the menu takes focus on the row that's on, as Windows menus do.
   useEffect(() => {
     if (!open) return;
     const list = rows();
@@ -120,13 +110,16 @@ export function DropMenu({
             role="menu"
             aria-label={label}
             onKeyDown={onMenuKeyDown}
+            onClick={(event) => {
+              if (event.target.closest("[data-closes]")) close(true);
+            }}
             className={cn(
-              "win-raised absolute top-full z-40 mt-1 max-h-[min(24rem,60vh)] w-max max-w-[calc(100vw-2rem)] min-w-[14rem] overflow-y-auto p-[3px]",
+              "win-raised absolute top-full z-40 mt-1 max-h-[min(24rem,60vh)] w-max max-w-[calc(100vw-2rem)] min-w-56 overflow-y-auto p-1",
               alignRight ? "right-0" : "left-0",
               menuClassName,
             )}
           >
-            {typeof children === "function" ? children({ close }) : children}
+            {children}
           </div>
           <ScrollBar target={menuRef} className="z-40" />
         </>
@@ -135,15 +128,10 @@ export function DropMenu({
   );
 }
 
-/**
- * One row of a menu: a tick when it's on, its words, and something small at
- * the end in grey (a count, a page number). `role` is "menuitemcheckbox"
- * for rows that toggle, "menuitemradio" for one-of-many, "menuitem" for
- * plain actions.
- */
 export function MenuItem({
   role = "menuitem",
   checked = false,
+  closes = false,
   detail,
   onSelect,
   children,
@@ -153,8 +141,9 @@ export function MenuItem({
       type="button"
       role={role}
       aria-checked={role === "menuitem" ? undefined : checked}
+      data-closes={closes || undefined}
       onClick={onSelect}
-      className="group font-pixel text-body-lg hover:bg-blue hover:text-paper focus-visible:bg-blue focus-visible:text-paper grid w-full cursor-pointer grid-cols-[1.4rem_minmax(0,1fr)_auto] items-center gap-x-[1ch] px-[0.6ch] py-[1px] text-left uppercase outline-none"
+      className="group font-pixel text-body-lg hover:bg-blue hover:text-paper focus-visible:bg-blue focus-visible:text-paper grid w-full cursor-pointer grid-cols-[1.4rem_minmax(0,1fr)_auto] items-center gap-x-[1ch] px-[0.6ch] py-px text-left uppercase outline-none"
     >
       <span aria-hidden="true">
         {checked ? <PixelIcon name="check" /> : null}
@@ -167,14 +156,13 @@ export function MenuItem({
   );
 }
 
-/** A group of rows under a grey heading that can't be picked. */
 export function MenuGroup({ label, icon, children }) {
   const id = useId();
   return (
     <div role="group" aria-labelledby={id}>
       <div
         id={id}
-        className="font-pixel text-body-lg text-win-shade flex items-center gap-x-[0.6ch] px-[0.6ch] pt-[3px] uppercase select-none"
+        className="font-pixel text-body-lg text-win-shade flex items-center gap-x-[0.6ch] px-[0.6ch] pt-1 uppercase select-none"
       >
         {icon}
         {label}
@@ -184,12 +172,11 @@ export function MenuGroup({ label, icon, children }) {
   );
 }
 
-/** The etched line Windows draws between parts of a menu. */
 export function MenuSeparator() {
   return (
     <div
       role="separator"
-      className="border-win-shade border-b-paper my-[3px] border-t border-b"
+      className="border-win-shade border-b-paper my-1 border-t border-b"
     />
   );
 }

@@ -1,19 +1,21 @@
 "use client";
 
 import NextLink from "next/link";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { PageTitle, SectionTitle } from "@/components/site/text";
 import { PixelIcon } from "@/components/ui/pixel-icon";
 import {
   FilterBar,
   NothingFound,
+  allValues,
   countValues,
+  passes,
 } from "@/components/site/filters";
 
 const CATEGORY = {
-  award: { label: "AWARD" },
-  certification: { label: "CERTIFICATION" },
-  membership: { label: "MEMBER" },
+  award: "AWARD",
+  certification: "CERTIFICATION",
+  membership: "MEMBER",
 };
 
 function ResultLink({ link }) {
@@ -45,16 +47,9 @@ export function ResultsBoard({
   headingLevel = "h2",
   className,
 }) {
-  const allTypes = useMemo(
-    () => [...new Set(items.flatMap((item) => item.types))],
-    [items],
-  );
   const [types, setTypes] = useState(defaultTypes);
   const ItemHeading = headingLevel === "h1" ? "h2" : "h3";
-  const shown = items.filter(
-    (item) =>
-      types.length === 0 || item.types.some((type) => types.includes(type)),
-  );
+  const shown = items.filter((item) => passes(item.types, types));
 
   return (
     <section aria-labelledby="results-heading" className={className}>
@@ -82,7 +77,7 @@ export function ResultsBoard({
           filters={[
             {
               label: "Type",
-              values: allTypes,
+              values: allValues(items, "types"),
               selected: types,
               counts: countValues(items, "types"),
               onChange: setTypes,
@@ -95,7 +90,6 @@ export function ResultsBoard({
         ) : (
           <ol className="flex flex-col">
             {shown.map((item) => {
-              const category = CATEGORY[item.category] ?? CATEGORY.award;
               return (
                 <li key={item.id} className="border-line border-b">
                   <details className="group">
@@ -111,7 +105,7 @@ export function ResultsBoard({
                         <span className="font-pixel text-caption text-mute text-balance">
                           {item.ranking
                             ? item.ranking.toUpperCase()
-                            : category.label}
+                            : (CATEGORY[item.category] ?? CATEGORY.award)}
                         </span>
                       </span>
 

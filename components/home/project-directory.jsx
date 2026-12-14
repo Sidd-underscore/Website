@@ -1,17 +1,19 @@
 "use client";
 
 import NextLink from "next/link";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Photo } from "@/components/ui/photo";
 import { WinFrame, fileName } from "@/components/ui/win-frame";
 import { PageTitle, SectionTitle } from "@/components/site/text";
-import { FilterBar, NothingFound, countValues } from "@/components/site/filters";
+import {
+  FilterBar,
+  NothingFound,
+  allValues,
+  countValues,
+  passes,
+} from "@/components/site/filters";
 
-function unique(values) {
-  return [...new Set(values)];
-}
-
-export function ProjectPicture({ image, imageName, screen, name, ratio = "16 / 10", sizes, priority, status }) {
+export function ProjectPicture({ image, imageName, screen, name, ratio = "16 / 10", sizes, eager, status }) {
   return (
     <WinFrame title={imageName ?? fileName(image)} status={status}>
       <Photo
@@ -20,7 +22,7 @@ export function ProjectPicture({ image, imageName, screen, name, ratio = "16 / 1
         ratio={ratio}
         position={screen ? "50% 0%" : undefined}
         sizes={sizes}
-        priority={priority}
+        eager={eager}
         frame={false}
       />
     </WinFrame>
@@ -36,16 +38,12 @@ export function ProjectDirectory({
   headingLevel = "h2",
   className,
 }) {
-  const allTypes = useMemo(() => unique(items.flatMap((item) => item.types)), [items]);
-  const allTech = useMemo(() => unique(items.flatMap((item) => item.tech)), [items]);
   const [types, setTypes] = useState(defaultTypes);
   const [tech, setTech] = useState(defaultTech);
   const [previewId, setPreviewId] = useState(null);
 
   const shown = items.filter(
-    (item) =>
-      (types.length === 0 || item.types.some((type) => types.includes(type))) &&
-      (tech.length === 0 || item.tech.some((name) => tech.includes(name))),
+    (item) => passes(item.types, types) && passes(item.tech, tech),
   );
   const preview =
     shown.find((item) => item.id === previewId && item.image) ??
@@ -72,8 +70,8 @@ export function ProjectDirectory({
           noun="projects"
           onClear={clear}
           filters={[
-            { label: "Type", values: allTypes, selected: types, counts: countValues(items, "types"), onChange: setTypes },
-            { label: "Built with", values: allTech, selected: tech, counts: countValues(items, "tech"), onChange: setTech },
+            { label: "Type", values: allValues(items, "types"), selected: types, counts: countValues(items, "types"), onChange: setTypes },
+            { label: "Built with", values: allValues(items, "tech"), selected: tech, counts: countValues(items, "tech"), onChange: setTech },
           ]}
         />
 

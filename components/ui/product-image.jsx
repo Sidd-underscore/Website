@@ -1,10 +1,6 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-/**
- * A screenshot in a project write-up, shown as itself rather than in mosaic:
- * it's the evidence. The frame is a link to the full-size file.
- */
 export function ProductImage({
   src,
   staticImage = false,

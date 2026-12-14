@@ -10,9 +10,7 @@ export const metadata = {
 export default function WorkPage() {
   return (
     <Frame className="pt-8">
-      <Work
-        headingLevel="h1"
-      />
+      <Work headingLevel="h1" />
     </Frame>
   );
 }

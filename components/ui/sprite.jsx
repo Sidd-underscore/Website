@@ -7,7 +7,6 @@ function times(length, factor) {
   return `calc(${length} * ${+factor.toFixed(5)})`;
 }
 
-/** The style that shows one cell at the given size. */
 export function spriteStyle(name, width, height, paint = "image") {
   const [x, y, w, h] = SPRITE[name] ?? SPRITE.Sun;
   const size = `${times(width, SHEET[0] / w)} ${times(height, SHEET[1] / h)}`;

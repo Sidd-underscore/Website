@@ -10,7 +10,6 @@ import { WinFrame } from "@/components/ui/win-frame";
 const twoDigits = (n) => String(n).padStart(2, "0");
 const youtubePoster = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
-/** A key on the silver face: pressed while its video plays. */
 function PlayKey({ item, pressed, onPlay }) {
   return (
     <button
@@ -27,12 +26,11 @@ function PlayKey({ item, pressed, onPlay }) {
   );
 }
 
-/** A sunken white list box, numbered in blue, highlighted like a selection. */
 function PlayList({ items, start, current, playing, columns, labelledBy, onPlay }) {
   return (
     <ol
       aria-labelledby={labelledBy}
-      className={cn("win-sunken gap-x-[2ch] bg-paper p-[3px]", columns && "sm:columns-2")}
+      className={cn("win-sunken gap-x-[2ch] bg-paper p-1", columns && "sm:columns-2")}
     >
       {items.map((item, offset) => {
         const at = start + offset;
@@ -66,16 +64,6 @@ function PlayList({ items, start, current, playing, columns, labelledBy, onPlay 
   );
 }
 
-/**
- * A Windows 98 media player for YouTube videos. The screen waits on a poster
- * and loads YouTube only when something plays. Under it, the videos come in
- * groups: `keys` (a row of wide silver keys) or `list` (a numbered list box,
- * in two columns with `columns`). A group with a `label` sits in a group box;
- * `half` puts two groups side by side. A pressed key or highlighted row means
- * that video is playing; Stop lets everything go.
- *
- * groups: [{ label?, layout: "keys" | "list", columns?, half?, items: [{ id, title, poster? }] }]
- */
 export function VideoPlayer({ name, label, poster, groups, className }) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -105,14 +93,14 @@ export function VideoPlayer({ name, label, poster, groups, className }) {
       title={`${name} - Media Player`}
       className={className}
       footer={
-        <div className="pixel flex flex-col gap-y-3 px-[3px] pt-[10px] pb-[5px] text-ink normal-case">
+        <div className="pixel flex flex-col gap-y-3 px-1 pt-3 pb-1 text-ink normal-case">
           <div className="grid gap-3 sm:grid-cols-2">
             {groups.map((group, groupIndex) => {
               const legendId = `${baseId}-${groupIndex}`;
               const start = starts[groupIndex];
               const body =
                 group.layout === "keys" ? (
-                  <div className="flex flex-wrap gap-[4px]">
+                  <div className="flex flex-wrap gap-1">
                     {group.items.map((item, offset) => (
                       <PlayKey
                         key={item.id}
@@ -148,7 +136,7 @@ export function VideoPlayer({ name, label, poster, groups, className }) {
           </div>
 
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <div className="flex items-center gap-[3px]">
+            <div className="flex items-center gap-1">
               <button
                 type="button"
                 onClick={() => step(-1)}
@@ -206,7 +194,7 @@ export function VideoPlayer({ name, label, poster, groups, className }) {
             <Photo
               key={video.id}
               frame={false}
-              src={video.poster ?? poster ?? youtubePoster(video.id)}
+              src={poster ?? youtubePoster(video.id)}
               alt=""
               ratio="16 / 9"
               sizes="(min-width: 64rem) 60vw, 100vw"

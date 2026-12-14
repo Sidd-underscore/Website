@@ -6,19 +6,13 @@ import {
   FlipProgress,
   useAutoFlip,
 } from "@/components/site/live";
-import { SectionTitle, blockColour } from "@/components/site/text";
+import { SectionTitle } from "@/components/site/text";
 import { Photo } from "@/components/ui/photo";
 import { PixelIcon } from "@/components/ui/pixel-icon";
 import { VideoPlayer } from "@/components/ui/video-player";
 import { showTitle } from "@/data/shows";
 import { SITE } from "@/data/site.mjs";
 import { cn } from "@/lib/utils";
-
-/*
-  P300 LIGHTS. The renders flip on a monitor, a contact sheet picks any
-  of them, the steps explain how a show is made, and one player carries
-  every show.
-*/
 
 const STEPS = [
   {
@@ -63,17 +57,12 @@ function Monitor({ snapshots }) {
       className="flex min-w-0 flex-col"
       {...flip.pauseProps}
     >
-      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2 pb-3">
-        <h2
-          id="monitor-heading"
-          className="section-title flex items-baseline gap-x-[0.35em]"
-        >
-          <span
-            aria-hidden="true"
-            className={cn("inline-block size-[0.5em]", blockColour("yellow"))}
-          />
-          Renders
-        </h2>
+      <SectionTitle
+        id="monitor-heading"
+        title="Renders"
+        color="yellow"
+        className="pb-3"
+      >
         <FlipControls
           label="render"
           index={flip.index}
@@ -82,7 +71,7 @@ function Monitor({ snapshots }) {
           onStep={flip.step}
           onToggle={flip.toggle}
         />
-      </div>
+      </SectionTitle>
       <FlipProgress
         key={flip.index}
         running={flip.running}
@@ -97,7 +86,7 @@ function Monitor({ snapshots }) {
         ratio="16 / 9"
         fit={current.plot ? "contain" : "cover"}
         sizes="(min-width: 64rem) 62vw, 100vw"
-        priority
+        eager
         className="mt-4"
       />
       <p className="pixel flex justify-between gap-x-4 pt-2">

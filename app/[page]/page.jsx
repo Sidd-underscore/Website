@@ -1,12 +1,6 @@
 import { forbidden, notFound, redirect, unauthorized } from "next/navigation";
 import { buildDirectory, findPage } from "@/lib/pages";
 
-/*
-  Page-number addressing: sidd.studio/300 opens the Lights page. The
-  service numbers are real too: /401, /403 and /404 show those screens. 500 is
-  Projects.
-*/
-
 export function generateStaticParams() {
   return buildDirectory()
     .filter((page) => !page.hidden && page.path !== "/" + page.number)
@@ -38,6 +32,5 @@ export default async function NumberedPage({ params }) {
   const entry = /^\d{3}$/.test(page) ? findPage(page) : undefined;
   if (!entry || entry.hidden) notFound();
 
-  // Temporary on purpose: numbers follow data order and can move.
   redirect(entry.path);
 }

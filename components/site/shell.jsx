@@ -11,7 +11,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { cn } from "@/lib/utils";
-import { SiteContext, useReducedMotion } from "@/components/site/state";
+import { SiteContext, isTyping, useReducedMotion } from "@/components/site/state";
 import { PixelIcon } from "@/components/ui/pixel-icon";
 import { RemoteDock } from "@/components/site/remote-dock";
 
@@ -190,12 +190,7 @@ export function SiteShell({ directory, badgePages, children }) {
         return;
       }
 
-      // Count from the page on screen now, read fresh rather than from a
-      // value captured at render.
-      const from =
-        directory.find((item) => item.path === pathname)?.number ??
-        (Number(/^\/(\d{3})$/.exec(pathname)?.[1]) || 404);
-      const sequence = searchSequence(from, number);
+      const sequence = searchSequence(currentNumber, number);
       let step = 0;
       setSearching(sequence[0]);
       timerRef.current = setInterval(() => {
@@ -205,15 +200,14 @@ export function SiteShell({ directory, badgePages, children }) {
           if (step === sequence.length - 1) arrive();
           return;
         }
-        // Still waiting on the page: keep the carousel turning.
-        // Null means the page arrived between this tick and the interval
-        // being cleared: leave it stopped.
+
+
         setSearching((value) =>
           value === null ? null : value >= 899 ? 100 : value + 1,
         );
       }, 45);
     },
-    [directory, pathname, reducedMotion, router, updateEntry],
+    [currentNumber, directory, pathname, reducedMotion, router, updateEntry],
   );
 
   const pushDigit = useCallback(
@@ -226,27 +220,16 @@ export function SiteShell({ directory, badgePages, children }) {
     [jumpTo, updateEntry],
   );
 
-  const openRemote = useCallback(() => setRemoteOpen(true), []);
   const clearEntry = useCallback(() => updateEntry(""), [updateEntry]);
 
-  // Three digits typed anywhere jump to the pag
   useEffect(() => {
     function onKeyDown(event) {
       if (!keys || event.defaultPrevented) return;
       if (event.ctrlKey || event.metaKey || event.altKey) return;
-      const target = event.target;
-      if (
-        target instanceof Element &&
-        target.closest(
-          "input, textarea, select, [contenteditable='true'], [contenteditable='']",
-        )
-      ) {
-        return;
-      }
+      if (isTyping(event)) return;
 
       if (/^[0-9]$/.test(event.key)) {
         event.preventDefault();
-        // Pick the remote up, so the digits show on its readout so cool
         setRemoteOpen(true);
         pushDigit(event.key);
         return;
@@ -258,10 +241,7 @@ export function SiteShell({ directory, badgePages, children }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [keys, pushDigit, updateEntry]);
 
-  const state = useMemo(
-    () => ({ keys, toggleKeys, openRemote }),
-    [keys, toggleKeys, openRemote],
-  );
+  const state = useMemo(() => ({ keys, toggleKeys }), [keys, toggleKeys]);
 
   return (
     <SiteContext.Provider value={state}>
@@ -273,25 +253,21 @@ export function SiteShell({ directory, badgePages, children }) {
       </a>
 
       <header className="border-line bg-ink sticky top-0 z-40 border-b">
-        <div className="page-frame pixel flex flex-wrap items-center gap-x-[1.5ch] gap-y-[5px] py-[5px] whitespace-nowrap">
+        <div className="page-frame pixel flex flex-wrap items-center gap-x-[1.5ch] gap-y-1 py-1 whitespace-nowrap">
           <NextLink href="/">
-            <svg viewBox="0 0 260 16" preserveAspectRatio="none" class="w-full">
-               <text
-                 x="0"
-                 y="17"
-                 textLength="260"
-                 lengthAdjust="spacingAndGlyphs"
-                 class="fill-paper hover:fill-yellow font-bold tracking-tighter font-sans italic"
-               >
-                 SIDD.STUDIO
-               </text>
-             </svg>
+            <svg viewBox="0 0 260 16" preserveAspectRatio="none" className="w-full">
+              <text
+                x="0"
+                y="17"
+                textLength="260"
+                lengthAdjust="spacingAndGlyphs"
+                className="fill-paper hover:fill-yellow font-sans font-bold tracking-tighter italic"
+              >
+                SIDD.STUDIO
+              </text>
+            </svg>
           </NextLink>
 
-          {/* 88x31 badges, the buttons every 2002 homepage lined up, each set
-              in its own type like the HCD poster's city tiles. Below md they
-              take a row of their own under the wordmark and drop their
-              numbers. */}
           <nav
             aria-label="Sections"
             className="order-last w-full md:order-0 md:ml-auto md:w-auto"
