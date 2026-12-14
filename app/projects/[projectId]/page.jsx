@@ -1,10 +1,10 @@
-import { Projects } from "@/components/home/projects";
-import { Link } from "@/components/ui/link";
-import { projects } from "@/lib/projects";
-import { MoveUpRight } from "lucide-react";
-import { Separator } from "@/components/ui/separator";
-import { Button } from "@/components/ui/button";
 import { notFound } from "next/navigation";
+import { isScreenshot, Projects } from "@/components/home/projects";
+import { ProjectPicture } from "@/components/home/project-directory";
+import { Frame, PageTitle, buttonClass } from "@/components/site/text";
+import { PixelIcon } from "@/components/ui/pixel-icon";
+import { projects } from "@/data/projects";
+import { projectNumber } from "@/lib/pages";
 
 export function generateStaticParams() {
   return projects
@@ -13,54 +13,80 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata(props) {
-  const params = await props.params;
-  const { projectId } = params;
+  const { projectId } = await props.params;
   const project = projects.find((e) => e.id === projectId);
 
   if (!project) {
     return {
       title: "Project not found",
-      description: "No project found at this URL.",
+      description: "There's no project at this address.",
     };
   }
 
   return {
     title: project.name + " / Projects",
-    description: project.description,
+    description: project.description.trim(),
   };
 }
 
 export default async function ProjectPage(props) {
-  const params = await props.params;
-  const { projectId } = params;
+  const { projectId } = await props.params;
   const project = projects.find((e) => e.id === projectId);
 
   if (!project) notFound();
 
-  return (
-    <>
-      <div className="bg-[#FF80F2] px-3 py-2 panel">
-        <h1 className="text-5xl font-black uppercase tracking-normal">
-          {project.name}
-        </h1>
+  const number = projectNumber(project);
+  const technologies = (project.technologies ?? []).map((technology) => technology.name);
 
-      {project.url && (
-        <Button asChild variant="default" className="mt-4 w-fit">
-          <Link
-            className="no-underline"
-            target="_blank"
-            href={project.url}
-          >
-            <span>Go to project</span> <MoveUpRight />
-          </Link>
-        </Button>
-      )}
+  return (
+    <Frame className="flex flex-col gap-y-12 pt-8">
+      <PageTitle number={number} title={project.name} color="green" />
+
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)]">
+        <div className="flex min-w-0 flex-col gap-y-6">
+          <p className="text-title leading-snug font-medium">
+            {project.description.trim()}
+          </p>
+          <dl className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 gap-y-2 border-y border-line py-4">
+            <dt className="text-sm font-bold text-mute">Type</dt>
+            <dd className="pixel text-paper uppercase">{project.type.join(", ")}</dd>
+            {technologies.length > 0 ? (
+              <>
+                <dt className="text-sm font-bold text-mute">Built with</dt>
+                <dd className="pixel text-green uppercase">{technologies.join(", ")}</dd>
+              </>
+            ) : null}
+          </dl>
+          {project.url ? (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noreferrer"
+              className={buttonClass("solid", "green")}
+            >
+              Go to the project
+              <PixelIcon name="external" />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          ) : null}
+        </div>
+
+        {project.featuredImage ? (
+          <ProjectPicture
+            image={project.featuredImage}
+            imageName={project.featuredImageName}
+            screen={isScreenshot(project)}
+            name={project.name}
+            ratio="4 / 3"
+            sizes="(min-width: 64rem) 45vw, 100vw"
+            priority
+          />
+        ) : null}
       </div>
 
-      <div className="panel mt-10 p-6">{project.longDescription}</div>
+      <article className="write-up">{project.longDescription}</article>
 
-      <Separator className="mt-10 -mb-10" />
-      <Projects  title="Other Projects" />
-    </>
+      <Projects title="Other projects" exclude={project.id} className="pt-8" />
+    </Frame>
   );
 }

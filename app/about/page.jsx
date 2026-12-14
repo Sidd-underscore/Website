@@ -1,14 +1,11 @@
-import { AboutSplash } from "@/components/about/splash";
+import { AboutPage } from "@/components/about/p101";
 
 export const metadata = {
   title: "About me",
-  description: "Who am I...?",
+  description:
+    "Sidd is a developer, filmmaker and theatrical lighting technician. Learn more about various projects, work experience, and awards.",
 };
 
-export default function AboutPage() {
-  return (
-    <div className="no-max-w">
-      <AboutSplash />
-    </div>
-  );
+export default function About() {
+  return <AboutPage />;
 }

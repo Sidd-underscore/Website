@@ -1,15 +1,48 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import NextLink from "next/link";
+import { useEffect } from "react";
+import { StatusScreen, TestCard } from "@/components/site/status";
+import { buttonClass } from "@/components/site/text";
 
-export default function Error({ reset }) {
+export default function Error({ error, retry, reset }) {
+  useEffect(() => {
+    console.error(error);
+  }, [error]);
+
+  const tryAgain = retry ?? reset;
+
   return (
-    <div className="text-black">
-      <h1 className="text-5xl font-bold">Something went wrong!</h1>
-      <p className="mt-4">Here, let&apos;s try again:</p>
-      <Button className="mt-2" onClick={() => reset()}>
-        Try again
-      </Button>
-    </div>
+    <>
+      <title>Something broke / Sidd</title>
+      <StatusScreen
+        number={500}
+        color="red"
+        title="Something broke"
+        numeral={<TestCard />}
+      >
+        <p className="max-w-[52ch] text-body-lg leading-snug">
+          This page hit an error while loading. Try it again, or go back to
+          the index.
+        </p>
+        {error?.digest ? (
+          <p className="pixel text-mute">
+            ERROR CODE <span className="text-paper">{error.digest}</span>
+          </p>
+        ) : null}
+        <div className="flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={() => tryAgain()}
+            className={buttonClass("solid", "red")}
+          >
+            Try again
+          </button>
+          <NextLink href="/" className={buttonClass("outline")}>
+            Back to the index
+          </NextLink>
+        </div>
+      </StatusScreen>
+    </>
   );
 }

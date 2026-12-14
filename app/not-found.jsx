@@ -1,31 +1,16 @@
-import Link from "next/link";
+import { Searching } from "@/components/site/searching";
+import { StatusScreen } from "@/components/site/status";
 
-export default function NotFound({ prefix }) {
+export const metadata = {
+  title: "Page not found",
+  description:
+    "There's no page at this address on sidd.studio. Pick another one from the index.",
+};
+
+export default function NotFound() {
   return (
-    <div>
-      <h1 className="text-5xl font-bold">
-        <code className="text-6xl">404</code> {prefix} Not Found
-      </h1>
-      <p>Could not find the requested {prefix || "page"} :(</p>
-
-      <div className="mt-4 flex items-start space-x-2">
-        <details>
-          <summary className="mt-0.5 flex w-fit cursor-pointer items-center border-b border-neutral-400 text-sm transition-all hover:border-neutral-500    ">
-            Play a game
-          </summary>
-          <iframe
-            src="https://cal.games"
-            className="absolute -ml-2 h-[434px] w-68 rounded-lg bg-transparent  "
-          />
-        </details>
-        <span>or</span>
-        <Link
-          className="mt-0.5 flex w-fit items-center border-b border-neutral-400 text-sm transition-all hover:border-neutral-500    "
-          href="/"
-        >
-          return home?
-        </Link>
-      </div>
-    </div>
+    <StatusScreen number={404} color="yellow" title="Page not found">
+      <Searching />
+    </StatusScreen>
   );
 }

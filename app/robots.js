@@ -6,8 +6,6 @@ export default function robots() {
       {
         userAgent: "*",
         allow: "/",
-        // The Markdown renderer answers at every page's own URL; the internal
-        // rewrite target has nothing to index.
         disallow: "/md",
       },
     ],

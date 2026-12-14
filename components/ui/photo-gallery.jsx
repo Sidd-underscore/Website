@@ -1,84 +1,84 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Button } from "./button";
-import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
+import { useRef, useState } from "react";
+import { ScrollBar } from "@/components/ui/win-scrollbar";
 
+function pad(value) {
+  return String(value).padStart(2, "0");
+}
+
+/**
+ * A strip of screenshots that scrolls sideways. PREV and NEXT cut straight to
+ * the next picture: no easing, like everything else on the service.
+ */
 export function PhotoGallery({ photos }) {
-  const gallery = useRef(null);
-  const photosRef = useRef([]);
-  const [visibleImageIndex, setVisibleImageIndex] = useState(0);
+  const strip = useRef(null);
+  const [index, setIndex] = useState(0);
 
-  useEffect(() => {
-    photosRef.current = photosRef.current.slice(0, photos.length);
-  }, [photos.length]);
-
-  const updateVisibleImage = useCallback(() => {
-    if (!gallery.current || photos.length === 0) return;
-
-    const scrollLeft = gallery.current.scrollLeft;
-    const imageWidth = photosRef.current[0]?.offsetWidth || 0;
-    const padding = 32;
-
-    const index = Math.floor(scrollLeft / (imageWidth + padding));
-    setVisibleImageIndex(Math.max(0, Math.min(index, photos.length - 1)));
-  }, [photos.length]);
-
-  useEffect(() => {
-    updateVisibleImage();
-  }, [updateVisibleImage]);
-
-  function scrollLeft() {
-    if (!gallery.current) return;
-    const imageWidth = photosRef.current[visibleImageIndex]?.offsetWidth || 0;
-    gallery.current.scrollBy({
-      left: imageWidth + 16,
-      behavior: "smooth",
+  function nearest() {
+    const element = strip.current;
+    if (!element) return 0;
+    const children = [...element.children];
+    let best = 0;
+    children.forEach((child, childIndex) => {
+      if (
+        Math.abs(child.offsetLeft - element.scrollLeft) <
+        Math.abs(children[best].offsetLeft - element.scrollLeft)
+      ) {
+        best = childIndex;
+      }
     });
+    return best;
   }
 
-  function scrollRight() {
-    if (!gallery.current) return;
-    const imageWidth = photosRef.current[visibleImageIndex]?.offsetWidth || 0;
-    gallery.current.scrollBy({
-      left: -(imageWidth + 16),
-      behavior: "smooth",
+  function go(step) {
+    const element = strip.current;
+    if (!element) return;
+    const next = Math.max(0, Math.min(photos.length - 1, nearest() + step));
+    element.scrollTo({
+      left: element.children[next].offsetLeft,
+      behavior: "instant",
     });
+    setIndex(next);
   }
 
   return (
-    <div>
+    <div className="not-prose relative my-[1.2em]">
       <div
-        ref={gallery}
-        onScroll={updateVisibleImage}
-        className="mx-0.5 mt-4 flex max-w-screen gap-4 overflow-x-auto"
+        ref={strip}
+        onScroll={() => setIndex(nearest())}
+        className="relative flex gap-[2ch] overflow-x-auto pb-[0.6em]"
       >
-        {photos.map((photo, index) => (
-          <span ref={(el) => (photosRef.current[index] = el)} key={index}>
+        {photos.map((photo, photoIndex) => (
+          <div key={photoIndex} className="shrink-0">
             {photo}
-          </span>
+          </div>
         ))}
       </div>
-
-      <div className="flex items-center justify-between m-1">
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={scrollRight}
-        >
-          <span className="sr-only">Scroll left</span>
-          <ArrowLeftIcon />
-        </Button>
-
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={scrollLeft}
-        >
-          <span className="sr-only">Scroll right</span>
-          <ArrowRightIcon />
-        </Button>
-      </div>
+      <ScrollBar axis="x" target={strip} />
+      {photos.length > 1 ? (
+        <div className="flex items-baseline gap-[2ch]">
+          <button
+            type="button"
+            onClick={() => go(-1)}
+            disabled={index === 0}
+            className="text-paper hover:bg-paper hover:text-ink disabled:text-edge cursor-pointer px-[1ch] disabled:cursor-default disabled:hover:bg-transparent"
+          >
+            PREV
+          </button>
+          <span className="text-cyan" aria-live="polite">
+            {pad(index + 1)}/{pad(photos.length)}
+          </span>
+          <button
+            type="button"
+            onClick={() => go(1)}
+            disabled={index === photos.length - 1}
+            className="text-paper hover:bg-paper hover:text-ink disabled:text-edge cursor-pointer px-[1ch] disabled:cursor-default disabled:hover:bg-transparent"
+          >
+            NEXT
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }

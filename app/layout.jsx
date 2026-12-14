@@ -1,14 +1,38 @@
-import { Footer } from "@/components/home/footer";
-import { Navbar } from "@/components/home/navbar";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Archivo } from "next/font/google";
+import { Iosevka_Charon, Jacquard_24, VT323 } from "next/font/google";
 import "./globals.css";
-import DitherOverlay from "@/components/dither";
-import WorldwideBackground from "@/components/worldwide-background";
+import { SiteShell } from "@/components/site/shell";
+import { SiteFooter } from "@/components/site/footer";
+import { ScrollBar, ScrollbarScript } from "@/components/ui/win-scrollbar";
 import { buildJsonLd, SITE } from "@/lib/agent-content.mjs";
+import { buildDirectory, BADGE_PAGES } from "@/lib/pages";
 
-const archivo = Archivo({ subsets: ["latin"] });
+// Iosevka Charon carries the words: a quasi-proportional cut of Iosevka with
+// slab-ish terminals, so reading text keeps a little of the machine.
+const iosevka = Iosevka_Charon({
+  weight: ["400", "500", "700"],
+  style: ["normal", "italic"],
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-iosevka",
+  // No metric-matched fallback exists for it; skip the size-adjust guess.
+  adjustFontFallback: false,
+});
+
+// Jacquard 24 is blackletter drawn on a pixel grid: the poster face, kept for
+// a page's one big moment.
+const jacquard = Jacquard_24({
+  weight: "400",
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-jacquard",
+});
+
+// VT323 is the remote's voice: page numbers, keys, labels and code.
+const vt323 = VT323({
+  weight: "400",
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-vt323",
+});
 
 export const metadata = {
   title: { default: SITE.title, template: "%s / Sidd" },
@@ -29,14 +53,22 @@ export const metadata = {
   },
 };
 
+export const viewport = {
+  themeColor: "#000000",
+  colorScheme: "dark",
+};
+
 // schema.org identity graph, so agents can resolve who runs this domain.
 const jsonLd = JSON.stringify(buildJsonLd()).replace(/</g, "\\u003c");
+
+// The page directory the remote and the badges jump by.
+const directory = buildDirectory();
 
 export function TailwindIndicator() {
   if (process.env.NODE_ENV === "production") return null;
 
   return (
-    <div className="fixed bottom-1 left-1 z-9999999999999 flex h-6 w-6 items-center justify-center rounded-full bg-gray-800 p-3 font-mono text-xs text-white">
+    <div className="pixel bg-blue text-paper fixed bottom-12 left-1 z-50 px-[0.5ch]">
       <div className="block sm:hidden">xs</div>
       <div className="hidden sm:block md:hidden">sm</div>
       <div className="hidden md:block lg:hidden">md</div>
@@ -50,42 +82,29 @@ export function TailwindIndicator() {
 export default function RootLayout({ children }) {
   return (
     <html
-      data-scroll-behavior="smooth"
       lang="en"
       suppressHydrationWarning
-      className="relative"
+      className={`${iosevka.variable} ${jacquard.variable} ${vt323.variable}`}
     >
-      <body
-        className={`${archivo.className} text-white selection:bg-[#FFE121] selection:text-black`}
-        style={{ scrollbarGutter: "stable" }}
-      >
+      <body className="bg-ink text-paper min-h-dvh font-sans">
+        {/* Before anything paints: marks <html> where the Windows 98
+            scrollbars have to be drawn in HTML (Firefox). */}
+        <ScrollbarScript />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLd }}
         />
-        <div
-
-          className="justify-left relative flex min-h-screen flex-col items-center overflow-x-hidden overflow-y-scroll p-3 pb-0! md:p-8 2xl:p-14"
-        >
-          <WorldwideBackground />
-          <Navbar />
-          <main className="relative z-10 mt-12 min-h-screen w-full max-w-6xl has-[.no-max-w]:max-w-none lg:mt-14 xl:mt-16">
+        <SiteShell directory={directory} badgePages={BADGE_PAGES}>
+          <main id="main" tabIndex={-1} className="outline-none">
             {children}
           </main>
-          <Footer />
+          <SiteFooter />
+        </SiteShell>
 
-          {/* For screen sizes */}
-          <TailwindIndicator />
-          <Analytics />
-          <SpeedInsights />
-          <DitherOverlay
-            blendMode="overlay"
-            speed={1.5}
-            pixelSize={2}
-            opacity={0.25}
-            amount={0.8}
-          />
-        </div>
+        <ScrollBar page />
+        <TailwindIndicator />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

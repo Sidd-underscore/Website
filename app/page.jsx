@@ -1,16 +1,5 @@
-import { Projects } from "@/components/home/projects";
-import { Work } from "@/components/home/work";
-import { Achievements } from "@/components/home/achievements";
-import { HomeSplash } from "@/components/home/splash";
+import { IndexPage } from "@/components/home/p100";
 
 export default function Home() {
-  return (
-    <div>
-      <HomeSplash />
-
-      <Projects />
-      <Work />
-      <Achievements />
-    </div>
-  );
+  return <IndexPage />;
 }

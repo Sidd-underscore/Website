@@ -1,14 +1,18 @@
 import { Work } from "@/components/home/work";
+import { Frame } from "@/components/site/text";
 
 export const metadata = {
   title: "Work",
-  description: `A list of my work experiences.`,
+  description:
+    "Where Sidd has worked: software development at PayLynxs, research at Rebound, A/V and livestreaming, and technical theatre around Portland.",
 };
 
 export default function WorkPage() {
   return (
-    <>
-      <Work className="m-0" headingLevel="h1" />
-    </>
+    <Frame className="pt-8">
+      <Work
+        headingLevel="h1"
+      />
+    </Frame>
   );
 }

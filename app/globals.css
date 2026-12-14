@@ -1,230 +1,1196 @@
 @import "tailwindcss";
 
-@plugin "tailwindcss-animate";
 @plugin "@tailwindcss/typography";
 
-@custom-variant dark (&:is(.dark *));
-
 @theme {
-  --animate-accordion-down: accordion-down 0.2s ease-out;
-  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --font-sans:
+    var(--font-iosevka), "Iosevka", ui-sans-serif, system-ui, sans-serif;
+  /* VT323 has no dingbats, arrows or legacy-computing blocks: those fall
+     through to Iosevka Charon, which draws all of them. */
+  --font-pixel:
+    var(--font-vt323), var(--font-iosevka), ui-monospace, "Cascadia Mono",
+    Consolas, monospace;
+  --font-mono:
+    var(--font-vt323), ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --font-poster: var(--font-jacquard), "UnifrakturCook", serif;
 
-  @keyframes accordion-down {
-    from {
-      height: 0;
-    }
-    to {
-      height: var(--radix-accordion-content-height);
-    }
-  }
-  @keyframes accordion-up {
-    from {
-      height: var(--radix-accordion-content-height);
-    }
-    to {
-      height: 0;
-    }
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+  --color-mute: #a4a9b5;
+  --color-edge: #686d79;
+  --color-line: #262930;
+
+  --color-red: #ff3b30;
+  --color-green: #45e52c;
+  --color-yellow: #ffe121;
+  --color-blue: #1f2bff;
+  --color-magenta: #ff59f2;
+  --color-cyan: #00d7ff;
+
+  --color-accent: var(--color-paper);
+  --color-accent-hover: var(--color-yellow);
+
+  --color-win: #c0c0c0;
+  --color-win-light: #dfdfdf;
+  --color-win-shade: #808080;
+  --color-win-tip: #ffffe1;
+
+  --color-pink: #ff80f2;
+  --color-shade: #14161b;
+  --color-well: #0b0c0f;
+
+  --text-badge: 0.75rem; /* words on the 88x31 badges */
+  --text-chip: 0.95rem; /* page numbers on the badges */
+  --text-caption: 1.05rem; /* pixel captions and labels */
+  --text-body-lg: 1.15rem; /* notices, a section's opening paragraph */
+  --text-title: 1.3rem; /* names of entries, cards and stories */
+  --text-lede: 1.4rem; /* the line beside or under a page title */
+  --text-head: 1.6rem; /* column heads, the remote's readout */
+
+  --shadow-win-raised:
+    inset -1px -1px var(--color-ink), inset 1px 1px var(--color-paper),
+    inset -2px -2px var(--color-win-shade), inset 2px 2px var(--color-win-light);
+  --shadow-win-sunken:
+    inset -1px -1px var(--color-paper), inset 1px 1px var(--color-win-shade),
+    inset -2px -2px var(--color-win-light), inset 2px 2px var(--color-ink);
+  --shadow-win-pressed:
+    inset -1px -1px var(--color-paper), inset 1px 1px var(--color-ink),
+    inset -2px -2px var(--color-win-light), inset 2px 2px var(--color-win-shade);
+
+  --ease-step: steps(2);
+  --ease-cut: steps(1);
+
+  --gradient-chrome: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #d9dde6 34%,
+    #6f7584 50%,
+    #f4f6fa 64%,
+    #9aa0ad 100%
+  );
+
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-full: 0;
+}
+
+:root {
+  --fs: 17px;
+  --gutter: 16px;
+  --radius: 0;
+  --measure: calc(min(100vw, 1480px) - 2 * var(--gutter) - 1rem);
+  --motion-snap: 100ms;
+  --motion-lift: 120ms;
+  --motion-in: 160ms;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --fs: 18px;
+    --gutter: 28px;
   }
 }
 
-@utility container {
-  margin-inline: auto;
-  padding-inline: 2rem;
-  @media (width >= --theme(--breakpoint-sm)) {
-    max-width: none;
-  }
-  @media (width >= 1400px) {
-    max-width: 1400px;
+@media (width >= 48rem) {
+  html {
+    scroll-padding-top: 4rem;
   }
 }
 
-/*
-  The default border color has changed to `currentColor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
+@media (width >= 96rem) {
+  :root {
+    --fs: 19px;
+    --gutter: 40px;
+  }
+}
 
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
 @layer base {
+  /* Square corners everywhere. */
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentColor);
+    border-color: var(--color-line);
+    border-radius: 0 !important;
+  }
+
+  html {
+    font-size: var(--fs);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    color-scheme: dark;
+    scroll-padding-top: 5.5rem; /* two header rows on a phone */
+    scroll-padding-bottom: 1rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-size: 1rem;
+    line-height: 1.55;
+    font-synthesis: style;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--color-yellow);
+    color: var(--color-ink);
+  }
+
+  input,
+  textarea,
+  [contenteditable] {
+    caret-color: var(--color-yellow);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-yellow);
+    outline-offset: 2px;
+  }
+
+  b,
+  strong {
+    font-weight: 700;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  canvas {
+    image-rendering: pixelated;
   }
 }
 
-.dark {
-  @apply [--accent-color-lighter:#ff80f230] [--accent-color:#ff80f2] [--transparent-color:black];
+@utility pixel {
+  font-family: var(--font-pixel);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: none;
 }
 
-.light {
-  @apply [--accent-color-lighter:#ff80f220] [--accent-color:#ff80f2] [--transparent-color:white];
+.font-pixel {
+  -webkit-font-smoothing: none;
+  font-variant-numeric: tabular-nums;
 }
 
-.dark ::selection {
-  background-color: var(--accent-color);
-  opacity: 1;
-  color: var(--color-neutral-950);
+@utility page-title {
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  font-size: min(
+    8rem,
+    calc(var(--measure) / (var(--longest, 8) * 0.54)),
+    max(calc(var(--measure) / (var(--chars, 8) * 0.54)), 2.5rem)
+  );
 }
 
-.light ::selection {
-  background-color: var(--accent-color);
-  opacity: 1;
-  color: var(--color-neutral-100);
+@utility section-title {
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.05;
+  letter-spacing: -0.005em;
+  font-size: clamp(1.6rem, 1.1rem + 1.8vw, 2.8rem);
 }
 
-.shimmer {
+.face-title {
+  font-size: clamp(3rem, 0.5rem + 11vw, 11rem);
+  line-height: 0.9;
+  overflow-wrap: anywhere;
+}
+
+.face-about {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.face-code {
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(3.75rem, 0.5rem + 14vw, 14rem);
+  line-height: 0.85;
+  -webkit-font-smoothing: none;
+}
+
+/* The badge's ▌ cursor, drawn as a block so it sits on the baseline at any size. */
+.face-code .glyph-cursor::after {
+  content: "";
   display: inline-block;
-  -webkit-mask: linear-gradient(-60deg, #000 30%, #0005, #000 70%) right/300%
-    100%;
-  mask: linear-gradient(-60deg, #000 30%, #0005, #000 70%) right/300% 100%;
-  background-repeat: no-repeat;
-  animation: shimmer 2.5s infinite;
+  width: 0.42em;
+  height: 0.62em;
+  margin-left: 0.08em;
+  background: currentColor;
+  vertical-align: baseline;
 }
 
-@keyframes shimmer {
-  100% {
-    -webkit-mask-position: left;
+.face-lights {
+  font-family: var(--font-poster);
+  font-weight: 400;
+  font-size: clamp(4rem, 1rem + 14vw, 14rem);
+  line-height: 0.8;
+}
+
+.face-film {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.face-number {
+  font-family: var(--font-pixel);
+  font-size: clamp(1.6rem, 1rem + 2.5vw, 3.5rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: none;
+}
+
+[data-face="about"] .section-title {
+  width: fit-content;
+  background: var(--color-blue);
+  color: var(--color-paper);
+  padding: 0.05em 0.3em 0.1em;
+}
+
+[data-face="code"] .section-title {
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  color: var(--color-green);
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.6rem);
+  line-height: 1;
+  -webkit-font-smoothing: none;
+}
+
+[data-face="lights"] .section-title {
+  font-family: var(--font-poster);
+  font-weight: 400;
+  text-transform: none;
+  color: var(--color-yellow);
+  font-size: clamp(2.4rem, 1.6rem + 3vw, 4.4rem);
+  line-height: 0.9;
+}
+
+[data-face="film"] .section-title {
+  color: var(--color-magenta);
+  letter-spacing: 0.12em;
+}
+
+/* The shared sections take the page's colour. */
+/* About is the Windows title-bar blue. Blue text can't be read on black,
+   so its hover (text) is paper, as blue text is everywhere else. */
+[data-face="about"],
+[data-accent="blue"] {
+  --color-accent: var(--color-blue);
+  --color-accent-hover: var(--color-paper);
+}
+
+[data-accent="red"] {
+  --color-accent: var(--color-red);
+  --color-accent-hover: var(--color-red);
+}
+
+[data-face="code"],
+[data-accent="green"] {
+  --color-accent: var(--color-green);
+  --color-accent-hover: var(--color-green);
+}
+
+[data-face="lights"],
+[data-accent="yellow"] {
+  --color-accent: var(--color-yellow);
+  --color-accent-hover: var(--color-yellow);
+}
+
+[data-face="film"],
+[data-accent="magenta"] {
+  --color-accent: var(--color-magenta);
+  --color-accent-hover: var(--color-magenta);
+}
+
+/* On the blue field the square marker would vanish; the field is the marker. */
+[data-face="about"] .section-title > [aria-hidden="true"]:first-child {
+  display: none;
+}
+
+/* Page frame: content sits inside the gutters, the screen stays black. */
+.page-frame {
+  width: 100%;
+  max-width: 1480px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* A dotted leader between a label and its page number. Its row of dots has
+   no intrinsic width, so it fills a line without ever widening one. */
+.leader {
+  flex: 1 1 0;
+  min-width: 1ch;
+  contain: inline-size;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--color-edge);
+}
+
+.leader::before {
+  content: "................................................................................................................................";
+}
+
+/* The bar that fills while a page waits to turn over. It drives the turn:
+   when it fills, the next page comes up. */
+.flip-progress {
+  transform-origin: 0 50%;
+  animation: flip-progress var(--flip, 6s) linear both;
+}
+
+@keyframes flip-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }
 
-body.flex[data-scroll-locked] {
-  @apply p-3 md:p-8 2xl:p-14;
+@media (prefers-reduced-motion: reduce) {
+  .flip-progress {
+    animation: none;
+  }
 }
 
-/* For hydration errors */
+/* Checkerboard, the pattern a 50% dither leaves behind. */
+.checker-surface {
+  background-color: var(--color-ink);
+  background-image: conic-gradient(
+    var(--checker, var(--color-blue)) 25%,
+    transparent 0 50%,
+    var(--checker, var(--color-blue)) 0 75%,
+    transparent 0
+  );
+  background-size: 0.6rem 0.6rem;
+}
 
+/* Two rows of checkers under a page title, in the page's colour. */
+.checker-strip {
+  height: 10px;
+  background-image: conic-gradient(
+    currentColor 25%,
+    transparent 0 50%,
+    currentColor 0 75%,
+    transparent 0
+  );
+  background-size: 10px 10px;
+}
+
+/* Where a photograph is still loading, or has transparent edges, a dark
+   checker shows through, the way an image editor shows nothing. */
+.photo-ground {
+  background-color: var(--color-ink);
+  background-image: conic-gradient(
+    var(--color-shade) 25%,
+    transparent 0 50%,
+    var(--color-shade) 0 75%,
+    transparent 0
+  );
+  background-size: 16px 16px;
+}
+
+/* Microinteractions. Colour changes stay instant, the way a teletext screen
+   redraws. Things that move travel in two quick frames, so a press reads
+   as a mechanical key going down rather than a fade. */
+@layer components {
+  .key-lift {
+    transition:
+      translate var(--motion-snap) var(--ease-step),
+      box-shadow var(--motion-snap) var(--ease-step);
+  }
+
+  .key-lift:where(:hover, :focus-visible):not(
+      :disabled,
+      [aria-disabled="true"]
+    ) {
+    translate: -2px -2px;
+    box-shadow: 2px 2px 0 var(--key-shadow, var(--color-yellow));
+  }
+
+  .key-lift:active:not(:disabled, [aria-disabled="true"]) {
+    translate: 0 0;
+    box-shadow: 0 0 0 transparent;
+    transition-duration: 0ms;
+  }
+
+  /* A photograph's frame, which lights up when the photo is a link. */
+  .photo-frame {
+    border: 2px solid var(--color-paper);
+  }
+
+  .photo-frame img {
+    transition: scale 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  :is(a, button):where(:hover, :focus-visible) .photo-frame {
+    border-color: var(--color-yellow);
+  }
+
+  :is(a, button):hover .photo-frame img {
+    scale: 1.035;
+  }
+}
+
+/* Pixel icons that move. Each move is two or three frames, never a tween,
+   so the icons stay pixels. Hover moves play while the pointer is on the
+   control; the rest play once, when an icon first appears. */
+:is(a, button):where(:hover, :focus-visible) [data-icon="external"] {
+  translate: 2px -2px;
+}
+
+:is(a, button):where(:hover, :focus-visible) [data-icon="arrow"] {
+  translate: 3px 0;
+}
+
+[data-icon="external"],
+[data-icon="arrow"],
+[data-icon="close"],
+[data-icon="down"] {
+  transition:
+    translate var(--motion-snap) var(--ease-step),
+    rotate var(--motion-lift) var(--ease-step);
+}
+
+:is(a, button):where(:hover, :focus-visible) [data-icon="close"] {
+  rotate: 90deg;
+}
+
+[data-state="open"] [data-icon="down"],
+details[open] > summary [data-icon="down"] {
+  rotate: 180deg;
+}
+
+/* A row that opens: its arrow leans the way it will go when pointed at. */
+summary:where(:hover, :focus-visible) [data-icon="down"] {
+  translate: 0 2px;
+}
+
+details[open] > summary:where(:hover, :focus-visible) [data-icon="down"] {
+  translate: 0 -2px;
+}
+
+/* The envelope hops when the link to it is under the pointer. */
+:is(a, button):hover [data-icon="mail"] {
+  animation: pi-hop 420ms steps(1);
+}
+
+@keyframes pi-hop {
+  33% {
+    translate: 0 -3px;
+  }
+  66% {
+    translate: 0 -1px;
+  }
+}
+
+/* The download arrow keeps dropping while it's pointed at. */
+:is(a, button):hover [data-icon="download"] {
+  animation: pi-drop 600ms steps(1) infinite;
+}
+
+@keyframes pi-drop {
+  50% {
+    translate: 0 2px;
+  }
+}
+
+/* A tick draws in left to right; play and pause pop as they swap. */
+[data-icon="check"] {
+  animation: pi-draw var(--motion-in) steps(4) both;
+}
+
+@keyframes pi-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+[data-icon="play"],
+[data-icon="pause"] {
+  animation: pi-pop var(--motion-in) var(--ease-step) both;
+}
+
+@keyframes pi-pop {
+  from {
+    scale: 1.5;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-icon] {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* The remote's directory window unrolls, a few rows a frame. */
+.remote-in {
+  animation: remote-in var(--motion-in) steps(4) both;
+}
+
+@keyframes remote-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* The next place a digit will land. */
+.blink {
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .key-lift,
+  .photo-frame img {
+    transition: none;
+  }
+
+  .key-lift:where(:hover, :focus-visible):not(
+      :disabled,
+      [aria-disabled="true"]
+    ) {
+    translate: none;
+    box-shadow: none;
+  }
+
+  :is(a, button):hover .photo-frame img {
+    scale: none;
+  }
+
+  .remote-in,
+  .blink {
+    animation: none;
+  }
+}
+
+/* Long project write-ups come in as Tailwind Typography, tuned to the
+   screen: white text, cyan links, grey for the quiet parts. */
+.write-up .prose {
+  --tw-prose-body: var(--color-paper);
+  --tw-prose-headings: var(--color-paper);
+  --tw-prose-lead: var(--color-paper);
+  --tw-prose-links: var(--color-cyan);
+  --tw-prose-bold: var(--color-paper);
+  --tw-prose-counters: var(--color-mute);
+  --tw-prose-bullets: var(--color-mute);
+  --tw-prose-hr: var(--color-line);
+  --tw-prose-quotes: var(--color-paper);
+  --tw-prose-quote-borders: var(--color-edge);
+  --tw-prose-captions: var(--color-mute);
+  --tw-prose-code: var(--color-green);
+  --tw-prose-pre-code: var(--color-green);
+  --tw-prose-pre-bg: var(--color-well);
+  --tw-prose-th-borders: var(--color-edge);
+  --tw-prose-td-borders: var(--color-line);
+  font-size: var(--text-body-lg);
+  line-height: 1.65;
+  /* Text and pictures both run the full width of the page. */
+  max-width: none;
+}
+
+/* Pictures fill the column, framed like every photo on the site. */
+.write-up .prose :where(img, video) {
+  width: 100%;
+  height: auto;
+  margin-block: 1.75em 0;
+}
+
+.write-up .prose :where(img, video) + :where(:not(.caption)) {
+  margin-top: 1.75em;
+}
+
+/* Captions and credits: small print under the picture, left-aligned. */
+.write-up .caption {
+  font-family: var(--font-pixel);
+  font-size: var(--text-caption);
+  -webkit-font-smoothing: none;
+  line-height: 1.3;
+  color: var(--color-mute);
+  text-align: left;
+  margin-block: 0.6em 2em;
+}
+
+.write-up .caption :where(a) {
+  color: var(--color-cyan);
+}
+
+.write-up :where(h2) {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  margin-block: 2.2em 0.6em;
+}
+
+.write-up :where(h3, h4) {
+  font-weight: 700;
+  font-size: var(--text-title);
+  line-height: 1.25;
+  margin-block: 2em 0.5em;
+}
+
+.write-up .prose :where(a) {
+  font-weight: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.write-up .prose :where(a):hover {
+  color: var(--color-paper);
+}
+
+.write-up .prose :where(code)::before,
+.write-up .prose :where(code)::after {
+  content: none;
+}
+
+/* Hydration guard: invalid nesting paints red in development and production. */
 p ul,
 button button,
 p div {
   background-color: red !important;
 }
 
-/* For color picker */
+/* ---------------------------------------------------------------------------
+   Early web. The Y2K marks wear gradients; pages get one poster moment.
+--------------------------------------------------------------------------- */
 
-.react-colorful__pointer.react-colorful__saturation-pointer {
-  width: 16px !important;
-  height: 16px !important;
-  border-radius: 50% !important;
+.y2k-mark {
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  vertical-align: middle;
 }
 
-/*
-  ---break---
-*/
-
-:root {
-  --radius: 0.2rem;
-  --accent-color: #ff80f2;
-  --accent-color-lighter: #ff80f230;
-  --transparent-color: #050505;
-  --acid: #45e52c;
-  --signal: #ffe121;
-  --bubblegum: #ff80f2;
-  --electric: #00d7ff;
-  --ink: #050505;
+/* One holographic field for the whole screen: each mark shows its own slice,
+   and scrolling slides the bands across them. */
+.y2k-iris {
+  background-image: repeating-linear-gradient(
+    120deg,
+    var(--color-pink) 0,
+    var(--color-yellow) 7rem,
+    var(--color-green) 12rem,
+    var(--color-cyan) 17rem,
+    var(--color-pink) 23rem
+  );
+  background-attachment: fixed;
 }
 
-html {
-  background: white;
-  scroll-behavior: smooth;
+.y2k-chrome {
+  background-image: var(--gradient-chrome);
 }
 
-button,
-a,
-input,
-textarea,
-select {
-  image-rendering: pixelated;
+/* The poster ground: a flat blue field with paper type, the way the tour
+   posters print. Once, on About. */
+.ground-blue {
+  background-color: var(--color-blue);
+  color: var(--color-paper);
 }
 
-.chrome-surface {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(98, 98, 98, 0.45)),
-    var(--chrome);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -14px 18px rgba(0, 0, 0, 0.28),
-    6px 6px 0 #000;
+/* The poster face. Jacquard is a blackletter on a pixel grid: set it in
+   mixed case (blackletter capitals in a row can't be read) and large. */
+@utility poster {
+  font-family: var(--font-poster);
+  font-weight: 400;
+  font-stretch: normal;
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 0.82;
 }
 
-.panel {
-  border: 2px solid #000;
-  color: #050505;
-  box-shadow:
-    7px 7px 0 #000,
-    0 0 0 2px rgba(255, 255, 255, 0.26);
+/* ---------------------------------------------------------------------------
+   Windows 98. The remote opens as a little program window: silver face,
+   bevelled edges, a blue title bar, sunken white fields. Bevels are four
+   inset hairlines, light on the top left and dark on the bottom right;
+   pressing a button swaps them.
+--------------------------------------------------------------------------- */
+
+/* Every scrollbar is a Windows 98 one: a 16px bar with a dithered
+   gray-on-black track, a raised silver thumb and bevelled arrow keys
+   that press in. Chrome, Edge and Safari draw it in full; Firefox can only
+   colour its own bar, so it gets a silver thumb on a dark track. */
+@layer base {
+  /* Like Windows 98, the page always has its vertical bar, even when there
+     is nothing to scroll (then it is an empty track with its arrows). */
+  html {
+    overflow-y: scroll;
+  }
+
+  ::-webkit-scrollbar {
+    width: 16px;
+    height: 16px;
+  }
+
+  ::-webkit-scrollbar-track {
+    /* Gray on black rather than Windows' white on silver, so the silver
+       thumb stands out clearly against it. */
+    background-color: var(--color-ink);
+    background-image: conic-gradient(
+      var(--color-win-shade) 25%,
+      transparent 0 50%,
+      var(--color-win-shade) 0 75%,
+      transparent 0
+    );
+    background-size: 2px 2px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    min-height: 16px;
+    min-width: 16px;
+    background-color: var(--color-win);
+    box-shadow: var(--shadow-win-raised);
+  }
+
+  ::-webkit-scrollbar-corner {
+    background-color: var(--color-win);
+  }
+
+  ::-webkit-scrollbar-button {
+    display: none;
+  }
+
+  ::-webkit-scrollbar-button:single-button:vertical:decrement:start,
+  ::-webkit-scrollbar-button:single-button:vertical:increment:end,
+  ::-webkit-scrollbar-button:single-button:horizontal:decrement:start,
+  ::-webkit-scrollbar-button:single-button:horizontal:increment:end {
+    display: block;
+    width: 16px;
+    height: 16px;
+    background-color: var(--color-win);
+    /* The arrows are cells of the icon sheet (row 4), at half size. */
+    background-image: url("/icons.svg");
+    background-size: 252px 126px;
+    background-repeat: no-repeat;
+    box-shadow: var(--shadow-win-raised);
+  }
+
+  ::-webkit-scrollbar-button:single-button:vertical:decrement:start {
+    background-position: -191px -65px;
+  }
+
+  ::-webkit-scrollbar-button:single-button:vertical:decrement:start:active {
+    background-position: -190px -64px;
+  }
+
+  ::-webkit-scrollbar-button:single-button:vertical:increment:end {
+    background-position: -212px -65px;
+  }
+
+  ::-webkit-scrollbar-button:single-button:vertical:increment:end:active {
+    background-position: -211px -64px;
+  }
+
+  ::-webkit-scrollbar-button:single-button:horizontal:decrement:start {
+    background-position: -233px -65px;
+  }
+
+  ::-webkit-scrollbar-button:single-button:horizontal:decrement:start:active {
+    background-position: -232px -64px;
+  }
+
+  ::-webkit-scrollbar-button:single-button:horizontal:increment:end {
+    background-position: -2px -86px;
+  }
+
+  ::-webkit-scrollbar-button:single-button:horizontal:increment:end:active {
+    background-position: -1px -85px;
+  }
+
+  /* Pressed, the key sinks and its arrow moves a pixel down and right
+     (the :active positions above). */
+  ::-webkit-scrollbar-button:active {
+    box-shadow: var(--shadow-win-pressed);
+  }
+
+  /* Setting scrollbar-color would switch Chrome's drawn bar off, so only
+     browsers without it (Firefox) get the colours. */
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-color: var(--color-win) var(--color-win-shade);
+    }
+  }
 }
 
-.card {
-  border: 2px solid #000;
-  background:
-    linear-gradient(135deg, rgba(255, 128, 242, 0.12), transparent 32%),
-    linear-gradient(315deg, rgba(34, 255, 0, 0.12), transparent 34%),
-    rgba(255, 255, 255, 0.92);
-  color: #050505;
-  box-shadow: 6px 6px 0 #000;
+/* Firefox won't draw the bar above, and its own fades away, so there the
+   bar is drawn in HTML (components/ui/win-scrollbar.jsx) with the same
+   parts. The head script in app/layout.jsx sets .drawn-scrollbars on <html>
+   where that is needed: the native bars hide, the page gives up 16px on the
+   right to its fixed bar, and a scrolling box grows a 16px border on the side
+   its bar covers, where a native bar would sit. */
+@layer components {
+  html.drawn-scrollbars {
+    scrollbar-width: none;
+  }
+
+  html.drawn-scrollbars body {
+    margin-right: 16px;
+  }
+
+  .drawn-scrollbars [data-drawn-scroll] {
+    scrollbar-width: none;
+  }
+
+  .drawn-scrollbars [data-drawn-scroll="y"][data-overflowing] {
+    border-right: 16px solid transparent;
+  }
+
+  .drawn-scrollbars [data-drawn-scroll="x"][data-overflowing] {
+    border-bottom: 16px solid transparent;
+  }
+
+  .win-scrollbar {
+    position: absolute;
+    display: flex;
+    background-color: var(--color-win);
+    user-select: none;
+    touch-action: none;
+  }
+
+  .win-scrollbar[hidden] {
+    display: none;
+  }
+
+  .win-scrollbar[data-axis="y"] {
+    flex-direction: column;
+    width: 16px;
+  }
+
+  .win-scrollbar[data-axis="x"] {
+    height: 16px;
+  }
+
+  .page-scrollbar {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+  }
+
+  .drawn-scrollbars .page-scrollbar {
+    display: flex;
+  }
+
+  .win-scrollbar-key {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    background-color: var(--color-win);
+    background-image: url("/icons.svg");
+    background-size: 252px 126px;
+    background-repeat: no-repeat;
+    box-shadow: var(--shadow-win-raised);
+  }
+
+  .win-scrollbar-key[data-pressed] {
+    box-shadow: var(--shadow-win-pressed);
+  }
+
+  [data-axis="y"] > [data-key="back"] {
+    background-position: -191px -65px;
+  }
+
+  [data-axis="y"] > [data-key="back"][data-pressed] {
+    background-position: -190px -64px;
+  }
+
+  [data-axis="y"] > [data-key="forward"] {
+    background-position: -212px -65px;
+  }
+
+  [data-axis="y"] > [data-key="forward"][data-pressed] {
+    background-position: -211px -64px;
+  }
+
+  [data-axis="x"] > [data-key="back"] {
+    background-position: -233px -65px;
+  }
+
+  [data-axis="x"] > [data-key="back"][data-pressed] {
+    background-position: -232px -64px;
+  }
+
+  [data-axis="x"] > [data-key="forward"] {
+    background-position: -2px -86px;
+  }
+
+  [data-axis="x"] > [data-key="forward"][data-pressed] {
+    background-position: -1px -85px;
+  }
+
+  .win-scrollbar-track {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    /* Gray on black rather than Windows' white on silver, so the silver
+       thumb stands out clearly against it. */
+    background-color: var(--color-ink);
+    background-image: conic-gradient(
+      var(--color-win-shade) 25%,
+      transparent 0 50%,
+      var(--color-win-shade) 0 75%,
+      transparent 0
+    );
+    background-size: 2px 2px;
+  }
+
+  .win-scrollbar-thumb {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: var(--color-win);
+    box-shadow: var(--shadow-win-raised);
+  }
+
+  [data-axis="y"] .win-scrollbar-thumb {
+    width: 100%;
+  }
+
+  [data-axis="x"] .win-scrollbar-thumb {
+    height: 100%;
+  }
 }
 
-.checker-surface {
-  background-image:
-    linear-gradient(45deg, rgba(0, 0, 0, 0.025) 25%, transparent 25%),
-    linear-gradient(-45deg, rgba(0, 0, 0, 0.05) 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, rgba(0, 0, 0, 0.025) 75%),
-    linear-gradient(-45deg, transparent 75%, rgba(0, 0, 0, 0.05) 75%);
-  background-position:
-    0 0,
-    0 12px,
-    12px -12px,
-    -12px 0;
-  background-size: 24px 24px;
+@layer components {
+  .win-raised {
+    background-color: var(--color-win);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-win-raised);
+  }
+
+  .win-sunken {
+    box-shadow: var(--shadow-win-sunken);
+  }
+
+  /* A group box: an etched frame, a dark line over a light one, with its
+     label sitting in the top edge. */
+  .win-group {
+    min-width: 0;
+    border: 1px solid var(--color-win-shade);
+    box-shadow:
+      1px 1px 0 var(--color-paper),
+      inset 1px 1px 0 var(--color-paper);
+    padding: 0.35em 0.6em 0.6em;
+  }
+
+  .win-group > legend {
+    padding-inline: 0.8ch;
+    background-color: white;
+  }
+
+  .win-button {
+    cursor: pointer;
+    background-color: var(--color-win);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-win-raised);
+  }
+
+  .win-button:hover {
+    background-color: var(--color-win-light);
+  }
+
+  .win-button:active,
+  .win-button:is([aria-pressed="true"], [aria-expanded="true"], [aria-selected="true"]) {
+    background-color: var(--color-win-light);
+    box-shadow: var(--shadow-win-pressed);
+  }
+
+  /* The pressed face sits a pixel down and right, as Windows draws it. */
+  .win-button:active > *,
+  .win-button:is([aria-pressed="true"], [aria-expanded="true"], [aria-selected="true"]) > * {
+    translate: 1px 1px;
+  }
+
+  /* Inside a window, focus is the dotted rectangle Windows draws, in ink:
+     yellow can't be seen on silver. */
+  .win :focus-visible {
+    outline: 1px dotted var(--color-ink);
+    outline-offset: -4px;
+  }
+
+  .win a:focus-visible {
+    outline-color: var(--color-paper);
+    outline-offset: -2px;
+  }
+
+  /* On a window's black screen (the Explorer's files and web view), the
+     dotted focus rectangle is drawn in paper. */
+  .win .win-screen :focus-visible {
+    outline-color: var(--color-paper);
+    outline-offset: 2px;
+  }
+
+  /* ...except on the helper's pale yellow balloon, where it's ink again. */
+  .win .win-screen .win-tip :focus-visible {
+    outline-color: var(--color-ink);
+  }
 }
 
-.glitch-box {
-  position: relative;
+/* ---------------------------------------------------------------------------
+   Glyphs. A small vocabulary of Unicode symbols, each with one job, drawn by
+   Iosevka Charon (which covers dingbats, arrows, block elements, box drawing
+   and Symbols for Legacy Computing). Animated glyphs swap characters in
+   steps, never ease; reduced motion freezes them on one frame.
+--------------------------------------------------------------------------- */
+
+/* ☞ The pointer. A row's label makes room and the hand steps in. */
+.row-label::before {
+  content: "☞";
+  display: inline-block;
+  width: 0;
+  overflow: hidden;
+  vertical-align: bottom;
+  transition: width var(--motion-snap) var(--ease-step);
 }
 
-.glitch-box::before,
-.glitch-box::after {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  content: "";
-  mix-blend-mode: multiply;
+/* The hand is drawn wider than a VT323 cell, so its room is measured in em. */
+.group:is(:hover, :focus-visible) .row-label::before {
+  width: 1.5em;
 }
 
-.glitch-box::before {
-  transform: translate(3px, -2px);
-  border: 2px solid var(--acid);
+/* ▖▘▝▗ Working: a quadrant turning, while something is being looked for. */
+.glyph-spin::after {
+  content: "▖";
+  display: inline-block;
+  width: 1ch;
+  animation: glyph-spin 480ms steps(1) infinite;
 }
 
-.glitch-box::after {
-  transform: translate(-3px, 2px);
-  border: 2px solid var(--bubblegum);
-}
-
-.marquee-track {
-  animation: marquee 18s linear infinite;
-}
-
-@keyframes marquee {
+@keyframes glyph-spin {
   0% {
-    transform: translateX(0);
+    content: "▖";
   }
-  100% {
-    transform: translateX(-50%);
+  25% {
+    content: "▘";
+  }
+  50% {
+    content: "▝";
+  }
+  75% {
+    content: "▗";
   }
 }
 
-/*
-  ---break---
-*/
+/* ▌ The cursor, a half block blinking where you could type. */
+.glyph-cursor::after {
+  content: "▌";
+  animation: blink 1s steps(1) infinite;
+}
 
-@theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+/* ░▒▓ A locked page's noise drifts sideways in jumps. */
+.scramble-row {
+  animation: scramble-drift 6s steps(12) infinite;
+}
+
+@keyframes scramble-drift {
+  to {
+    translate: -50% 0;
+  }
+}
+
+/* ✦ Small-print bullets in write-ups. */
+.write-up .prose :where(ul > li)::marker {
+  content: "✦  ";
+  color: var(--color-mute);
+}
+
+/* ↗ A link in a write-up that leaves the site says so. */
+.write-up .prose :where(a[href^="http"]:not(:has(img)))::after {
+  content: "\2009↗";
+  text-decoration: none;
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row-label::before {
+    transition: none;
+  }
+  .glyph-spin::after,
+  .glyph-cursor::after,
+  .scramble-row {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   The About helper (the chrome S): a blink every few seconds, a one-pixel
+   bob, and its balloon popping up in three steps. All still for reduced
+   motion.
+--------------------------------------------------------------------------- */
+.helper-eyes {
+  /* The middle of the eyes in their 42 x 42 cell, so a blink closes in place. */
+  transform-origin: 51% 24%;
+  animation: helper-blink 4.6s steps(1) infinite;
+}
+
+.helper-brows {
+  animation: helper-brows 9s steps(1) infinite;
+}
+
+.helper-body {
+  animation: helper-bob 2.4s steps(1) infinite;
+}
+
+.helper-balloon {
+  animation: helper-pop 180ms steps(3) both;
+}
+
+@keyframes helper-blink {
+  0%, 94%, 100% { scale: 1 1; }
+  96% { scale: 1 0.12; }
+}
+
+@keyframes helper-brows {
+  0%, 60%, 68%, 100% { translate: 0 0; }
+  62% { translate: 0 -2px; }
+}
+
+@keyframes helper-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -2px; }
+}
+
+@keyframes helper-pop {
+  from { opacity: 0; translate: 0 6px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helper-eyes,
+  .helper-brows,
+  .helper-body,
+  .helper-balloon {
+    animation: none;
+  }
 }

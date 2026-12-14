@@ -1,87 +1,64 @@
-import { Separator } from "@/components/ui/separator";
-import { work } from "@/lib/work";
-import { Work } from "@/components/home/work";
-import { CalendarClock, Pin } from "lucide-react";
 import { notFound } from "next/navigation";
+import { Work } from "@/components/home/work";
+import { WorkDetails } from "@/components/home/work-listings";
+import { Frame, PageTitle } from "@/components/site/text";
+import { workNumber } from "@/lib/pages";
+import { work } from "@/data/work";
 
 export function generateStaticParams() {
   return work.map((workItem) => ({ workId: workItem.id }));
 }
 
 export async function generateMetadata(props) {
-  const params = await props.params;
-  const { workId } = params;
+  const { workId } = await props.params;
   const workItem = work.find((e) => e.id === workId);
 
   if (!workItem) {
     return {
-      title: "Work not found",
-      description: "No work found at this URL.",
+      title: "Role not found",
+      description: "There's no role at this address.",
     };
   }
 
   return {
     title: workItem.name + " / Work",
-    description: workItem.description,
+    description: `${workItem.name}, ${workItem.location}, ${workItem.dates}.`,
   };
 }
 
 export default async function WorkPage(props) {
-  const params = await props.params;
-  const { workId } = params;
+  const { workId } = await props.params;
   const workItem = work.find((e) => e.id === workId);
 
   if (!workItem) notFound();
 
   return (
-    <>
-      <div className="panel gap-3 bg-[#45e52c] px-3 py-2">
-        <h1 className="text-5xl font-black tracking-normal uppercase">
-          {workItem.name}
-        </h1>
-      </div>
+    <Frame className="flex flex-col gap-y-12 pt-8">
+      <PageTitle number={workNumber(workItem)} title={workItem.name} color="paper" />
 
-      <div className="panel mt-10 flex flex-wrap items-center gap-3 p-6">
-        <span className="m-0 flex items-center gap-2 border-l-4 border-[#45e52c] pl-2 text-sm font-bold">
-          <Pin className="size-4 shrink-0" />
-          <span>{workItem.location}</span>
-        </span>
-        <span className="m-0 flex items-center gap-2 border-l-4 border-[#FFE121] pl-2 text-sm font-bold">
-          <CalendarClock className="size-4 shrink-0" />
-          <span>{workItem.dates}</span>
-        </span>
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+        <dl className="grid grid-cols-[5rem_minmax(0,1fr)] gap-x-4 gap-y-2 border-y border-line py-4 lg:sticky lg:top-24">
+          <dt className="text-sm font-bold text-mute">Where</dt>
+          <dd className="text-paper">{workItem.location}</dd>
+          <dt className="text-sm font-bold text-mute">When</dt>
+          <dd className="pixel text-paper">{workItem.dates.toUpperCase()}</dd>
+          <dt className="text-sm font-bold text-mute">Type</dt>
+          <dd className="pixel text-paper uppercase">{workItem.type.join(", ")}</dd>
+        </dl>
 
-        <div className="p-4">
-          {typeof workItem.details[0] === "object" ? (
-            workItem.details.map((details) => (
-              <div key={details.title} className="mb-4">
-                <strong>{details.title}</strong>
-                <ul className="list-disc text-left">
-                  {details.items.map((item) => (
-                    <li className="opacity-75" key={item}>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))
-          ) : (
-            <ul className="list-disc text-left">
-              {workItem.details.map((item) => (
-                <li className="opacity-75" key={item}>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          )}
+        <div className="flex min-w-0 flex-col gap-y-6">
+          <div className="text-body-lg text-paper">
+            <WorkDetails details={workItem.details} />
+          </div>
+          {workItem.description ? (
+            <div className="write-up leading-relaxed text-mute [&_p+p]:mt-4">
+              {workItem.description}
+            </div>
+          ) : null}
         </div>
-
-        {workItem.description}
       </div>
 
-      <Separator className="mt-10 -mb-10" />
-
-      <Work title="Other Work Experiences" />
-    </>
+      <Work title="Other work" exclude={workItem.id} className="pt-8" />
+    </Frame>
   );
 }

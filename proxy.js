@@ -77,5 +77,3 @@ export async function proxy(request) {
   response.headers.append("Vary", "Accept");
   return response;
 }
-
-export default proxy;
