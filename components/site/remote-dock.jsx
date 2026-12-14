@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { PixelIcon } from "@/components/ui/pixel-icon";
 import { isTyping, useReducedMotion, useSite } from "@/components/site/state";
+import { createZapper } from "@/components/site/remote-zap";
 import { BADGE_PAGES, FIXED_PAGES } from "@/data/pages";
 
 const MODEL_URL = "/models/remote.glb";
@@ -123,6 +124,7 @@ export function RemoteDock({
 
   const dockRef = useRef(null);
   const canvasRef = useRef(null);
+  const zapRef = useRef(null);
   const buttonRef = useRef(null);
   const keypadRef = useRef(null);
 
@@ -284,8 +286,25 @@ export function RemoteDock({
         }
       });
 
+      model.updateWorldMatrix(true, true);
+      const body = new THREE.Box3().setFromObject(model);
+      const middle = body.getCenter(new THREE.Vector3());
+      const irMesh = indicators.find((object) => object.name === "ir");
+      let nose = null;
+      if (irMesh) {
+        const ir = new THREE.Box3()
+          .setFromObject(irMesh)
+          .getCenter(new THREE.Vector3());
+        const off = ir.clone().sub(middle);
+        const axis = ["x", "y", "z"].reduce((best, name) =>
+          Math.abs(off[name]) > Math.abs(off[best]) ? name : best,
+        );
+        nose = middle.clone();
+        nose[axis] = off[axis] > 0 ? body.max[axis] : body.min[axis];
+      }
+
       const PRINTS = {
-        status_l: { text: "sidd inc. (tm)", ink: "#000000", from: 0.06, to: 1 },
+        status_l: { text: "sidd & co.", ink: "#000000", from: 0.06, to: 1 },
       };
       for (const host of decalHosts) {
         const print = PRINTS[host.name];
@@ -566,6 +585,7 @@ export function RemoteDock({
 
         placeAt(state.t, now);
         renderer.render(world, camera);
+        zapper.follow();
         if (moving) raf = requestAnimationFrame(frame);
         else {
           running = false;
@@ -577,6 +597,30 @@ export function RemoteDock({
         if (running) return;
         running = true;
         raf = requestAnimationFrame(frame);
+      }
+
+      function onScreen(point) {
+        const v = pose.localToWorld(point.clone()).project(camera);
+        return {
+          x: ((v.x + 1) / 2) * state.width,
+          y: ((1 - v.y) / 2) * state.height,
+        };
+      }
+      const zapper = zapRef.current
+        ? createZapper(zapRef.current, () => {
+            const from = onScreen(nose);
+            const back = onScreen(middle);
+            return {
+              x: from.x,
+              y: from.y,
+              angle: Math.atan2(from.y - back.y, from.x - back.x),
+              reach: Math.hypot(from.x - back.x, from.y - back.y),
+            };
+          })
+        : { fire() {}, follow() {}, stop() {} };
+      function zap() {
+        if (!nose || live.current.reducedMotion) return;
+        zapper.fire();
       }
 
       function pickKey(event) {
@@ -691,10 +735,11 @@ export function RemoteDock({
           drawLcd();
           kick();
         },
-        pulse(name) {
+        pulse(name, { zap: withZap = true } = {}) {
           const key = keyMeshes.get(name);
           state.irGlow = 1;
           if (key && key.target === 0) key.press = 1;
+          if (withZap) zap();
           kick();
         },
         focus(name) {
@@ -723,6 +768,7 @@ export function RemoteDock({
 
       cleanup = () => {
         cancelAnimationFrame(raf);
+        zapper.stop();
         observer.disconnect();
         canvas.removeEventListener("pointermove", onPointerMove);
         canvas.removeEventListener("pointerdown", onPointerDown);
@@ -755,7 +801,7 @@ export function RemoteDock({
   }, [entry, searching, currentNumber, status]);
 
   useEffect(() => {
-    if (searching !== null) scene.current.pulse?.(null);
+    if (searching !== null) scene.current.pulse?.(null, { zap: false });
   }, [searching]);
 
   useEffect(() => {
@@ -824,6 +870,13 @@ export function RemoteDock({
       className="pointer-events-none fixed right-2 bottom-2 z-30 sm:right-4 sm:bottom-4"
       style={{ width: size.w, height: size.h }}
     >
+      {/* The zapper fills this with zap sprites and moves them itself.
+          It comes before the canvas so the remote is drawn over the zaps. */}
+      <div
+        ref={zapRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+      />
       <canvas
         ref={canvasRef}
         aria-hidden="true"

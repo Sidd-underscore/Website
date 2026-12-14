@@ -21,9 +21,9 @@ export default function Error({ error, retry, reset }) {
         title="Something broke"
         numeral={<TestCard />}
       >
-        <p className="max-w-[52ch] text-body-lg leading-snug">
-          This page hit an error while loading. Try it again, or go back to
-          the index.
+        <p className="text-body-lg leading-snug">
+          This page hit an error while loading. Try it again, or go back to the
+          index.
         </p>
         {error?.digest ? (
           <p className="pixel text-mute">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { PixelIcon } from "@/components/ui/pixel-icon";
 import { ScrollBar } from "@/components/ui/win-scrollbar";
@@ -17,7 +17,6 @@ export function DropMenu({
   children,
 }) {
   const [open, setOpen] = useState(false);
-  const [alignRight, setAlignRight] = useState(false);
   const id = useId();
   const wrapRef = useRef(null);
   const buttonRef = useRef(null);
@@ -28,11 +27,6 @@ export function DropMenu({
   }
 
   function show() {
-    const rect = buttonRef.current.getBoundingClientRect();
-
-    setAlignRight(
-      rect.left + Math.max(256, rect.width) > window.innerWidth - 8,
-    );
     setOpen(true);
   }
 
@@ -40,6 +34,20 @@ export function DropMenu({
     setOpen(false);
     if (refocus) buttonRef.current?.focus();
   }
+
+  useLayoutEffect(() => {
+    const menu = menuRef.current;
+    const wrap = wrapRef.current;
+    if (!open || !menu || !wrap) return;
+    const margin = 8;
+    const viewport = document.documentElement.clientWidth;
+    const box = wrap.getBoundingClientRect();
+    const width = menu.offsetWidth;
+    let left = box.left + width > viewport - margin ? box.width - width : 0;
+    left = Math.min(left, viewport - margin - box.left - width);
+    left = Math.max(left, margin - box.left);
+    menu.style.left = `${left}px`;
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -114,8 +122,7 @@ export function DropMenu({
               if (event.target.closest("[data-closes]")) close(true);
             }}
             className={cn(
-              "win-raised absolute top-full z-40 mt-1 max-h-[min(24rem,60vh)] w-max max-w-[calc(100vw-2rem)] min-w-56 overflow-y-auto p-1",
-              alignRight ? "right-0" : "left-0",
+              "win-raised absolute top-full left-0 z-40 mt-1 max-h-[min(24rem,60vh)] w-max max-w-[calc(100vw-2rem)] min-w-56 overflow-y-auto p-1",
               menuClassName,
             )}
           >

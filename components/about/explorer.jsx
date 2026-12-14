@@ -2,7 +2,7 @@
 
 import NextLink from "next/link";
 import { useRouter } from "next/navigation";
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { buttonClass, textColour } from "@/components/site/text";
 import { FileIcon } from "@/components/ui/file-icon";
@@ -10,6 +10,7 @@ import { Photo } from "@/components/ui/photo";
 import { WinFrame } from "@/components/ui/win-frame";
 import { DropMenu, MenuGroup, MenuItem } from "@/components/ui/drop-menu";
 import { Helper } from "@/components/about/helper";
+import { useReducedMotion } from "@/components/site/state";
 
 const OUTLINE = {
   green: "outline-green",
@@ -112,8 +113,47 @@ export function Explorer({ folders }) {
   const id = useId();
   const listRef = useRef(null);
   const viewRef = useRef(null);
+  const tabsRef = useRef(null);
+  const reducedMotion = useReducedMotion();
   const [folderId, setFolderId] = useState(folders[0].id);
   const [selectedKey, setSelectedKey] = useState(null);
+  const [tabRoom, setTabRoom] = useState({ back: false, forward: false });
+
+  // On narrow screens the tabs scroll sideways: keep the open one in view,
+  // also when it was picked from the address menu.
+  useEffect(() => {
+    const strip = tabsRef.current;
+    const tab = document.getElementById(`${id}-tab-${folderId}`);
+    if (!strip || !tab) return;
+    const box = strip.getBoundingClientRect();
+    const at = tab.getBoundingClientRect();
+    if (at.left < box.left) strip.scrollLeft -= box.left - at.left;
+    else if (at.right > box.right) strip.scrollLeft += at.right - box.right;
+  }, [id, folderId]);
+
+  // When the tabs overflow, Windows shows a pair of arrows beside them.
+  // Track which way there is more to see so the arrows can show and dim.
+  useEffect(() => {
+    const strip = tabsRef.current;
+    if (!strip) return;
+    function measure() {
+      const end = strip.scrollWidth - strip.clientWidth;
+      const back = strip.scrollLeft > 1;
+      const forward = strip.scrollLeft < end - 1;
+      setTabRoom((prev) =>
+        prev.back === back && prev.forward === forward
+          ? prev
+          : { back, forward },
+      );
+    }
+    const observer = new ResizeObserver(measure);
+    observer.observe(strip);
+    strip.addEventListener("scroll", measure, { passive: true });
+    return () => {
+      observer.disconnect();
+      strip.removeEventListener("scroll", measure);
+    };
+  }, []);
 
   const folder = folders.find((entry) => entry.id === folderId);
   const items = folder.items;
@@ -132,11 +172,6 @@ export function Explorer({ folders }) {
   function jumpTo(nextFolder, nextKey) {
     setFolderId(nextFolder);
     setSelectedKey(nextKey);
-  }
-
-  function go() {
-    if (item.href) open(item);
-    else router.push(folder.href);
   }
 
   function open(entry) {
@@ -190,38 +225,73 @@ export function Explorer({ folders }) {
     document.getElementById(`${id}-tab-${next.id}`)?.focus();
   }
 
+  function scrollTabs(step) {
+    const strip = tabsRef.current;
+    if (!strip) return;
+    strip.scrollBy({
+      left: step * strip.clientWidth * 0.6,
+      behavior: reducedMotion ? "auto" : "smooth",
+    });
+  }
+
+  const tabArrows = [
+    { step: -1, glyph: "◄", enabled: tabRoom.back },
+    { step: 1, glyph: "►", enabled: tabRoom.forward },
+  ];
+
   const toolbar = (
     <div className="pixel text-ink mt-0.75 flex flex-wrap items-center gap-0.75">
-      <div
-        role="tablist"
-        aria-label="Folders"
-        onKeyDown={onTabKeyDown}
-        className="flex flex-wrap gap-0.75"
-      >
-        {folders.map((entry) => {
-          const current = entry.id === folderId;
-          return (
-            <button
-              key={entry.id}
-              id={`${id}-tab-${entry.id}`}
-              type="button"
-              role="tab"
-              aria-selected={current}
-              aria-controls={`${id}-panel`}
-              tabIndex={current ? 0 : -1}
-              onClick={() => openFolder(entry.id)}
-              className="win-button flex items-center gap-x-[0.6ch] px-[1ch] py-1 uppercase"
-            >
-              <span className="flex items-center gap-x-[0.6ch]">
-                <FileIcon kind="folder" color={entry.color} />
-                {entry.name}
-                <span className="text-win-shade">{entry.number}</span>
-              </span>
-            </button>
-          );
-        })}
+      <div className="flex max-w-full min-w-0 items-stretch gap-0.75">
+        <div
+          ref={tabsRef}
+          role="tablist"
+          aria-label="Folders"
+          onKeyDown={onTabKeyDown}
+          className="flex min-w-0 [scrollbar-width:none] gap-0.75 overflow-x-auto sm:flex-wrap [&::-webkit-scrollbar]:hidden"
+        >
+          {folders.map((entry) => {
+            const current = entry.id === folderId;
+            return (
+              <button
+                key={entry.id}
+                id={`${id}-tab-${entry.id}`}
+                type="button"
+                role="tab"
+                aria-selected={current}
+                aria-controls={`${id}-panel`}
+                tabIndex={current ? 0 : -1}
+                onClick={() => openFolder(entry.id)}
+                className="win-button flex shrink-0 items-center gap-x-[0.6ch] px-[1ch] py-1 uppercase"
+              >
+                <span className="flex items-center gap-x-[0.6ch]">
+                  <FileIcon kind="folder" color={entry.color} />
+                  {entry.name}
+                  <span className="text-win-shade">{entry.number}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        {tabRoom.back || tabRoom.forward ? (
+          // The tabs stay reachable with the arrow keys, so these are only
+          // for pointers and touch.
+          <div aria-hidden="true" className="flex shrink-0">
+            {tabArrows.map(({ step, glyph, enabled }) => (
+              <button
+                key={step}
+                type="button"
+                tabIndex={-1}
+                disabled={!enabled}
+                onClick={() => scrollTabs(step)}
+                className="win-button disabled:text-win-shade disabled:hover:bg-win flex w-[1.5rem] items-center justify-center text-[0.7em] leading-none disabled:cursor-default"
+              >
+                <span>{glyph}</span>
+              </button>
+            ))}
+          </div>
+        ) : null}
       </div>
-      <div className="flex min-w-[16rem] flex-1 items-center gap-x-[1ch] pl-[0.5ch]">
+      <div className="flex min-w-[16rem] flex-1 flex-col gap-y-0.5 sm:flex-row sm:items-center sm:gap-x-[1ch] sm:pl-[0.5ch]">
         <span id={`${id}-address`}>Address</span>
 
         <DropMenu
@@ -247,7 +317,7 @@ export function Explorer({ folders }) {
               </span>
             </>
           }
-          menuClassName="min-w-full"
+          menuClassName="min-w-full max-sm:max-w-full"
         >
           {folders.map((entry) => (
             <MenuGroup
@@ -270,21 +340,6 @@ export function Explorer({ folders }) {
             </MenuGroup>
           ))}
         </DropMenu>
-        <button
-          type="button"
-          onClick={go}
-          title={
-            item.href ? `Open ${item.title}` : `Open all of ${folder.name}`
-          }
-          className="win-button flex items-center gap-x-[0.5ch] px-[1ch] py-1 uppercase"
-        >
-          <span className="flex items-center gap-x-[0.5ch]">
-            Go
-            <span className="text-win-shade">
-              {item.href ? opensAt(item) : `P${folder.number}`}
-            </span>
-          </span>
-        </button>
       </div>
     </div>
   );

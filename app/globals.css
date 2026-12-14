@@ -24,6 +24,9 @@
   --color-green: #45e52c;
   --color-yellow: #ffe121;
   --color-blue: #1f2bff;
+  /* About's blue lifted toward white so it can be read as text on black
+     (5:1, where the field blue is under 3:1). Links to About use it. */
+  --color-blue-lit: #626bff;
   --color-magenta: #ff59f2;
   --color-cyan: #00d7ff;
 
@@ -278,7 +281,7 @@
 
 /* The shared sections take the page's colour. */
 /* About is the Windows title-bar blue. Blue text can't be read on black,
-   so its hover (text) is paper, as blue text is everywhere else. */
+   so its hover (text) is paper; links to About use --color-blue-lit. */
 [data-face="about"],
 [data-accent="blue"] {
   --color-accent: var(--color-blue);
@@ -1025,14 +1028,23 @@ p div {
   }
 
   .win-button:active,
-  .win-button:is([aria-pressed="true"], [aria-expanded="true"], [aria-selected="true"]) {
+  .win-button:is(
+    [aria-pressed="true"],
+    [aria-expanded="true"],
+    [aria-selected="true"]
+  ) {
     background-color: var(--color-win-light);
     box-shadow: var(--shadow-win-pressed);
   }
 
   /* The pressed face sits a pixel down and right, as Windows draws it. */
   .win-button:active > *,
-  .win-button:is([aria-pressed="true"], [aria-expanded="true"], [aria-selected="true"]) > * {
+  .win-button:is(
+      [aria-pressed="true"],
+      [aria-expanded="true"],
+      [aria-selected="true"]
+    )
+    > * {
     translate: 1px 1px;
   }
 
@@ -1186,14 +1198,31 @@ p div {
 }
 
 @keyframes scramble-flicker {
-  0%, 100% { opacity: 0.7; }
-  12% { opacity: 0.9; }
-  13% { opacity: 0.25; }
-  14% { opacity: 0.8; }
-  45% { opacity: 0.65; }
-  46% { opacity: 0.95; }
-  47% { opacity: 0.35; }
-  48% { opacity: 0.8; }
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  13% {
+    opacity: 0.25;
+  }
+  14% {
+    opacity: 0.8;
+  }
+  45% {
+    opacity: 0.65;
+  }
+  46% {
+    opacity: 0.95;
+  }
+  47% {
+    opacity: 0.35;
+  }
+  48% {
+    opacity: 0.8;
+  }
 }
 
 /* ✦ Small-print bullets in write-ups. */
@@ -1244,23 +1273,47 @@ p div {
 }
 
 @keyframes helper-blink {
-  0%, 94%, 100% { scale: 1 1; }
-  96% { scale: 1 0.12; }
+  0%,
+  94%,
+  100% {
+    scale: 1 1;
+  }
+  96% {
+    scale: 1 0.12;
+  }
 }
 
 @keyframes helper-brows {
-  0%, 60%, 68%, 100% { translate: 0 0; }
-  62% { translate: 0 -2px; }
+  0%,
+  60%,
+  68%,
+  100% {
+    translate: 0 0;
+  }
+  62% {
+    translate: 0 -2px;
+  }
 }
 
 @keyframes helper-bob {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -2px; }
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -2px;
+  }
 }
 
 @keyframes helper-pop {
-  from { opacity: 0; translate: 0 6px; }
-  to { opacity: 1; translate: 0 0; }
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

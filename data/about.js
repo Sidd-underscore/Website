@@ -18,10 +18,7 @@ export const ABOUT_COLUMNS = [
     page: 300,
     name: "Lights",
     color: "yellow",
-    files: [
-      { project: "lightshows" },
-      { work: "tech-theatre" },
-    ],
+    files: [{ project: "lightshows" }, { work: "tech-theatre" }],
   },
   {
     id: "film",
@@ -34,6 +31,20 @@ export const ABOUT_COLUMNS = [
       { work: "av-livestreaming" },
     ],
   },
+  {
+    id: "achievements",
+    page: 700,
+    name: "Achievements",
+    color: "red",
+    files: [
+      { achievement: "oregon-cybersecurity-challenge-cup-2026" },
+      { achievement: "congressional-app-challenge-2025" },
+      { achievement: "george-fox-cs-2024" },
+      { achievement: "delf-certifications" },
+      { achievement: "ib-scores" },
+      { achievement: "ap-scores" },
+    ],
+  },
 ];
 
 export const TIMELINE = [
@@ -41,7 +52,8 @@ export const TIMELINE = [
     when: "NOW",
     type: "CODE",
     title: "Software development intern, PayLynxs",
-    detail: "Since summer 2026, engineering in-house workflow automation tooling.",
+    detail:
+      "Since summer 2026, engineering in-house workflow automation tooling.",
     to: { work: "swe-paylynxs" },
   },
   {
@@ -55,21 +67,24 @@ export const TIMELINE = [
     when: "NOW",
     type: "FILM",
     title: "A/V and livestreaming, The Madeleine Parish",
-    detail: "Since 2023, streaming professionally using OBS and PTZOptics cameras.",
+    detail:
+      "Since 2023, streaming professionally using OBS and PTZOptics cameras.",
     to: { work: "av-livestreaming" },
   },
   {
     when: "NOW",
     type: "LIGHTS",
     title: "Theatre technician, Lincoln HS and independant contracting",
-    detail: "Since 2023, working in electrics and projection departments, as well as building sets.",
+    detail:
+      "Since 2023, working in electrics and projection departments, as well as building sets.",
     to: { work: "tech-theatre" },
   },
   {
     when: "2026",
     type: "CODE",
     title: "1st place in the Oregon Cybersecurity Challenge Cup",
-    detail: "Won the Championship round after placing 3rd in the high school league.",
+    detail:
+      "Won the Championship round after placing 3rd in the high school league.",
   },
   {
     when: "2026",
@@ -88,8 +103,10 @@ export const TIMELINE = [
   {
     when: "2025",
     type: "CODE",
-    title: "Honorable mention, Oregon's 1st District Congressional App Challenge",
-    detail: "Built Preparedness & Response for Emergency Planning with Brian Wei.",
+    title:
+      "Honorable mention, Oregon's 1st District Congressional App Challenge",
+    detail:
+      "Built Preparedness & Response for Emergency Planning with Brian Wei.",
     to: { project: "prep" },
   },
   {
@@ -137,7 +154,8 @@ export const TIMELINE = [
     when: "2019",
     type: "CODE",
     title: "Coding Discord bots",
-    detail: "I first learned to code for this, using JavaScript and Discord.js.",
+    detail:
+      "I first learned to code for this, using JavaScript and Discord.js.",
     to: { page: 200 },
   },
 ];

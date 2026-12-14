@@ -12,6 +12,12 @@ const MESSAGE =
 
 const LAYERS = ["body", "eyes", "brows"];
 
+const BODY_OFFSET = 6;
+
+// Eyes and brows sit right of the body's center in the sheet; `left` (not
+// `translate`, which the brow animation owns) pulls them over its middle.
+const FACE_OFFSET = -10;
+
 function HelperFigure({ scale = 1, className }) {
   const [, , cellWidth, cellHeight] = SPRITE["helper-body"];
   const width = `${cellWidth * scale}px`;
@@ -32,6 +38,11 @@ function HelperFigure({ scale = 1, className }) {
             "absolute inset-0",
             layer !== "body" && `helper-${layer}`,
           )}
+          style={
+            layer === "body"
+              ? { translate: `0 ${BODY_OFFSET * scale}px` }
+              : { left: `${FACE_OFFSET * scale}px` }
+          }
         />
       ))}
     </span>

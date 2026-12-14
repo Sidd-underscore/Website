@@ -7,7 +7,7 @@ const TEXT = {
   red: "text-red",
   green: "text-green",
   yellow: "text-yellow",
-  blue: "text-paper",
+  blue: "text-blue-lit",
   magenta: "text-magenta",
   cyan: "text-cyan",
   mute: "text-mute",
