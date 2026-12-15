@@ -1,32 +1,14 @@
 <svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_109_2)">
 <rect width="1024" height="1024" fill="url(#paint0_linear_109_2)"/>
-<g filter="url(#filter0_n_109_2)">
 <path d="M0 0H1024V1024H0V0Z" fill="url(#paint1_linear_109_2)"/>
-</g>
-<g filter="url(#filter1_d_109_2)">
+<g filter="url(#filter0_d_109_2)">
 <path d="M94 80H888V136.714V193.429V250.143V306.857V363.571H818.957H646.348V306.857H335.652V363.571H473.739V420.286H715.391V477H888V533.714V590.429V647.143V703.857V760.571V817.286V874H94V817.286V760.571V703.857V647.143H266.609H335.652V703.857H646.348V647.143H611.826V590.429H370.174V533.714H128.522V477H94V420.286V363.571V306.857V250.143V193.429V136.714V80Z" fill="white"/>
 <path d="M888 136.714V80H94V136.714M888 136.714H94M888 136.714V193.429M94 136.714V193.429M888 193.429H94M888 193.429V250.143M94 193.429V250.143M888 250.143H94M888 250.143V306.857M94 250.143V306.857M888 306.857H646.348M888 306.857V363.571H818.957H646.348V306.857M646.348 306.857H335.652M335.652 306.857H94M335.652 306.857V363.571M94 306.857V363.571M335.652 363.571H94M335.652 363.571H473.739V420.286M94 363.571V420.286M473.739 420.286H94M473.739 420.286H715.391V477M94 420.286V477H128.522M715.391 477H128.522M715.391 477H888V533.714M128.522 477V533.714H370.174M888 533.714H370.174M888 533.714V590.429M370.174 533.714V590.429H611.826M888 590.429H611.826M888 590.429V647.143M611.826 590.429V647.143H646.348M888 647.143H646.348M888 647.143V703.857M646.348 647.143V703.857M335.652 703.857V647.143H266.609H94V703.857M335.652 703.857H94M335.652 703.857H646.348M94 703.857V760.571M888 703.857H646.348M888 703.857V760.571M888 760.571H94M888 760.571V817.286M94 760.571V817.286M888 817.286H94M888 817.286V874H94V817.286" stroke-width="2" stroke="#1F2BFF"/>
 </g>
 </g>
 <defs>
-<filter id="filter0_n_109_2" x="0" y="0" width="1024" height="1024" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-<feTurbulence type="fractalNoise" baseFrequency="1.1111111640930176 1.1111111640930176" stitchTiles="stitch" numOctaves="3" result="noise" seed="561" />
-<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
-<feComponentTransfer in="alphaNoise" result="coloredNoise1">
-<feFuncA type="discrete" tableValues="0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
-</feComponentTransfer>
-<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
-<feFlood flood-color="rgba(0, 0, 0, 0.25)" result="color1Flood" />
-<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
-<feMerge result="effect1_noise_109_2">
-<feMergeNode in="shape" />
-<feMergeNode in="color1" />
-</feMerge>
-</filter>
-<filter id="filter1_d_109_2" x="93" y="79" width="868" height="868" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="filter0_d_109_2" x="93" y="79" width="868" height="868" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
 <feOffset dx="72" dy="72"/>
