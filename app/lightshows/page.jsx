@@ -1,6 +1,6 @@
 import { LightsPage } from "@/components/lightshows/p300";
 import { Frame, PageTitle } from "@/components/site/text";
-import { shorts, shows, snapshots } from "@/lib/lightshows";
+import { rigs, shorts, shows } from "@/lib/lightshows";
 
 export const metadata = {
   title: "Lightshows",
@@ -14,7 +14,7 @@ export default function LightshowsPage() {
       <PageTitle number={300} title="Lights" color="yellow" face="lights">
 
       </PageTitle>
-      <LightsPage snapshots={snapshots} shows={shows} shorts={shorts} />
+      <LightsPage rigs={rigs} shows={shows} shorts={shorts} />
     </Frame>
   );
 }

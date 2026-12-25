@@ -1,5 +1,9 @@
 export const shows = [
   {
+    id: "d5Bs3YxNydQ",
+    title: "Knock2 - day1s | Lightshow",
+  },
+  {
     id: "qkknl4tB6MM",
     title: "ISOKNOCK - Blind (Rave Mix) | Lightshow",
   },
@@ -22,6 +26,10 @@ export const shows = [
 ];
 
 export const shorts = [
+  {
+    id: "LFjQp1ohxBo",
+    title: "Knock2 - day1s | Lightshow (Short)",
+  },
   {
     id: "XiACl4cPNxs",
     title: "Knock2 - Rookie | Lightshow (Short)",

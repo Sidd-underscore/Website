@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import { FilterKey } from "@/components/site/filters";
 import {
   FlipControls,
   FlipProgress,
@@ -44,11 +45,18 @@ const STEPS = [
 
 const RENDER_TIME = 6000;
 
-function Monitor({ snapshots }) {
+function Monitor({ rigs }) {
   const rootRef = useRef(null);
+  const [rigId, setRigId] = useState(rigs[0].id);
+  const { snapshots } = rigs.find((rig) => rig.id === rigId);
   const count = snapshots.length;
   const flip = useAutoFlip(count, rootRef);
   const current = snapshots[flip.index];
+
+  function pickRig(id) {
+    setRigId(id);
+    flip.setIndex(0);
+  }
 
   return (
     <section
@@ -73,7 +81,7 @@ function Monitor({ snapshots }) {
         />
       </SectionTitle>
       <FlipProgress
-        key={flip.index}
+        key={`${rigId}-${flip.index}`}
         running={flip.running}
         duration={RENDER_TIME}
         onDone={() => flip.step(1)}
@@ -89,16 +97,30 @@ function Monitor({ snapshots }) {
         eager
         className="mt-4"
       />
-      <p className="pixel flex justify-between gap-x-4 pt-2">
-        <span className="text-paper">{current.name}</span>
-        <span className="text-mute shrink-0">
-          {current.plot ? "RIG PLOT" : "RENDER"}
+
+      <div
+        role="group"
+        aria-labelledby="stage-label"
+        className="flex flex-wrap items-center gap-2 pt-5"
+      >
+        <span id="stage-label" className="pixel text-paper mr-1">
+          PICK A STAGE:
         </span>
-      </p>
+        {rigs.map((rig) => (
+          <FilterKey
+            key={rig.id}
+            color="yellow"
+            pressed={rig.id === rigId}
+            onClick={() => pickRig(rig.id)}
+          >
+            {rig.name}
+          </FilterKey>
+        ))}
+      </div>
 
       <ul
-        aria-label="Every render"
-        className="grid grid-cols-4 gap-2 pt-4 sm:grid-cols-7"
+        aria-label="Renders of this stage"
+        className="grid grid-cols-4 gap-2 pt-4 sm:grid-cols-8"
       >
         {snapshots.map((snapshot, snapshotIndex) => {
           const active = snapshotIndex === flip.index;
@@ -207,10 +229,10 @@ function OnDemand({ shows, shorts }) {
   );
 }
 
-export function LightsPage({ snapshots, shows, shorts }) {
+export function LightsPage({ rigs, shows, shorts }) {
   return (
     <>
-      <Monitor snapshots={snapshots} />
+      <Monitor rigs={rigs} />
 
       <div className="grid gap-x-12 gap-y-14 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
         <OnDemand shows={shows} shorts={shorts} />

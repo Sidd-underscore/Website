@@ -16,12 +16,12 @@ import { PixelIcon } from "@/components/ui/pixel-icon";
 import { RemoteDock } from "@/components/site/remote-dock";
 
 const BADGE =
-  "key-lift relative flex h-[32px] w-full items-center gap-x-[4px] overflow-hidden whitespace-nowrap aria-[current=page]:outline-2 aria-[current=page]:outline-offset-2 aria-[current=page]:outline-paper aria-[current=page]:outline-dashed";
+  "relative flex h-[32px] w-full items-center gap-x-[4px] overflow-hidden whitespace-nowrap hover:outline-2 aria-[current=page]:outline-2 aria-[current=page]:outline-offset-2 hover:outline-offset-2 aria-[current=page]:outline-paper hover:outline-paper hover:outline-dashed";
 
 const BADGES = {
   blue: {
     className:
-      "justify-center bg-blue px-[4px] text-paper [--key-shadow:var(--color-paper)]",
+      "justify-center bg-blue px-[4px] text-paper",
     face: (key) => (
       <>
         <span className="text-title font-bold tracking-tight uppercase">
@@ -35,7 +35,7 @@ const BADGES = {
   },
   green: {
     className:
-      "border border-green bg-ink text-green [--key-shadow:var(--color-paper)]",
+      "border border-green bg-ink text-green",
     face: (key) => (
       <>
         <span className="pixel flex-1 px-[0.4ch] text-center">
@@ -50,7 +50,7 @@ const BADGES = {
   },
   yellow: {
     className:
-      "justify-center bg-yellow px-[4px] text-ink [--key-shadow:var(--color-paper)]",
+      "justify-center bg-yellow px-[4px] text-ink",
     face: (key) => (
       <>
         <span className="poster text-title leading-none">{key.label}</span>
@@ -62,7 +62,7 @@ const BADGES = {
   },
   magenta: {
     className:
-      "justify-center bg-magenta px-[4px] text-ink [--key-shadow:var(--color-paper)]",
+      "justify-center bg-magenta px-[4px] text-ink",
     face: (key) => (
       <>
         <PixelIcon name="play" size={0.6} className="shrink-0" />
