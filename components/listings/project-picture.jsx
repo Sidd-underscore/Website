@@ -1,4 +1,3 @@
-import { AltTextCaption } from "@/components/ui/caption";
 import { Photo } from "@/components/ui/photo";
 import { WindowsFrame } from "@/components/ui/windows-frame";
 
@@ -24,20 +23,17 @@ export function describePicture(project) {
 
 export function ProjectPicture({ picture, sizes, eager, status }) {
   return (
-    <div className="min-w-0">
-      <WindowsFrame title={picture.fileName} status={status}>
-        <Photo
-          src={picture.src}
-          alt={picture.alt}
-          ratio="4 / 3"
-          position={picture.isScreenshot ? "50% 0%" : undefined}
-          sizes={sizes}
-          eager={eager}
-          frame={false}
-          light
-        />
-      </WindowsFrame>
-      {status ? null : <AltTextCaption>{picture.alt}</AltTextCaption>}
-    </div>
+    <WindowsFrame title={picture.fileName} status={status}>
+      <Photo
+        src={picture.src}
+        alt={picture.alt}
+        ratio="4 / 3"
+        position={picture.isScreenshot ? "50% 0%" : undefined}
+        sizes={sizes}
+        eager={eager}
+        frame={false}
+        light
+      />
+    </WindowsFrame>
   );
 }
