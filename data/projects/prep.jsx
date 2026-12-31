@@ -16,9 +16,9 @@ export const prep = {
   types: ["web app", "design", "coding"],
   technologies: [TECHNOLOGIES.nextJs, TECHNOLOGIES.tailwindCss],
   url: "https://prep.sidd.studio",
-  featuredImage: shelterMap,
+  featuredImage: mainPage,
   featuredImageAlt:
-    "A map of Portland marked with hospitals and emergency shelters",
+    "PREP's map of Portland with hospitals and shelters marked, an area shaded orange, and an air stagnation advisory open in the sidebar",
   story: (
     <>
       <p className="bg-indigo-9 text-paper focus-solid-paper px-2">
@@ -43,12 +43,16 @@ export const prep = {
         from anywhere.
       </p>
 
-      <h2>Screenshots (click to enlarge)</h2>
+      <h2>Screenshots</h2>
       <PhotoGallery
         photos={[
           {
             src: mainPage,
             alt: "PREP's map of Portland with hospitals and shelters marked, an area shaded orange, and an air stagnation advisory open in the sidebar",
+          },
+          {
+            src: shelterMap,
+            alt: "A map of Portland marked with hospitals and emergency shelters",
           },
           {
             src: fullMap,
@@ -136,9 +140,9 @@ export const prep = {
 
       <h2>Technical Details</h2>
       <p>
-        This web application was developed using Next.js—the same framework that
-        enterprise-grade applications rely on every day, such as Instagram,
-        Facebook, and Netflix.
+        This web application was developed using Next.js, the same framework
+        that enterprise-grade applications such as Nike, OpenAI, and Netflix
+        rely on.
       </p>
       <p>
         We have implemented an <strong>intelligent caching system</strong> that

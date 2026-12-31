@@ -39,7 +39,7 @@ export const resolved = {
         photos={[
           {
             src: hero,
-            alt: "RESOLVED's home page, titled “The Marketplace for DaVinci Resolve Tools”, with a search bar and category buttons",
+            alt: `RESOLVED's home page, titled \"The Marketplace for DaVinci Resolve Tools\", with a search bar and category buttons`,
           },
           {
             src: featured,
@@ -55,7 +55,7 @@ export const resolved = {
           },
           {
             src: workflow,
-            alt: "A section titled “From Start To Finish. Faster.” that compares raw footage, the RESOLVED step and the finished edit",
+            alt: `A section titled "From Start To Finish. Faster." that compares raw footage, the RESOLVED step and the finished edit`,
           },
           {
             src: beforeAfter,
@@ -63,7 +63,7 @@ export const resolved = {
           },
           {
             src: reviews,
-            alt: "Three customer reviews below a 4.9 out of 5 average rating",
+            alt: "Three customer reviews",
           },
           {
             src: cart,

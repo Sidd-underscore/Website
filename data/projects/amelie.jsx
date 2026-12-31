@@ -28,9 +28,9 @@ export const amelie = {
     'I established the projections department, designed all the media, and installed the equipment for Lincoln High School\'s theatrical production of "Amélie".',
   types: ["technical theatre", "video"],
   technologies: [TECHNOLOGIES.daVinciResolve, TECHNOLOGIES.qlab],
-  featuredImage: confetti,
+  featuredImage: dufayel,
   featuredImageAlt:
-    "Amélie strides along the balcony past her name, “Amélie Poulain”, projected with falling confetti",
+    "A painted portrait projected beside the stage while Amélie looks out from the balcony",
   story: (
     <>
       <h2>Highlights</h2>
@@ -62,7 +62,7 @@ export const amelie = {
           },
           {
             src: flyers,
-            alt: "“Have you seen this woman?” flyers projected across the windows, above an actor holding a stack of papers",
+            alt: "“Have you seen this woman?” flyers projected across the windows, above an actor holding a stack of those very flyers",
           },
           {
             src: finalPhoto,
