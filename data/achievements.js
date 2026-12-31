@@ -57,26 +57,23 @@ export const achievements = [
     category: "certification",
     id: "delf-certifications",
     type: ["languages", "certification", "education"],
-    split: {
-      type: "score",
-      children: [
-        {
-          name: "DALF C1",
-          date: "2025",
-          score: "76%",
-        },
-        {
-          name: "DELF B2",
-          date: "2025",
-          score: "91.5%",
-        },
-        {
-          name: "DELF B1",
-          date: "2024",
-          score: "94.5%",
-        },
-      ],
-    },
+    scores: [
+      {
+        name: "DALF C1",
+        date: "2025",
+        score: "76%",
+      },
+      {
+        name: "DELF B2",
+        date: "2025",
+        score: "91.5%",
+      },
+      {
+        name: "DELF B1",
+        date: "2024",
+        score: "94.5%",
+      },
+    ],
   },
   {
     name: "IB Exam Scores",
@@ -88,21 +85,18 @@ export const achievements = [
     category: "certification",
     id: "ib-scores",
     type: ["academics", "education"],
-    split: {
-      type: "score",
-      children: [
-        {
-          name: "IB SL History",
-          date: "2026",
-          score: "6",
-        },
-        {
-          name: "IB SL Computer Science",
-          date: "2026",
-          score: "6",
-        },
-      ],
-    },
+    scores: [
+      {
+        name: "IB SL History",
+        date: "2026",
+        score: "6",
+      },
+      {
+        name: "IB SL Computer Science",
+        date: "2026",
+        score: "6",
+      },
+    ],
   },
   {
     name: "AP Test Scores",
@@ -114,20 +108,17 @@ export const achievements = [
     category: "certification",
     id: "ap-scores",
     type: ["academics", "education"],
-    split: {
-      type: "score",
-      children: [
-        {
-          name: "AP French Language",
-          date: "2024",
-          score: "5",
-        },
-        {
-          name: "AP Computer Science A",
-          date: "2025",
-          score: "5",
-        }
-      ],
-    },
+    scores: [
+      {
+        name: "AP French Language",
+        date: "2024",
+        score: "5",
+      },
+      {
+        name: "AP Computer Science A",
+        date: "2025",
+        score: "5",
+      },
+    ],
   },
 ];

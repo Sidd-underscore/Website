@@ -11,7 +11,7 @@ import {
   WIN_PANEL,
   WinWell,
 } from "@/components/ui/win-frame";
-import { isTyping, useReducedMotion, useSite } from "@/components/site/state";
+import { isTyping, useReducedMotion } from "@/components/site/state";
 import { createZapper } from "@/components/site/remote-zap";
 import { BADGE_PAGES, FIXED_PAGES } from "@/data/pages";
 
@@ -122,8 +122,9 @@ export function RemoteDock({
   onDigit,
   onClear,
   onJump,
+  keyboardEnabled,
+  onKeyboardToggle,
 }) {
-  const { keys, toggleKeys } = useSite();
   const reducedMotion = useReducedMotion();
   const [size, setSize] = useState({ w: 220, h: 560 });
   const [status, setStatus] = useState("loading");
@@ -837,7 +838,7 @@ export function RemoteDock({
   }, [status]);
 
   useEffect(() => {
-    if (!keys) return;
+    if (!keyboardEnabled) return;
     function onKeyDown(event) {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
       if (!/^[0-9]$/.test(event.key) || isTyping(event)) return;
@@ -845,7 +846,7 @@ export function RemoteDock({
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [keys]);
+  }, [keyboardEnabled]);
 
   useEffect(() => {
     if (!open) return;
@@ -1028,15 +1029,15 @@ export function RemoteDock({
               <button
                 type="button"
                 role="checkbox"
-                aria-checked={keys}
-                onClick={toggleKeys}
+                aria-checked={keyboardEnabled}
+                onClick={onKeyboardToggle}
                 className="flex cursor-pointer items-center gap-x-[0.8ch]"
               >
                 <span
                   aria-hidden="true"
                   className="bg-paper text-ink shadow-win-sunken flex size-[0.85em] items-center justify-center"
                 >
-                  {keys ? (
+                  {keyboardEnabled ? (
                     <PixelIcon name="check" className="text-[0.75em]" />
                   ) : null}
                 </span>

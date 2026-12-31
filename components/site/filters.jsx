@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { BORDER, field } from "@/lib/colors";
 import { Toolbar } from "@/components/site/section";
@@ -37,17 +38,7 @@ export function FilterKey({ pressed, color, onClick, children }) {
   );
 }
 
-export function allValues(items, key) {
-  return [...new Set(items.flatMap((item) => item[key]))];
-}
-
-export function passes(values, selected) {
-  return (
-    selected.length === 0 || values.some((value) => selected.includes(value))
-  );
-}
-
-export function countValues(items, key) {
+function countValues(items, key) {
   const counts = {};
   for (const item of items) {
     for (const value of item[key]) counts[value] = (counts[value] ?? 0) + 1;
@@ -55,7 +46,20 @@ export function countValues(items, key) {
   return counts;
 }
 
-function FilterMenu({ label, values, selected, counts, onChange }) {
+export function useFilter(label, key, items, initial) {
+  const [selected, setSelected] = useState(initial);
+  return {
+    label,
+    counts: countValues(items, key),
+    selected,
+    onChange: setSelected,
+    allows: (item) =>
+      selected.length === 0 ||
+      item[key].some((value) => selected.includes(value)),
+  };
+}
+
+function FilterMenu({ label, counts, selected, onChange }) {
   const on = selected.length;
   return (
     <DropMenu
@@ -76,12 +80,12 @@ function FilterMenu({ label, values, selected, counts, onChange }) {
         </>
       )}
     >
-      {values.map((value) => (
+      {Object.entries(counts).map(([value, count]) => (
         <MenuItem
           key={value}
           role="menuitemcheckbox"
           checked={selected.includes(value)}
-          detail={counts[value]}
+          detail={count}
           onSelect={() => onChange(toggleIn(selected, value))}
         >
           {value}

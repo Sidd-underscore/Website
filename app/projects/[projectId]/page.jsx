@@ -7,7 +7,7 @@ import { Fact, Facts } from "@/components/ui/facts";
 import { PixelIcon } from "@/components/ui/pixel-icon";
 import { Prose } from "@/components/ui/prose";
 import { projects } from "@/data/projects";
-import { projectNumber } from "@/lib/pages";
+import { pageNumber, projectPath } from "@/lib/pages";
 
 export function generateStaticParams() {
   return projects
@@ -38,14 +38,13 @@ export default async function ProjectPage(props) {
 
   if (!project) notFound();
 
-  const number = projectNumber(project);
-  const technologies = project.technologies.map(
-    (technology) => technology.name,
-  );
-
   return (
     <Frame className="flex flex-col gap-y-12 pt-8">
-      <PageTitle number={number} title={project.name} color="green" />
+      <PageTitle
+        number={pageNumber(projectPath(project))}
+        title={project.name}
+        color="green"
+      />
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)]">
         <div className="flex min-w-0 flex-col gap-y-6">
@@ -54,9 +53,9 @@ export default async function ProjectPage(props) {
           </p>
           <Facts>
             <Fact label="Type">{project.type.join(", ")}</Fact>
-            {technologies.length > 0 ? (
+            {project.technologies.length > 0 ? (
               <Fact label="Built with" className="text-green">
-                {technologies.join(", ")}
+                {project.technologies.join(", ")}
               </Fact>
             ) : null}
           </Facts>

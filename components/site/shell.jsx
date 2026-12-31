@@ -5,17 +5,12 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   useCallback,
   useEffect,
-  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
 } from "react";
 import { cn } from "@/lib/utils";
-import {
-  SiteContext,
-  isTyping,
-  useReducedMotion,
-} from "@/components/site/state";
+import { isTyping, useReducedMotion } from "@/components/site/state";
 import { Frame } from "@/components/site/text";
 import { Grille } from "@/components/ui/pixel-art";
 import { PixelIcon } from "@/components/ui/pixel-icon";
@@ -76,37 +71,28 @@ const BADGES = {
   },
 };
 
-function useStoredFlag(key, eventName, fallback) {
-  const subscribe = useCallback(
-    (callback) => {
-      window.addEventListener("storage", callback);
-      window.addEventListener(eventName, callback);
-      return () => {
-        window.removeEventListener("storage", callback);
-        window.removeEventListener(eventName, callback);
-      };
-    },
-    [eventName],
-  );
-  const value = useSyncExternalStore(
-    subscribe,
-    () => window.localStorage.getItem(key),
-    () => null,
-  );
-  const set = useCallback(
-    (next) => {
-      window.localStorage.setItem(key, next);
-      window.dispatchEvent(new Event(eventName));
-    },
-    [eventName, key],
-  );
-  return [value ?? fallback, set];
+const KEYBOARD_SETTING = "sidd-keyboard-tuning";
+const KEYBOARD_SETTING_CHANGED = "sidd-keys";
+
+function subscribeToKeyboardSetting(callback) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(KEYBOARD_SETTING_CHANGED, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(KEYBOARD_SETTING_CHANGED, callback);
+  };
 }
 
-function useKeyboardJumps() {
-  const [value, set] = useStoredFlag("sidd-keyboard-tuning", "sidd-keys", "on");
-  const enabled = value !== "off";
-  const toggle = useCallback(() => set(enabled ? "off" : "on"), [enabled, set]);
+function useKeyboardSetting() {
+  const enabled = useSyncExternalStore(
+    subscribeToKeyboardSetting,
+    () => window.localStorage.getItem(KEYBOARD_SETTING) !== "off",
+    () => true,
+  );
+  const toggle = () => {
+    window.localStorage.setItem(KEYBOARD_SETTING, enabled ? "off" : "on");
+    window.dispatchEvent(new Event(KEYBOARD_SETTING_CHANGED));
+  };
   return [enabled, toggle];
 }
 
@@ -126,7 +112,7 @@ export function SiteShell({ directory, badgePages, children }) {
   const pathname = usePathname();
   const router = useRouter();
   const reducedMotion = useReducedMotion();
-  const [keys, toggleKeys] = useKeyboardJumps();
+  const [keyboardEnabled, toggleKeyboard] = useKeyboardSetting();
 
   const [entry, setEntry] = useState("");
   const [searching, setSearching] = useState(null);
@@ -220,7 +206,7 @@ export function SiteShell({ directory, badgePages, children }) {
 
   useEffect(() => {
     function onKeyDown(event) {
-      if (!keys || event.defaultPrevented) return;
+      if (!keyboardEnabled || event.defaultPrevented) return;
       if (event.ctrlKey || event.metaKey || event.altKey) return;
       if (isTyping(event)) return;
 
@@ -235,12 +221,10 @@ export function SiteShell({ directory, badgePages, children }) {
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [keys, pushDigit, updateEntry]);
-
-  const state = useMemo(() => ({ keys, toggleKeys }), [keys, toggleKeys]);
+  }, [keyboardEnabled, pushDigit, updateEntry]);
 
   return (
-    <SiteContext.Provider value={state}>
+    <>
       <a
         href="#main"
         className="pixel bg-yellow text-ink sr-only px-[1ch] focus:not-sr-only focus:fixed focus:top-0 focus:left-0 focus:z-50"
@@ -317,6 +301,8 @@ export function SiteShell({ directory, badgePages, children }) {
         onDigit={pushDigit}
         onClear={clearEntry}
         onJump={jumpTo}
+        keyboardEnabled={keyboardEnabled}
+        onKeyboardToggle={toggleKeyboard}
       />
 
       <p className="sr-only" aria-live="polite">
@@ -324,6 +310,6 @@ export function SiteShell({ directory, badgePages, children }) {
       </p>
 
       {children}
-    </SiteContext.Provider>
+    </>
   );
 }

@@ -1,6 +1,11 @@
-import { LightsPage } from "@/components/lightshows/p300";
+import { RenderMonitor } from "@/components/lightshows/render-monitor";
+import { Section } from "@/components/site/section";
 import { Frame, PageTitle } from "@/components/site/text";
-import { shorts, shows } from "@/data/shows";
+import { Action } from "@/components/ui/action";
+import { PixelIcon } from "@/components/ui/pixel-icon";
+import { VideoPlayer } from "@/components/ui/video-player";
+import { shorts, shows, showTitle } from "@/data/shows";
+import { SITE } from "@/data/site.mjs";
 import { rigs } from "@/lib/lightshows";
 
 export const metadata = {
@@ -9,11 +14,89 @@ export const metadata = {
     "Lightshows for EDM tracks, designed in Blender, programmed on ETC Eos and rendered in Capture. Watch a show or see renders here.",
 };
 
+const STEPS = [
+  {
+    tool: "BLENDER",
+    href: "https://www.blender.org",
+    what: "Model the venue and the architecture of the rig.",
+  },
+  {
+    tool: "CAPTURE",
+    href: "https://www.capture.se/",
+    what: "Hang the intruments and truss. Channel and patch the fixtures, then record DMX signals and render the video.",
+  },
+  {
+    tool: "ETC EOS",
+    href: "https://www.etcconnect.com/eos-software/",
+    what: "Program the show in ETC's EOS PC software, connected via network to Capture.",
+  },
+  {
+    tool: "DAVINCI RESOLVE",
+    href: "https://www.blackmagicdesign.com/products/davinciresolve",
+    what: "Cut and color grade the footage.",
+  },
+  {
+    tool: "YOUTUBE",
+    href: SITE.youtube,
+    what: "The best shows get published to YouTube.",
+  },
+];
+
+function videoList(name, videos) {
+  return {
+    layout: "list",
+    label: `${name} (${videos.length})`,
+    half: true,
+    items: videos.map(({ id, title }) => ({ id, title: showTitle(title) })),
+  };
+}
+
+function Process() {
+  return (
+    <Section id="path-heading" title="Process">
+      <ol className="flex flex-col">
+        {STEPS.map((step, index) => (
+          <li
+            key={step.what}
+            className="border-line grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 border-b py-3 last:border-b-0"
+          >
+            <span className="pixel text-yellow">{index + 1}</span>
+            <div className="min-w-0">
+              <p className="pixel">
+                <Action
+                  href={step.href}
+                  newTab
+                  className="text-paper hover:text-yellow inline-flex items-center gap-x-[0.6ch] underline decoration-1 underline-offset-[0.2em]"
+                >
+                  {step.tool}
+                  <PixelIcon name="external" />
+                </Action>
+              </p>
+              <p className="text-mute">{step.what}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </Section>
+  );
+}
+
 export default function LightshowsPage() {
   return (
     <Frame face="lights" className="flex flex-col gap-y-16 pt-8">
       <PageTitle number={300} title="Lights" face="lights" />
-      <LightsPage rigs={rigs} shows={shows} shorts={shorts} />
+      <RenderMonitor rigs={rigs} />
+
+      <div className="grid gap-x-12 gap-y-14 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
+        <Section id="demand-heading" title="Watch the shows">
+          <VideoPlayer
+            name="lightshows.mp4"
+            label="Lightshow"
+            groups={[videoList("Shows", shows), videoList("Shorts", shorts)]}
+          />
+        </Section>
+        <Process />
+      </div>
     </Frame>
   );
 }

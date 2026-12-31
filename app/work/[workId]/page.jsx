@@ -1,9 +1,8 @@
 import { notFound } from "next/navigation";
-import { Work } from "@/components/home/work";
-import { WorkDetails } from "@/components/home/work-listings";
+import { Work, WorkDetails } from "@/components/home/work";
 import { Frame, PageTitle } from "@/components/site/text";
 import { Facts, Fact } from "@/components/ui/facts";
-import { workNumber } from "@/lib/pages";
+import { pageNumber, workPath } from "@/lib/pages";
 import { work } from "@/data/work";
 
 export function generateStaticParams() {
@@ -35,7 +34,10 @@ export default async function WorkPage(props) {
 
   return (
     <Frame className="flex flex-col gap-y-12 pt-8">
-      <PageTitle number={workNumber(workItem)} title={workItem.name} />
+      <PageTitle
+        number={pageNumber(workPath(workItem))}
+        title={workItem.name}
+      />
 
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
         <Facts className="grid-cols-[5rem_minmax(0,1fr)] lg:sticky lg:top-24">

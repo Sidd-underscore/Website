@@ -1,11 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { twoDigits } from "@/lib/utils";
 import { ScrollBar } from "@/components/ui/win-scrollbar";
-
-function pad(value) {
-  return String(value).padStart(2, "0");
-}
 
 function StepButton(props) {
   return (
@@ -68,7 +65,7 @@ export function PhotoGallery({ photos }) {
             PREV
           </StepButton>
           <span className="text-cyan" aria-live="polite">
-            {pad(index + 1)}/{pad(photos.length)}
+            {twoDigits(index + 1)}/{twoDigits(photos.length)}
           </span>
           <StepButton
             onClick={() => go(1)}

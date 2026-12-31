@@ -1,12 +1,6 @@
 "use client";
 
-import { createContext, useContext, useSyncExternalStore } from "react";
-
-export const SiteContext = createContext({ keys: true, toggleKeys() {} });
-
-export function useSite() {
-  return useContext(SiteContext);
-}
+import { useSyncExternalStore } from "react";
 
 export function isTyping(event) {
   return (

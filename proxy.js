@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import {
-  MARKDOWN_MEDIA_TYPE,
+  MARKDOWN_HEADERS,
   resolveMarkdownRequest,
 } from "@/lib/agent-content.mjs";
 
@@ -10,13 +10,6 @@ export const config = {
 };
 
 const MARKDOWN_ROUTE = "/md";
-
-const MARKDOWN_HEADERS = {
-  "Content-Type": MARKDOWN_MEDIA_TYPE,
-  "Content-Disposition": "inline",
-  Vary: "Accept",
-  "Cache-Control": "public, max-age=0, must-revalidate",
-};
 
 export async function proxy(request) {
   const { markdown, path } = resolveMarkdownRequest(
@@ -40,7 +33,10 @@ export async function proxy(request) {
       if (rendered.ok || rendered.status === 404) {
         return new Response(
           request.method === "HEAD" ? null : await rendered.text(),
-          { status: rendered.status, headers: MARKDOWN_HEADERS },
+          {
+            status: rendered.status,
+            headers: { ...MARKDOWN_HEADERS, Vary: "Accept" },
+          },
         );
       }
     } catch {}

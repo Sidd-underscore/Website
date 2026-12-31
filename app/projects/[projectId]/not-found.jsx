@@ -1,16 +1,12 @@
-import { Searching } from "@/components/site/searching";
-import { StatusDirectory, StatusScreen } from "@/components/site/status";
+import { NotFoundScreen } from "@/components/site/status";
 import { projectPages } from "@/lib/pages";
 
 export default function ProjectNotFound() {
   return (
-    <StatusScreen
-      number={404}
-      color="yellow"
+    <NotFoundScreen
       title="Project not found"
-      aside={<StatusDirectory title="All projects" pages={projectPages} />}
-    >
-      <Searching />
-    </StatusScreen>
+      directoryTitle="All projects"
+      directoryPages={projectPages}
+    />
   );
 }

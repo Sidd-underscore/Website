@@ -147,11 +147,14 @@ export function PageTitle({
   );
 }
 
+export const SECTION_TITLE =
+  "min-w-0 text-2xl leading-[1.05] font-bold uppercase sm:text-3xl lg:text-4xl";
+
 export function SectionTitle({ id, title }) {
   return (
     <h2
       id={id}
-      className="flex min-w-0 items-baseline gap-x-[0.35em] pb-2 text-2xl leading-[1.05] font-bold uppercase sm:text-3xl lg:text-4xl"
+      className={cn(SECTION_TITLE, "flex items-baseline gap-x-[0.35em] pb-2")}
     >
       <span
         aria-hidden="true"

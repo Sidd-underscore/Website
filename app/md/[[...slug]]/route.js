@@ -1,18 +1,15 @@
-import { MARKDOWN_MEDIA_TYPE, renderMarkdown } from "@/lib/agent-content.mjs";
-import { getAgentData } from "@/lib/agent-data";
+import { MARKDOWN_HEADERS, renderMarkdown } from "@/lib/agent-content.mjs";
+import { agentData } from "@/lib/agent-data";
 
 export async function GET(_request, context) {
-  const { slug } = await context.params;
-  const path = "/" + (slug ?? []).join("/");
-  const { status, body } = renderMarkdown(path, getAgentData());
+  const { slug = [] } = await context.params;
+  const { status, body } = renderMarkdown("/" + slug.join("/"), agentData);
 
   return new Response(body, {
     status,
     headers: {
-      "Content-Type": MARKDOWN_MEDIA_TYPE,
-      "Content-Disposition": "inline",
+      ...MARKDOWN_HEADERS,
       Vary: "Accept, rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
-      "Cache-Control": "public, max-age=0, must-revalidate",
     },
   });
 }

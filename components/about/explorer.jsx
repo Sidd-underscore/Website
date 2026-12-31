@@ -5,8 +5,8 @@ import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { field } from "@/lib/colors";
 import { Button } from "@/components/ui/button";
-import { FileIcon } from "@/components/ui/file-icon";
 import { Photo } from "@/components/ui/photo";
+import { Sprite } from "@/components/ui/sprite";
 import { WinButton } from "@/components/ui/win-button";
 import { WinFrame, WinWell } from "@/components/ui/win-frame";
 import { DropMenu, MenuGroup, MenuItem } from "@/components/ui/drop-menu";
@@ -15,6 +15,12 @@ import { useReducedMotion } from "@/components/site/state";
 
 function opensAt(item) {
   return item.external ? item.number : `P${item.number}`;
+}
+
+function FileIcon({ kind, color, size = 1 }) {
+  const name = kind === "folder" ? `folder-${color}` : `file-${kind}`;
+  const side = `${16 * size}px`;
+  return <Sprite name={name} width={side} height={side} />;
 }
 
 // The site's buttons turn white when pointed at, which would vanish here.

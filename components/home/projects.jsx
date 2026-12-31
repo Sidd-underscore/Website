@@ -1,5 +1,5 @@
 import { projects } from "@/data/projects";
-import { projectNumber } from "@/lib/pages";
+import { pageNumber, projectPath } from "@/lib/pages";
 import { ProjectDirectory } from "@/components/home/project-directory";
 
 const PHOTO_TYPES = ["technical theatre", "video", "lighting"];
@@ -10,8 +10,8 @@ export function isScreenshot(project) {
 
 export function Projects({
   className,
-  defaultProjectTypes = [],
-  defaultTechnologies = [],
+  types = [],
+  technologies = [],
   title = "Projects",
   exclude,
   headingLevel = "h2",
@@ -20,12 +20,12 @@ export function Projects({
     .filter((project) => project.id !== exclude)
     .map((project) => ({
       id: project.id,
-      number: projectNumber(project),
+      number: pageNumber(projectPath(project)),
       name: project.name,
       description: project.description,
       types: project.type,
-      tech: project.technologies.map((technology) => technology.name),
-      href: project.projectPath ?? "/projects/" + project.id,
+      technologies: project.technologies,
+      href: projectPath(project),
       screen: isScreenshot(project),
       imageName: project.featuredImageName,
       image: project.featuredImage?.src,
@@ -35,8 +35,8 @@ export function Projects({
     <ProjectDirectory
       items={items}
       title={title}
-      defaultTypes={defaultProjectTypes}
-      defaultTech={defaultTechnologies.map((technology) => technology.name)}
+      types={types}
+      technologies={technologies}
       headingLevel={headingLevel}
       className={className}
     />

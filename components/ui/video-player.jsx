@@ -1,14 +1,13 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
+import { cn, twoDigits } from "@/lib/utils";
 import { useReducedMotion } from "@/components/site/state";
 import { PixelIcon } from "@/components/ui/pixel-icon";
 import { WinButton } from "@/components/ui/win-button";
 import { WinFrame, WinWell } from "@/components/ui/win-frame";
 import { YouTubeScreen } from "@/components/ui/youtube-screen";
 
-const twoDigits = (n) => String(n).padStart(2, "0");
 const youtubePoster = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
 function PlayKey({ item, pressed, onPlay }) {

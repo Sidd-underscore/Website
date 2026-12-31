@@ -1,28 +1,15 @@
 "use client";
 
-import { Iosevka_Charon, VT323 } from "next/font/google";
 import NextLink from "next/link";
 import "./globals.css";
+import { fontVariables } from "./fonts";
 import { Frame } from "@/components/site/text";
 import { ErrorMessage, StatusScreen, TestCard } from "@/components/site/status";
-
-const iosevka = Iosevka_Charon({
-  weight: ["400", "500", "700"],
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-iosevka",
-  adjustFontFallback: false,
-});
-
-const vt323 = VT323({
-  weight: "400",
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-vt323",
-});
 
 // Replaces the root layout when the layout itself fails
 export default function GlobalError({ error, retry }) {
   return (
-    <html lang="en" className={`${iosevka.variable} ${vt323.variable}`}>
+    <html lang="en" className={fontVariables}>
       <body className="bg-ink text-paper min-h-dvh font-sans">
         <title>Something broke / Sidd</title>
         <header className="bg-win text-ink shadow-win-raised focus-dotted-ink">

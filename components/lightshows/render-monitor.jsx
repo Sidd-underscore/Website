@@ -8,46 +8,13 @@ import {
   useAutoFlip,
 } from "@/components/site/live";
 import { Section, Toolbar } from "@/components/site/section";
-import { Action } from "@/components/ui/action";
 import { KEY_LIFT } from "@/components/ui/button";
 import { Photo } from "@/components/ui/photo";
-import { PixelIcon } from "@/components/ui/pixel-icon";
-import { VideoPlayer } from "@/components/ui/video-player";
-import { showTitle } from "@/data/shows";
-import { SITE } from "@/data/site.mjs";
 import { cn } from "@/lib/utils";
-
-const STEPS = [
-  {
-    tool: "BLENDER",
-    href: "https://www.blender.org",
-    what: "Model the venue and the architecture of the rig.",
-  },
-  {
-    tool: "CAPTURE",
-    href: "https://www.capture.se/",
-    what: "Hang the intruments and truss. Channel and patch the fixtures, then record DMX signals and render the video.",
-  },
-  {
-    tool: "ETC EOS",
-    href: "https://www.etcconnect.com/eos-software/",
-    what: "Program the show in ETC's EOS PC software, connected via network to Capture.",
-  },
-  {
-    tool: "DAVINCI RESOLVE",
-    href: "https://www.blackmagicdesign.com/products/davinciresolve",
-    what: "Cut and color grade the footage.",
-  },
-  {
-    tool: "YOUTUBE",
-    href: SITE.youtube,
-    what: "The best shows get published to YouTube.",
-  },
-];
 
 const RENDER_TIME = 6000;
 
-function Monitor({ rigs }) {
+export function RenderMonitor({ rigs }) {
   const rootRef = useRef(null);
   const [rigId, setRigId] = useState(rigs[0].id);
   const { snapshots } = rigs.find((rig) => rig.id === rigId);
@@ -154,76 +121,5 @@ function Monitor({ rigs }) {
         </ul>
       </div>
     </Section>
-  );
-}
-
-function HowItsMade() {
-  return (
-    <Section id="path-heading" title="Process">
-      <ol className="flex flex-col">
-        {STEPS.map((step, index) => (
-          <li
-            key={step.what}
-            className="border-line grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 border-b py-3 last:border-b-0"
-          >
-            <span className="pixel text-yellow">{index + 1}</span>
-            <div className="min-w-0">
-              <p className="pixel">
-                <Action
-                  href={step.href}
-                  newTab
-                  className="text-paper hover:text-yellow inline-flex items-center gap-x-[0.6ch] underline decoration-1 underline-offset-[0.2em]"
-                >
-                  {step.tool}
-                  <PixelIcon name="external" />
-                </Action>
-              </p>
-              <p className="text-mute">{step.what}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </Section>
-  );
-}
-
-function OnDemand({ shows, shorts }) {
-  const named = (items) =>
-    items.map((item) => ({ id: item.id, title: showTitle(item.title) }));
-  return (
-    <Section id="demand-heading" title="Watch the shows">
-      <VideoPlayer
-        name="lightshows.mp4"
-        label="Lightshow"
-        groups={[
-          {
-            layout: "list",
-            label: `Shows (${shows.length})`,
-            half: true,
-            items: named(shows),
-          },
-          {
-            layout: "list",
-            label: `Shorts (${shorts.length})`,
-            half: true,
-            items: named(shorts),
-          },
-        ]}
-      />
-    </Section>
-  );
-}
-
-export function LightsPage({ rigs, shows, shorts }) {
-  return (
-    <>
-      <Monitor rigs={rigs} />
-
-      <div className="grid gap-x-12 gap-y-14 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
-        <OnDemand shows={shows} shorts={shorts} />
-
-        <HowItsMade />
-      </div>
-    </>
   );
 }

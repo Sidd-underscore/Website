@@ -1,33 +1,68 @@
 import { work } from "@/data/work";
-import { workNumber } from "@/lib/pages";
-import { WorkListings } from "@/components/home/work-listings";
+import { pageNumber, workPath } from "@/lib/pages";
+import { FilteredList } from "@/components/home/listing";
+import { Bullets } from "@/components/ui/bullets";
+import { EntryLink } from "@/components/ui/link";
+
+export function WorkDetails({ details }) {
+  if (details[0].title) {
+    return (
+      <div className="flex flex-col gap-y-3">
+        {details.map((group) => (
+          <div key={group.title}>
+            <p className="text-paper font-bold">{group.title}</p>
+            <Bullets items={group.items} />
+          </div>
+        ))}
+      </div>
+    );
+  }
+  return <Bullets items={details} />;
+}
+
+function WorkRow({ role }) {
+  const path = workPath(role);
+  return (
+    <li className="group border-line relative grid gap-x-8 gap-y-3 border-b py-5 last:border-b-0 md:grid-cols-[minmax(0,1fr)_auto]">
+      <div className="min-w-0">
+        <h3 className="text-title leading-tight font-bold">
+          <EntryLink href={path}>{role.name}</EntryLink>
+        </h3>
+        <p className="text-mute">{role.location}</p>
+      </div>
+      <p className="pixel text-mute flex gap-x-[1.5ch] md:justify-end">
+        <span className="text-paper">{role.dates.toUpperCase()}</span>
+        <span>P{pageNumber(path)}</span>
+      </p>
+      <div className="text-mute max-w-[75ch] md:col-span-2">
+        <WorkDetails details={role.details} />
+      </div>
+    </li>
+  );
+}
 
 export function Work({
   className,
-  defaultWorkTypes = [],
+  types = [],
   title = "Work",
   exclude,
   headingLevel = "h2",
 }) {
-  const items = work
-    .filter((workItem) => workItem.id !== exclude)
-    .map((workItem) => ({
-      id: workItem.id,
-      number: workNumber(workItem),
-      name: workItem.name,
-      location: workItem.location,
-      dates: workItem.dates,
-      types: workItem.type,
-      details: workItem.details,
-    }));
-
   return (
-    <WorkListings
-      items={items}
+    <FilteredList
+      id="work-heading"
+      number={600}
       title={title}
-      defaultTypes={defaultWorkTypes}
+      noun="roles"
       headingLevel={headingLevel}
       className={className}
+      types={types}
+      entries={work
+        .filter((role) => role.id !== exclude)
+        .map((role) => ({
+          types: role.type,
+          row: <WorkRow key={role.id} role={role} />,
+        }))}
     />
   );
 }

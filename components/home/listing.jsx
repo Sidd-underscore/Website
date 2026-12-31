@@ -1,22 +1,9 @@
+"use client";
+
 import { FIXED_PAGES } from "@/data/pages";
+import { FilterBar, NothingFound, useFilter } from "@/components/site/filters";
 import { Section } from "@/components/site/section";
 import { PageTitle } from "@/components/site/text";
-import {
-  FilterBar,
-  NothingFound,
-  allValues,
-  countValues,
-} from "@/components/site/filters";
-
-export function listingFilter(label, key, items, selected, onChange) {
-  return {
-    label,
-    values: allValues(items, key),
-    selected,
-    counts: countValues(items, key),
-    onChange,
-  };
-}
 
 export function Listing({
   id,
@@ -64,5 +51,21 @@ export function Listing({
       />
       {list}
     </section>
+  );
+}
+
+export function FilteredList({ entries, types, ...listing }) {
+  const filter = useFilter("Type", "types", entries, types);
+  const shown = entries.filter(filter.allows);
+
+  return (
+    <Listing
+      {...listing}
+      filters={[filter]}
+      shown={shown.length}
+      total={entries.length}
+    >
+      <ol className="flex flex-col">{shown.map((entry) => entry.row)}</ol>
+    </Listing>
   );
 }

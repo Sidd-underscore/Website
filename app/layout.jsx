@@ -1,7 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Iosevka_Charon, Jacquard_24, VT323 } from "next/font/google";
 import "./globals.css";
+import { fontVariables } from "./fonts";
 import { SiteShell } from "@/components/site/shell";
 import { SiteFooter } from "@/components/site/footer";
 import { ScrollBar, ScrollbarScript } from "@/components/ui/win-scrollbar";
@@ -9,26 +9,6 @@ import { BADGE_PAGES } from "@/data/pages";
 import { SITE } from "@/data/site.mjs";
 import { buildJsonLd } from "@/lib/agent-content.mjs";
 import { directory } from "@/lib/pages";
-
-const iosevka = Iosevka_Charon({
-  weight: ["400", "500", "700"],
-  style: ["normal", "italic"],
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-iosevka",
-  adjustFontFallback: false,
-});
-
-const jacquard = Jacquard_24({
-  weight: "400",
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-jacquard",
-});
-
-const vt323 = VT323({
-  weight: "400",
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-vt323",
-});
 
 export const metadata = {
   title: { default: SITE.title, template: "%s / Sidd" },
@@ -70,11 +50,7 @@ function TailwindIndicator() {
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${iosevka.variable} ${jacquard.variable} ${vt323.variable}`}
-    >
+    <html lang="en" suppressHydrationWarning className={fontVariables}>
       <body className="text-paper flex min-h-dvh flex-col font-sans">
         <ScrollbarScript />
         <script

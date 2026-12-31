@@ -1,12 +1,10 @@
 "use client";
 
 import NextLink from "next/link";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { useFace } from "@/components/site/face";
+import { SECTION_TITLE } from "@/components/site/text";
 import { DitherTrail, Ruler, Truss } from "@/components/ui/pixel-art";
-
-const TITLE =
-  "min-w-0 text-2xl leading-[1.05] font-bold uppercase sm:text-3xl lg:text-4xl";
 
 function Meta({ className, children }) {
   return children ? (
@@ -52,7 +50,7 @@ function FilmHead({ id, title, meta }) {
     <div className="text-magenta">
       <Ruler className="opacity-50" />
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 pt-3 pb-3">
-        <h2 id={id} className={cn(TITLE, "tracking-[0.12em]")}>
+        <h2 id={id} className={cn(SECTION_TITLE, "tracking-[0.12em]")}>
           {title}
         </h2>
         <Meta>{meta}</Meta>
@@ -66,7 +64,7 @@ function AboutHead({ id, title, meta }) {
     <div className="text-blue mb-3 flex items-stretch">
       <h2
         id={id}
-        className={cn(TITLE, "bg-blue text-paper shrink-0 px-3 py-1.5")}
+        className={cn(SECTION_TITLE, "bg-blue text-paper shrink-0 px-3 py-1.5")}
       >
         {title}
       </h2>
@@ -79,7 +77,7 @@ function AboutHead({ id, title, meta }) {
 function SiteHead({ id, title, meta, page }) {
   return (
     <div className="mb-2 flex items-center gap-x-4">
-      <h2 id={id} className={TITLE}>
+      <h2 id={id} className={SECTION_TITLE}>
         {title}
       </h2>
       <Meta>{meta}</Meta>
@@ -97,10 +95,10 @@ function SiteHead({ id, title, meta, page }) {
 }
 
 const HEADS = {
-  code: CodeHead,
-  lights: LightsHead,
-  film: FilmHead,
-  about: AboutHead,
+  "/about": AboutHead,
+  "/coding": CodeHead,
+  "/lightshows": LightsHead,
+  "/film": FilmHead,
 };
 
 export function Section({
@@ -112,14 +110,13 @@ export function Section({
   children,
   ...props
 }) {
-  const face = useFace();
-  const Head = HEADS[face] ?? SiteHead;
+  const Head = HEADS[usePathname()] ?? SiteHead;
   return (
     <section
       aria-labelledby={id}
       className={cn(
         "flex min-w-0 flex-col",
-        face === "code" && "border-green/50 mt-3 border-2 px-3 pb-1 md:px-5",
+        Head === CodeHead && "border-green/50 mt-3 border-2 px-3 pb-1 md:px-5",
         className,
       )}
       {...props}

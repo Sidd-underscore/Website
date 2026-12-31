@@ -1,5 +1,6 @@
 import { FIXED_PAGES } from "@/data/pages";
 import { MosaicText } from "@/components/site/mosaic";
+import { Searching } from "@/components/site/searching";
 import { TEXT } from "@/lib/colors";
 import { cn } from "@/lib/utils";
 import { Frame, PageRows, PageTitle, pageRow } from "@/components/site/text";
@@ -10,7 +11,8 @@ export function StatusScreen({
   color,
   title,
   numeral,
-  aside,
+  directoryTitle = "Directory",
+  directoryPages = FIXED_PAGES,
   children,
 }) {
   return (
@@ -20,28 +22,27 @@ export function StatusScreen({
         <div className="flex min-w-0 flex-col gap-y-6">
           <div className="w-full max-w-160">
             {numeral ?? (
-              <MosaicText
-                text={String(number)}
-                className={TEXT[color]}
-              />
+              <MosaicText text={String(number)} className={TEXT[color]} />
             )}
           </div>
           {children}
         </div>
-        <div className="min-w-0">{aside ?? <StatusDirectory />}</div>
+        <nav aria-label={directoryTitle} className="min-w-0">
+          <h2 className="pixel border-line text-mute border-b pb-1">
+            {directoryTitle.toUpperCase()}
+          </h2>
+          <PageRows rows={directoryPages.map(pageRow)} className="pt-2" />
+        </nav>
       </div>
     </Frame>
   );
 }
 
-export function StatusDirectory({ title = "Directory", pages = FIXED_PAGES }) {
+export function NotFoundScreen(props) {
   return (
-    <nav aria-label={title}>
-      <h2 className="pixel border-line text-mute border-b pb-1">
-        {title.toUpperCase()}
-      </h2>
-      <PageRows rows={pages.map(pageRow)} className="pt-2" />
-    </nav>
+    <StatusScreen number={404} color="yellow" {...props}>
+      <Searching />
+    </StatusScreen>
   );
 }
 

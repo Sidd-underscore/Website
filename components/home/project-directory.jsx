@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import { Listing, listingFilter } from "@/components/home/listing";
-import { passes } from "@/components/site/filters";
+import { Listing } from "@/components/home/listing";
+import { useFilter } from "@/components/site/filters";
 import { EntryLink } from "@/components/ui/link";
 import { Photo } from "@/components/ui/photo";
 import { Hand } from "@/components/ui/hand";
@@ -42,17 +42,22 @@ export function ProjectPicture({
 export function ProjectDirectory({
   items,
   title,
-  defaultTypes,
-  defaultTech,
+  types,
+  technologies,
   headingLevel,
   className,
 }) {
-  const [types, setTypes] = useState(defaultTypes);
-  const [tech, setTech] = useState(defaultTech);
+  const typeFilter = useFilter("Type", "types", items, types);
+  const technologyFilter = useFilter(
+    "Built with",
+    "technologies",
+    items,
+    technologies,
+  );
   const [previewId, setPreviewId] = useState(null);
 
   const shown = items.filter(
-    (item) => passes(item.types, types) && passes(item.tech, tech),
+    (item) => typeFilter.allows(item) && technologyFilter.allows(item),
   );
   const preview =
     shown.find((item) => item.id === previewId && item.image) ??
@@ -70,10 +75,7 @@ export function ProjectDirectory({
       noun="projects"
       shown={shown.length}
       total={items.length}
-      filters={[
-        listingFilter("Type", "types", items, types, setTypes),
-        listingFilter("Built with", "tech", items, tech, setTech),
-      ]}
+      filters={[typeFilter, technologyFilter]}
     >
       <div className="grid gap-x-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <ul className="flex flex-col">
@@ -110,16 +112,16 @@ export function ProjectDirectory({
                     {type}
                   </span>
                 ))}
-                {item.tech.length > 0 ? (
+                {item.technologies.length > 0 ? (
                   <span aria-hidden="true" className="text-edge">
                     /
                   </span>
                 ) : null}
-                {item.tech.map((name) => (
+                {item.technologies.map((name) => (
                   <button
                     key={name}
                     type="button"
-                    onClick={() => setTech([name])}
+                    onClick={() => technologyFilter.onChange([name])}
                     className="text-accent hover:text-paper relative z-10 cursor-pointer hover:underline"
                     aria-label={`Only show projects built with ${name}`}
                   >

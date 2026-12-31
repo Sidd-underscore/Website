@@ -1,16 +1,12 @@
-import { Searching } from "@/components/site/searching";
-import { StatusDirectory, StatusScreen } from "@/components/site/status";
+import { NotFoundScreen } from "@/components/site/status";
 import { workPages } from "@/lib/pages";
 
-export default function WorkNotFound() {
+export default function RoleNotFound() {
   return (
-    <StatusScreen
-      number={404}
-      color="yellow"
+    <NotFoundScreen
       title="Role not found"
-      aside={<StatusDirectory title="All roles" pages={workPages} />}
-    >
-      <Searching />
-    </StatusScreen>
+      directoryTitle="All roles"
+      directoryPages={workPages}
+    />
   );
 }
