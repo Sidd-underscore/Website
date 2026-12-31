@@ -17,7 +17,7 @@ import "./globals.css";
 export const metadata = {
   title: { default: SITE.title, template: "%s / Sidd" },
   description: SITE.description,
-  metadataBase: new URL(SITE.url),
+  metadataBase: new URL(SITE.canonicalUrl),
   alternates: { canonical: "./" },
   openGraph: {
     type: "website",

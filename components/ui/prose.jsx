@@ -2,16 +2,38 @@ import Image from "next/image";
 import { LoopingVideo } from "@/components/ui/looping-video";
 import { cn } from "@/lib/utils";
 
+const BODY_TEXT =
+  "prose prose-screen text-body-large max-w-none leading-[1.65]";
+
+const SECTION_HEADINGS =
+  "prose-h2:mt-14 prose-h2:mb-4 prose-h2:text-section-title prose-h2:leading-[1.1] prose-h2:font-bold prose-h2:uppercase";
+
+const CHECKERED_LINE_AFTER_SECTION_HEADINGS =
+  "prose-h2:flex prose-h2:items-center prose-h2:gap-x-3 prose-h2:after:checker-edge prose-h2:after:h-[8px] prose-h2:after:min-w-0 prose-h2:after:flex-1 prose-h2:after:bg-size-[8px_8px] prose-h2:after:content-['']";
+
+const SMALL_HEADINGS =
+  "prose-h3:mt-10 prose-h3:mb-2.5 prose-h3:text-entry-title prose-h3:leading-tight prose-h3:font-bold";
+
+const LINKS =
+  "prose-a:font-normal prose-a:decoration-1 prose-a:underline-offset-4 prose-a:hover:bg-cyan-9 prose-a:hover:text-ink prose-a:hover:no-underline";
+
+const ARROW_AFTER_LINKS_TO_OTHER_SITES =
+  "prose-a:[&[href^=http]]:after:ml-1 prose-a:[&[href^=http]]:after:inline-block prose-a:[&[href^=http]]:after:content-['↗']";
+
+const LISTS = "prose-ul:list-['✦__']";
+
+const CODE =
+  "prose-code:text-[1em] prose-code:wrap-anywhere prose-code:[font-size-adjust:0.52] prose-code:before:content-none prose-code:after:content-none";
+
 const PROSE = cn(
-  "prose prose-screen text-body-large max-w-none leading-[1.65]",
-  "prose-h2:mt-14 prose-h2:mb-4 prose-h2:text-section-title prose-h2:leading-[1.1] prose-h2:font-bold prose-h2:uppercase",
-  // A rule of checks runs out from each heading to the edge.
-  "prose-h2:flex prose-h2:items-center prose-h2:gap-x-3 prose-h2:after:checker-edge prose-h2:after:h-[8px] prose-h2:after:min-w-0 prose-h2:after:flex-1 prose-h2:after:bg-size-[8px_8px] prose-h2:after:content-['']",
-  "prose-h3:mt-10 prose-h3:mb-2.5 prose-h3:text-entry-title prose-h3:leading-tight prose-h3:font-bold",
-  "prose-a:font-normal prose-a:decoration-1 prose-a:underline-offset-4 prose-a:hover:bg-cyan-9 prose-a:hover:text-ink prose-a:hover:no-underline",
-  // ↗ A link that leaves the site says so.
-  "prose-a:[&[href^=http]]:after:ml-1 prose-a:[&[href^=http]]:after:inline-block prose-a:[&[href^=http]]:after:content-['↗']",
-  "prose-ul:list-['✦__'] prose-code:text-[1em] prose-code:wrap-anywhere prose-code:[font-size-adjust:0.52] prose-code:before:content-none prose-code:after:content-none",
+  BODY_TEXT,
+  SECTION_HEADINGS,
+  CHECKERED_LINE_AFTER_SECTION_HEADINGS,
+  SMALL_HEADINGS,
+  LINKS,
+  ARROW_AFTER_LINKS_TO_OTHER_SITES,
+  LISTS,
+  CODE,
 );
 
 export function Prose({ children }) {

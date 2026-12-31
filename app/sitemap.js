@@ -17,7 +17,7 @@ export default function sitemap() {
 
   function sitemapEntry(path, defaultHints) {
     return {
-      url: path === "/" ? SITE.url : SITE.url + path,
+      url: path === "/" ? SITE.canonicalUrl : SITE.canonicalUrl + path,
       lastModified,
       ...(HINTS_BY_PATH[path] ?? defaultHints),
     };

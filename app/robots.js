@@ -9,7 +9,7 @@ export default function robots() {
         disallow: "/md",
       },
     ],
-    sitemap: `${SITE.url}/sitemap.xml`,
-    host: SITE.url,
+    sitemap: `${SITE.canonicalUrl}/sitemap.xml`,
+    host: SITE.canonicalUrl,
   };
 }

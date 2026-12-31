@@ -1,8 +1,6 @@
 export const SITE = {
   name: "Sidd",
-  // The host that answers with a 200. Vercel redirects sidd.studio to it, so
-  // canonicals, the sitemap and JSON-LD must all name this one.
-  url: "https://www.sidd.studio",
+  canonicalUrl: "https://www.sidd.studio",
   title: "Sidd",
   homeTitle: "Sidd: Software & Web Development, Film, Lighting Design",
   description:

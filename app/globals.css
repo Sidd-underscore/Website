@@ -57,10 +57,10 @@
   --color-windows-muted: var(--slate-7);
   --color-windows-tooltip: var(--yellow-2);
 
-  --text-caption: 1.05rem; /* pixel captions and labels */
-  --text-body-large: 1.15rem; /* notices, a section's opening paragraph */
-  --text-entry-title: 1.3rem; /* names of entries, cards and stories */
-  --text-lead: 1.4rem; /* the line beside or under a page title */
+  --text-caption: 1.05rem;
+  --text-body-large: 1.15rem;
+  --text-entry-title: 1.3rem;
+  --text-lead: 1.4rem;
   --text-section-title: var(--section-title);
   --text-subpage-title: var(--subpage-title);
   --text-page-title: var(--page-title);

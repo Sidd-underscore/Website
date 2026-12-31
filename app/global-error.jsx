@@ -8,8 +8,7 @@ import { TestCard } from "@/components/status/test-card";
 import { fontVariables } from "./fonts";
 import "./globals.css";
 
-// Replaces the root layout when the layout itself fails
-export default function GlobalError({ error, retry }) {
+export default function RootLayoutFallback({ error, retry }) {
   return (
     <html lang="en" className={`dark ${fontVariables}`}>
       <body className="bg-ink text-paper min-h-dvh font-sans">
