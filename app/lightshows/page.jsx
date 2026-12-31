@@ -53,7 +53,7 @@ function videoList(name, videos) {
 
 function Process() {
   return (
-    <Section id="path-heading" title="Process">
+    <Section face="lights" id="path-heading" title="Process">
       <ol className="flex flex-col">
         {STEPS.map((step, index) => (
           <li
@@ -88,7 +88,7 @@ export default function LightshowsPage() {
       <RenderMonitor rigs={rigs} />
 
       <div className="grid gap-x-12 gap-y-14 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
-        <Section id="demand-heading" title="Watch the shows">
+        <Section face="lights" id="demand-heading" title="Watch the shows">
           <VideoPlayer
             name="lightshows.mp4"
             label="Lightshow"

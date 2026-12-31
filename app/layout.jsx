@@ -2,10 +2,10 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { fontVariables } from "./fonts";
-import { SiteShell } from "@/components/site/shell";
+import { RemoteControl } from "@/components/remote/remote-control";
 import { SiteFooter } from "@/components/site/footer";
+import { SiteHeader } from "@/components/site/header";
 import { ScrollBar, ScrollbarScript } from "@/components/ui/win-scrollbar";
-import { BADGE_PAGES } from "@/data/pages";
 import { SITE } from "@/data/site.mjs";
 import { buildJsonLd } from "@/lib/agent-content.mjs";
 import { directory } from "@/lib/pages";
@@ -57,16 +57,16 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLd }}
         />
-        <SiteShell directory={directory} badgePages={BADGE_PAGES}>
-          <main
-            id="main"
-            tabIndex={-1}
-            className="bg-ink min-w-0 flex-1 pb-24 outline-none"
-          >
-            {children}
-          </main>
-          <SiteFooter />
-        </SiteShell>
+        <SiteHeader />
+        <RemoteControl directory={directory} />
+        <main
+          id="main"
+          tabIndex={-1}
+          className="bg-ink min-w-0 flex-1 pb-24 outline-none"
+        >
+          {children}
+        </main>
+        <SiteFooter />
 
         <ScrollBar page />
         <TailwindIndicator />

@@ -26,11 +26,15 @@ export function Caption({ as: Tag = "p", children }) {
   );
 }
 
-export function Figure({ caption, video = false, ...media }) {
-  const Media = video ? LoopVideo : Image;
+export function Figure({ caption, video = false, alt, ...media }) {
+  const className = "border-paper h-auto w-full border-2";
   return (
     <figure className="not-prose my-8">
-      <Media className="border-paper h-auto w-full border-2" {...media} />
+      {video ? (
+        <LoopVideo className={className} {...media} />
+      ) : (
+        <Image alt={alt} sizes="100vw" className={className} {...media} />
+      )}
       {caption ? <Caption as="figcaption">{caption}</Caption> : null}
     </figure>
   );

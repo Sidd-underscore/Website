@@ -32,6 +32,7 @@ export function RenderMonitor({ rigs }) {
   return (
     <Section
       ref={rootRef}
+      face="lights"
       id="monitor-heading"
       title="Renders"
       {...flip.pauseProps}
@@ -82,7 +83,7 @@ export function RenderMonitor({ rigs }) {
           alt={`${current.plot ? "Rig plot" : "Lightshow render"}: ${currentName}`}
           ratio="16 / 9"
           fit={current.plot ? "contain" : "cover"}
-          sizes="(min-width: 64rem) 62vw, 100vw"
+          sizes="100vw"
           eager
           className="mt-4"
         />
@@ -111,7 +112,7 @@ export function RenderMonitor({ rigs }) {
                     src={snapshot.src}
                     ratio="16 / 9"
                     fit={snapshot.plot ? "contain" : "cover"}
-                    sizes="(min-width: 640px) 9vw, 24vw"
+                    sizes="(min-width: 40rem) 12vw, 24vw"
                   />
                   {active ? (
                     <span className="bg-yellow text-ink absolute top-0 left-0 flex size-6 items-center justify-center">

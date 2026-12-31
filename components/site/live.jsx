@@ -1,24 +1,10 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useReducedMotion } from "@/components/site/state";
+import { useLayoutEffect, useRef, useState } from "react";
+import { useOnScreen, useReducedMotion } from "@/lib/hooks";
 import { Button } from "@/components/ui/button";
 import { PixelIcon } from "@/components/ui/pixel-icon";
 import { Stepper } from "@/components/ui/stepper";
-
-function useOnScreen(ref) {
-  const [onScreen, setOnScreen] = useState(false);
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-    const observer = new IntersectionObserver(([entry]) =>
-      setOnScreen(entry.isIntersecting),
-    );
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [ref]);
-  return onScreen;
-}
 
 export function useAutoFlip(count, rootRef) {
   const [index, setIndex] = useState(0);

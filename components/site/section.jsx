@@ -1,7 +1,4 @@
-"use client";
-
 import NextLink from "next/link";
-import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { SECTION_TITLE } from "@/components/site/text";
 import { DitherTrail, Ruler, Truss } from "@/components/ui/pixel-art";
@@ -101,13 +98,15 @@ function SiteHead({ id, title, meta, page }) {
 }
 
 const HEADS = {
-  "/about": AboutHead,
-  "/coding": CodeHead,
-  "/lightshows": LightsHead,
-  "/film": FilmHead,
+  site: SiteHead,
+  about: AboutHead,
+  code: CodeHead,
+  lights: LightsHead,
+  film: FilmHead,
 };
 
 export function Section({
+  face = "site",
   id,
   title,
   meta,
@@ -116,13 +115,13 @@ export function Section({
   children,
   ...props
 }) {
-  const Head = HEADS[usePathname()] ?? SiteHead;
+  const Head = HEADS[face];
   return (
     <section
       aria-labelledby={id}
       className={cn(
         "flex min-w-0 flex-col",
-        Head === CodeHead && "border-green/50 mt-3 border-2 px-3 pb-1 md:px-5",
+        face === "code" && "border-green/50 mt-3 border-2 px-3 pb-1 md:px-5",
         className,
       )}
       {...props}

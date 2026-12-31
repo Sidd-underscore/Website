@@ -1,17 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useSyncExternalStore } from "react";
-
-const neverChanges = () => () => {};
-
-function useHydrated() {
-  return useSyncExternalStore(
-    neverChanges,
-    () => true,
-    () => false,
-  );
-}
+import { useHydrated } from "@/lib/hooks";
 
 export function Searching() {
   const pathname = usePathname();

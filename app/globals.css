@@ -5,10 +5,11 @@
 
 @theme {
   --font-sans:
-    var(--font-iosevka), "Iosevka", ui-sans-serif, system-ui, sans-serif;
+    var(--font-symbols), var(--font-iosevka), "Iosevka", ui-sans-serif,
+    system-ui, sans-serif;
   --font-pixel:
-    var(--font-vt323), var(--font-iosevka), ui-monospace, "Cascadia Mono",
-    Consolas, monospace;
+    var(--font-vt323), var(--font-symbols), var(--font-iosevka), ui-monospace,
+    "Cascadia Mono", Consolas, monospace;
   --font-mono:
     var(--font-vt323), ui-monospace, "Cascadia Mono", Consolas, monospace;
   --font-poster: var(--font-jacquard), "UnifrakturCook", serif;

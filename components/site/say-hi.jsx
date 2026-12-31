@@ -1,8 +1,8 @@
+import Image from "next/image";
 import { SITE } from "@/data/site.mjs";
 import { PageRows } from "@/components/site/text";
 import { Button } from "@/components/ui/button";
 import { PixelIcon } from "@/components/ui/pixel-icon";
-import { GlobeMark } from "@/components/ui/y2k-mark";
 
 const ROWS = [
   { href: "/work", label: "Work history", number: 600 },
@@ -36,7 +36,13 @@ export function SayHi() {
       </div>
 
       <PageRows rows={ROWS} className="pt-6" />
-      <GlobeMark className="absolute top-6 right-(--gutter) h-8 w-16 md:h-10 md:w-20 lg:h-12 lg:w-24" />
+      <Image
+        src="/images/globe.svg"
+        alt=""
+        width={84}
+        height={42}
+        className="absolute top-6 right-(--gutter) h-8 w-16 md:h-10 md:w-20 lg:h-12 lg:w-24"
+      />
     </section>
   );
 }

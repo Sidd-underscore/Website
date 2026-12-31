@@ -1,12 +1,7 @@
 "use client";
 
-import {
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { useHydrated } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 import { Sprite } from "@/components/ui/sprite";
 
@@ -26,22 +21,16 @@ function markDrawnScrollbars() {
 
 const SCROLLBAR_SCRIPT = `(${markDrawnScrollbars.toString()})()`;
 
-const noSubscribe = () => () => {};
-
 export function ScrollbarScript() {
-  const fromServer = useSyncExternalStore(
-    noSubscribe,
-    () => false,
-    () => true,
-  );
+  const hydrated = useHydrated();
 
   useLayoutEffect(() => {
-    if (!fromServer) markDrawnScrollbars();
-  }, [fromServer]);
+    if (hydrated) markDrawnScrollbars();
+  }, [hydrated]);
 
-  return fromServer ? (
+  return hydrated ? null : (
     <script dangerouslySetInnerHTML={{ __html: SCROLLBAR_SCRIPT }} />
-  ) : null;
+  );
 }
 
 function drawn() {
@@ -60,17 +49,14 @@ function ArrowKey({ ref, icon }) {
 }
 
 export function ScrollBar({ axis = "y", page = false, target, className }) {
-  const [on, setOn] = useState(page);
+  const hydrated = useHydrated();
+  const on = page || (hydrated && drawn());
   const barRef = useRef(null);
   const trackRef = useRef(null);
   const thumbRef = useRef(null);
   const backRef = useRef(null);
   const forwardRef = useRef(null);
   const y = axis === "y";
-
-  useEffect(() => {
-    if (!page && drawn()) setOn(true);
-  }, [page]);
 
   useEffect(() => {
     if (!on || !drawn()) return undefined;

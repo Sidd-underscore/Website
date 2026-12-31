@@ -2,42 +2,12 @@
 
 import { useState } from "react";
 import { Listing } from "@/components/home/listing";
+import { ProjectPicture } from "@/components/home/project-picture";
 import { useFilter } from "@/components/site/filters";
 import { EntryLink } from "@/components/ui/link";
-import { Photo } from "@/components/ui/photo";
-import { WinFrame } from "@/components/ui/win-frame";
-
-function fileName(url) {
-  const parts = url.split("?")[0].split("/").pop().split(".");
-  return `${parts[0]}.${parts.at(-1)}`.toLowerCase();
-}
-
-export function ProjectPicture({
-  image,
-  imageName,
-  imageAlt,
-  screen,
-  sizes,
-  eager,
-  status,
-}) {
-  return (
-    <WinFrame title={imageName ?? fileName(image)} status={status}>
-      <Photo
-        src={image}
-        alt={imageAlt}
-        ratio="4 / 3"
-        position={screen ? "50% 0%" : undefined}
-        sizes={sizes}
-        eager={eager}
-        frame={false}
-        light
-      />
-    </WinFrame>
-  );
-}
 
 export function ProjectDirectory({
+  face,
   items,
   title,
   types,
@@ -64,6 +34,7 @@ export function ProjectDirectory({
 
   return (
     <Listing
+      face={face}
       id="projects-heading"
       number={500}
       title={title}
@@ -135,7 +106,8 @@ export function ProjectDirectory({
               imageName={preview.imageName}
               imageAlt={preview.imageAlt}
               screen={preview.screen}
-              sizes="40vw"
+              sizes="(min-width: 64rem) 40vw, 1px"
+              eager={headingLevel === "h1"}
               status={[preview.name, `P${preview.number}`]}
             />
           </aside>

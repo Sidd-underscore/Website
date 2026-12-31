@@ -1,24 +1,29 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "@/components/site/state";
+import { useOnScreen, useReducedMotion } from "@/lib/hooks";
+import { cn } from "@/lib/utils";
 import { PixelIcon } from "@/components/ui/pixel-icon";
 import { WinButton } from "@/components/ui/win-button";
 
 export function LoopVideo({ src, poster, width, height, label, className }) {
   const reducedMotion = useReducedMotion();
   const videoRef = useRef(null);
+  const onScreen = useOnScreen(videoRef);
   const [playing, setPlaying] = useState(false);
+  const [visitorChoice, setVisitorChoice] = useState(null);
+  const shouldPlay = onScreen && (visitorChoice ?? !reducedMotion);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (reducedMotion) video.pause();
-    else video.play().catch(() => {});
-  }, [reducedMotion]);
+    if (shouldPlay) video.play().catch(() => {});
+    else video.pause();
+  }, [shouldPlay]);
 
   function toggle() {
     const video = videoRef.current;
-    if (video.paused) video.play();
+    setVisitorChoice(video.paused);
+    if (video.paused) video.play().catch(() => {});
     else video.pause();
   }
 
@@ -31,11 +36,12 @@ export function LoopVideo({ src, poster, width, height, label, className }) {
         width={width}
         height={height}
         aria-label={label}
-        className={className}
+        className={cn("object-cover", className)}
+        style={{ aspectRatio: `${width} / ${height}` }}
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       />

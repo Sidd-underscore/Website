@@ -6,10 +6,13 @@ import { Stepper } from "@/components/ui/stepper";
 import { ScrollBar } from "@/components/ui/win-scrollbar";
 
 function GalleryPhoto({ src, alt, width = src.width, height = src.height }) {
+  const ratio = width / height;
+  const widestInRem = Math.round(48 * ratio);
+  const widestInVh = Math.round(70 * ratio);
   return (
     <li
       className="w-[min(100%,calc(40rem*var(--ratio)),calc(70vh*var(--ratio)))] shrink-0"
-      style={{ "--ratio": width / height }}
+      style={{ "--ratio": ratio }}
     >
       <a
         href={src.src ?? src}
@@ -22,8 +25,8 @@ function GalleryPhoto({ src, alt, width = src.width, height = src.height }) {
           alt={alt}
           width={width}
           height={height}
-          sizes="(min-width: 64rem) 72rem, 100vw"
-          quality={100}
+          sizes={`min(${widestInRem}rem, ${widestInVh}vh, 100vw)`}
+          quality={90}
           placeholder={src.blurDataURL ? "blur" : "empty"}
           className="border-paper group-hover:border-blue-lit block h-auto w-full border-2"
         />

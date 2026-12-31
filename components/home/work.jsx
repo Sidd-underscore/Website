@@ -42,6 +42,7 @@ function WorkRow({ role, heading: Heading }) {
 }
 
 export function Work({
+  face,
   className,
   types = [],
   title = "Work",
@@ -50,6 +51,7 @@ export function Work({
 }) {
   return (
     <FilteredList
+      face={face}
       id="work-heading"
       number={600}
       title={title}

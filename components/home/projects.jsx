@@ -9,6 +9,7 @@ export function isScreenshot(project) {
 }
 
 export function Projects({
+  face,
   className,
   types = [],
   technologies = [],
@@ -34,6 +35,7 @@ export function Projects({
 
   return (
     <ProjectDirectory
+      face={face}
       items={items}
       title={title}
       types={types}

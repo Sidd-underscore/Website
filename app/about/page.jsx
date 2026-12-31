@@ -37,7 +37,12 @@ export default function AboutPage() {
         <Explorer folders={folders} />
       </section>
 
-      <Section id="timeline-heading" title="Timeline" meta="2019 - NOW">
+      <Section
+        face="about"
+        id="timeline-heading"
+        title="Timeline"
+        meta="2019 - NOW"
+      >
         <Timeline entries={timeline} />
       </Section>
 

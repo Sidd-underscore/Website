@@ -46,6 +46,7 @@ export default function FilmPage() {
       </PageTitle>
 
       <Section
+        face="film"
         id="sock-heading"
         title="Hole in the Sock Films"
         meta="FILMS.SIDD.STUDIO"
@@ -62,8 +63,12 @@ export default function FilmPage() {
         </div>
       </Section>
 
-      <Projects title="Video Projects" types={["video"]} />
-      <Work title="Film work" types={["livestreaming", "projections"]} />
+      <Projects face="film" title="Video Projects" types={["video"]} />
+      <Work
+        face="film"
+        title="Film work"
+        types={["livestreaming", "projections"]}
+      />
     </Frame>
   );
 }

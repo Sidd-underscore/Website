@@ -87,9 +87,10 @@ function AchievementRow({ achievement, heading: Heading }) {
   );
 }
 
-export function Achievements({ types = [], headingLevel = "h2" }) {
+export function Achievements({ face, types = [], headingLevel = "h2" }) {
   return (
     <FilteredList
+      face={face}
       id="results-heading"
       number={700}
       title="Achievements"

@@ -632,7 +632,7 @@ export const projects = [
               src="/images/projects/2025-amelie-projections/thin-air-flyers-live.mp4"
               poster="/images/projects/2025-amelie-projections/thin-air-flyers-live-poster.jpg"
               label="The finished flyers animation when projected"
-              width={854}
+              width={813}
               height={480}
               caption="Thank you to Richard Mills for taking this video!"
             />
@@ -1031,7 +1031,7 @@ export const projects = [
       <>
         <h2>Watch the film</h2>
         <div className="not-prose mb-6">
-          <ChicagoPlayer />
+          <ChicagoPlayer sizes="100vw" />
         </div>
         <p>
           The full movie is free to{" "}

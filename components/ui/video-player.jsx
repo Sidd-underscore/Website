@@ -2,8 +2,8 @@
 
 import { useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { useReducedMotion } from "@/lib/hooks";
 import { cn, twoDigits } from "@/lib/utils";
-import { useReducedMotion } from "@/components/site/state";
 import { PixelIcon } from "@/components/ui/pixel-icon";
 import { WinButton } from "@/components/ui/win-button";
 import { WinFrame, WinWell } from "@/components/ui/win-frame";
@@ -70,7 +70,13 @@ function PlayList({
   );
 }
 
-export function VideoPlayer({ name, label, poster, groups }) {
+export function VideoPlayer({
+  name,
+  label,
+  poster,
+  sizes = "(min-width: 64rem) 60vw, 100vw",
+  groups,
+}) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const reduced = useReducedMotion();
@@ -190,6 +196,7 @@ export function VideoPlayer({ name, label, poster, groups }) {
         title={`${label}: ${video.title}`}
         playLabel={video.title}
         poster={poster ?? youtubePoster(video.id)}
+        sizes={sizes}
         playing={playing}
         onPlay={() => play(index)}
         className="scroll-my-20"

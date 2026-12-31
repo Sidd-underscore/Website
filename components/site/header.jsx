@@ -1,0 +1,111 @@
+import NextLink from "next/link";
+import { cn } from "@/lib/utils";
+import { NavigationLink } from "@/components/site/navigation-link";
+import { Frame } from "@/components/site/text";
+import { Grille } from "@/components/ui/pixel-art";
+import { PixelIcon } from "@/components/ui/pixel-icon";
+import { BADGE_PAGES } from "@/data/pages";
+
+const BADGES = {
+  blue: {
+    badge: "bg-blue text-paper justify-center px-1",
+    label: "text-title font-bold tracking-tight uppercase",
+    number: "bg-paper text-blue px-0.5 leading-none md:inline",
+  },
+  green: {
+    badge: "border-green bg-ink text-green border",
+    label: "pixel flex-1 px-1 text-center uppercase",
+    number: "bg-green text-ink h-full items-center px-1 md:flex",
+  },
+  yellow: {
+    badge: "bg-yellow text-ink justify-center px-1",
+    label: "font-poster text-title leading-none",
+    number: "text-yellow bg-ink px-0.5 leading-none md:inline",
+  },
+  magenta: {
+    badge: "bg-magenta text-ink justify-center px-1",
+    icon: "play",
+    label: "text-title font-bold uppercase",
+    number: "text-magenta bg-ink px-0.5 leading-none md:inline",
+  },
+};
+
+function PageBadge({ page }) {
+  const style = BADGES[page.color];
+  return (
+    <NavigationLink
+      href={page.path}
+      className={cn(
+        "outline-ink relative flex h-7 w-full items-center gap-x-1 overflow-hidden whitespace-nowrap outline-offset-2 hover:outline-2 hover:outline-dashed focus-visible:outline-4 focus-visible:outline-dotted aria-[current=page]:outline-2",
+        style.badge,
+      )}
+    >
+      {style.icon ? <PixelIcon name={style.icon} size={0.6} /> : null}
+      <span className={style.label}>{page.badge}</span>{" "}
+      <span className={cn("pixel hidden", style.number)}>P{page.number}</span>
+    </NavigationLink>
+  );
+}
+
+function Logo() {
+  return (
+    <NextLink
+      href="/"
+      className="group flex h-8 w-44 shrink-0 items-center md:w-56"
+    >
+      <span className="sr-only">sidd.studio</span>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 262 18"
+        className="h-auto w-full font-sans text-[20px] font-bold tracking-tighter italic"
+      >
+        {["fill-paper", "fill-ink md:group-hover:fill-blue"].map(
+          (fill, layer) => (
+            <text
+              key={fill}
+              x={1 - layer}
+              y={17 - layer}
+              textLength="260"
+              lengthAdjust="spacingAndGlyphs"
+              className={fill}
+            >
+              SIDD.STUDIO
+            </text>
+          ),
+        )}
+      </svg>
+    </NextLink>
+  );
+}
+
+export function SiteHeader() {
+  return (
+    <>
+      <a
+        href="#main"
+        className="hand-none pixel bg-blue text-paper sr-only px-2 focus:not-sr-only focus:fixed focus:top-0 focus:left-0 focus:z-50"
+      >
+        Skip to content
+      </a>
+
+      <header className="hand-none bg-win text-ink shadow-win-raised focus-dotted-ink tall:sticky relative top-0 z-40">
+        <Frame className="pixel flex flex-wrap items-center gap-x-4 gap-y-2 py-2 whitespace-nowrap">
+          <Logo />
+          <span className="min-w-0 flex-1">
+            <Grille />
+          </span>
+
+          <nav aria-label="Sections" className="w-full md:w-auto">
+            <ul className="flex items-center gap-x-1.5 md:gap-x-2.5">
+              {BADGE_PAGES.map((page) => (
+                <li key={page.number} className="min-w-0 flex-1 md:flex-none">
+                  <PageBadge page={page} />
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </Frame>
+      </header>
+    </>
+  );
+}

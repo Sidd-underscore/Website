@@ -31,10 +31,12 @@ export default function CodingPage() {
         </Intro>
       </PageTitle>
       <Work
+        face="code"
         title="Coding and Engineering Work"
         types={["coding", "engineering"]}
       />
       <Projects
+        face="code"
         title="Coding Projects"
         types={["coding"]}
         technologies={[
@@ -45,7 +47,7 @@ export default function CodingPage() {
           technologyInformation.html,
         ]}
       />
-      <Achievements types={["coding"]} />
+      <Achievements face="code" types={["coding"]} />
     </Frame>
   );
 }

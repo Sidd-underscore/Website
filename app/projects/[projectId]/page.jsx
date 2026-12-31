@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { isScreenshot, Projects } from "@/components/home/projects";
-import { ProjectPicture } from "@/components/home/project-directory";
+import { ProjectPicture } from "@/components/home/project-picture";
 import { Frame, PageTitle } from "@/components/site/text";
 import { Button } from "@/components/ui/button";
 import { Fact, Facts } from "@/components/ui/facts";

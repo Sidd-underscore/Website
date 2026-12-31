@@ -2,8 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
 import { FIELD } from "@/lib/colors";
+import { useReducedMotion } from "@/lib/hooks";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Photo } from "@/components/ui/photo";
 import { Sprite } from "@/components/ui/sprite";
@@ -11,7 +12,6 @@ import { WinButton } from "@/components/ui/win-button";
 import { WinFrame, WinWell } from "@/components/ui/win-frame";
 import { DropMenu, MenuGroup, MenuItem } from "@/components/ui/drop-menu";
 import { Helper } from "@/components/about/helper";
-import { useReducedMotion } from "@/components/site/state";
 
 function opensAt(item) {
   return item.external ? item.number : `P${item.number}`;
@@ -38,7 +38,7 @@ function FileView({ folder, item }) {
             alt=""
             frame={false}
             light
-            sizes="(min-width: 64rem) 30vw, 100vw"
+            sizes="(min-width: 64rem) 36vw, 100vw"
             eager
           />
         </WinWell>
