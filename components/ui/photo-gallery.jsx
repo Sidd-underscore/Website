@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
+import { AltTextCaption } from "@/components/ui/caption";
 import { Stepper } from "@/components/ui/stepper";
 import { WindowsScrollbar } from "@/components/ui/windows-scrollbar";
 
@@ -35,6 +36,7 @@ function GalleryPhoto({ src, alt, width = src.width, height = src.height }) {
         />
         <span className="sr-only"> (opens the full image in a new tab)</span>
       </a>
+      <AltTextCaption>{alt}</AltTextCaption>
     </li>
   );
 }

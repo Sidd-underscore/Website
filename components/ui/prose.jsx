@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { AltTextCaption, Caption } from "@/components/ui/caption";
 import { LoopingVideo } from "@/components/ui/looping-video";
 import { cn } from "@/lib/utils";
 
@@ -40,13 +41,7 @@ export function Prose({ children }) {
   return <article className={PROSE}>{children}</article>;
 }
 
-export function Caption({ as: Tag = "p", children }) {
-  return (
-    <Tag className="not-prose font-pixel text-caption text-muted mt-2.5 mb-8 leading-[1.3]">
-      {children}
-    </Tag>
-  );
-}
+export { Caption };
 
 export function Figure({ caption, video = false, alt, ...media }) {
   const className = "border-paper h-auto w-full border-2";
@@ -57,6 +52,7 @@ export function Figure({ caption, video = false, alt, ...media }) {
       ) : (
         <Image alt={alt} sizes="100vw" className={className} {...media} />
       )}
+      {alt ? <AltTextCaption>{alt}</AltTextCaption> : null}
       {caption ? <Caption as="figcaption">{caption}</Caption> : null}
     </figure>
   );
