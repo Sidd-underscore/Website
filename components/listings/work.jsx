@@ -1,15 +1,16 @@
+import { CollapsibleRow, RowLink } from "@/components/listings/collapsible-row";
 import { FilteredList } from "@/components/listings/listing";
 import { Bullets } from "@/components/ui/bullets";
-import { EntryLink } from "@/components/ui/link";
 import { roles } from "@/data/roles";
 import { pageNumber, workPath } from "@/lib/pages";
+import { cn } from "@/lib/utils";
 
-export function WorkDetails({ details }) {
+export function WorkDetails({ details, className }) {
   const isGrouped = Boolean(details[0].title);
-  if (!isGrouped) return <Bullets items={details} />;
+  if (!isGrouped) return <Bullets items={details} className={className} />;
 
   return (
-    <div className="flex flex-col gap-y-3">
+    <div className={cn("flex flex-col gap-y-3", className)}>
       {details.map((group) => (
         <div key={group.title}>
           <p className="text-paper font-bold">{group.title}</p>
@@ -20,24 +21,21 @@ export function WorkDetails({ details }) {
   );
 }
 
-function WorkRow({ role, heading: Heading }) {
+function WorkRow({ role, heading }) {
   const path = workPath(role);
   return (
-    <li className="group border-line relative grid gap-x-8 gap-y-3 border-b py-5 last:border-b-0 md:grid-cols-[minmax(0,1fr)_auto]">
-      <div className="min-w-0">
-        <Heading className="text-entry-title leading-tight font-bold">
-          <EntryLink href={path}>{role.name}</EntryLink>
-        </Heading>
-        <p className="text-muted">{role.location}</p>
-      </div>
-      <p className="pixel text-muted flex gap-x-3 uppercase md:justify-end">
-        <span className="text-paper">{role.dates}</span>
-        <span>P{pageNumber(path)}</span>
-      </p>
-      <div className="text-muted max-w-xl md:col-span-2 [&_a]:relative [&_a]:z-10">
-        <WorkDetails details={role.details} />
-      </div>
-    </li>
+    <CollapsibleRow
+      date={role.dates}
+      title={role.name}
+      subtitle={role.location}
+      heading={heading}
+    >
+      <WorkDetails details={role.details} className="gap-y-3" />
+      <RowLink href={path}>
+        Open P{pageNumber(path)}
+        <span className="sr-only">, {role.name}</span>
+      </RowLink>
+    </CollapsibleRow>
   );
 }
 
