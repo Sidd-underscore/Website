@@ -52,10 +52,10 @@ export function YouTubeScreen({
             eager={eager}
             className="absolute inset-0"
           />
-          <div className="bg-black-a5 absolute inset-0 flex items-end justify-center p-4">
+          <div className="bg-black-a5 absolute inset-0 flex items-end justify-center">
             <WindowsButton
               onClick={play}
-              className="pixel max-w-full normal-case"
+              className="pixel my-auto max-w-full normal-case"
             >
               <PixelIcon name="play" />
               <span className="min-w-0">Play {playLabel}</span>

@@ -91,9 +91,10 @@ export function WindowsFrame({
   toolbar,
   footer,
   children,
+  className,
 }) {
   return (
-    <div className={cn("min-w-0 p-1", WINDOWS_PANEL)}>
+    <div className={cn("min-w-0 p-1", className, WINDOWS_PANEL)}>
       <TitleBar icon={icon}>
         <span className="min-w-0 flex-1 truncate uppercase">{title}</span>
       </TitleBar>

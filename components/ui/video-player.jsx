@@ -147,6 +147,7 @@ export function VideoPlayer({
     <WindowsFrame
       icon={<PixelIcon name="play" />}
       title={`${fileName} - Media Player`}
+      className="max-w-240"
       footer={
         <div className="pixel text-ink flex flex-col gap-y-3 px-1 pt-3 pb-1 normal-case">
           <div className="grid gap-3 sm:grid-cols-2">
