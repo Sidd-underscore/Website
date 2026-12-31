@@ -3,11 +3,13 @@ import { PageFrame } from "@/components/site/page-frame";
 import { PageTitle } from "@/components/site/page-title";
 import { Section } from "@/components/site/section";
 import { ButtonOrLink } from "@/components/ui/button-or-link";
+import { ROOM_FOR_HAND } from "@/components/ui/link";
 import { PixelIcon } from "@/components/ui/pixel-icon";
 import { VideoPlayer } from "@/components/ui/video-player";
 import { shorts, shows, showTitle } from "@/data/lightshow-videos";
 import { SITE } from "@/data/site";
 import { stages } from "@/lib/lightshow-stages";
+import { cn } from "@/lib/utils";
 
 export const metadata = {
   title: "Lightshows",
@@ -69,7 +71,10 @@ function Process() {
                 <ButtonOrLink
                   href={step.href}
                   newTab
-                  className="text-paper hover:text-yellow-9 underline decoration-1 underline-offset-4"
+                  className={cn(
+                    ROOM_FOR_HAND,
+                    "text-paper hover:text-yellow-9 underline decoration-1 underline-offset-4",
+                  )}
                 >
                   {step.tool}
                   <PixelIcon name="external" className="ml-1.5" />

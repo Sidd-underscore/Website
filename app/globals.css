@@ -57,6 +57,8 @@
   --color-windows-muted: var(--slate-7);
   --color-windows-tooltip: var(--yellow-2);
 
+  --spacing-hand: 1.75rem;
+
   --text-caption: 1.05rem;
   --text-body-large: 1.15rem;
   --text-entry-title: 1.3rem;
@@ -214,6 +216,8 @@
 
 @custom-variant tall (@media (min-height: 30rem));
 
+@custom-variant can-hover (@media (hover: hover));
+
 @custom-variant lifted (&:is(:hover, :focus-visible):not(:active, :disabled));
 
 @custom-variant pressed (&:is(:active, [aria-pressed="true"], [aria-expanded="true"], [aria-selected="true"]));
@@ -368,7 +372,7 @@
   a::before {
     --tw-content: var(--hand);
     content: var(--tw-content);
-    @apply font-pixel motion-safe:animate-wipe-right mr-2 hidden w-5 shrink-0 leading-none;
+    @apply font-pixel motion-safe:animate-wipe-right w-hand hidden shrink-0 leading-none;
   }
 
   a:focus-visible::before {

@@ -1,6 +1,8 @@
 import { Collapsible } from "radix-ui";
 import { ButtonOrLink } from "@/components/ui/button-or-link";
+import { ROOM_FOR_HAND } from "@/components/ui/link";
 import { PixelIcon } from "@/components/ui/pixel-icon";
+import { cn } from "@/lib/utils";
 
 export function RowLink({ href, children }) {
   const external = href.startsWith("http");
@@ -8,7 +10,10 @@ export function RowLink({ href, children }) {
     <ButtonOrLink
       href={href}
       newTab={external}
-      className="pixel text-accent hover:text-paper w-fit uppercase hover:underline"
+      className={cn(
+        ROOM_FOR_HAND,
+        "pixel text-accent hover:text-paper uppercase hover:underline",
+      )}
     >
       {children}
       <PixelIcon name={external ? "external" : "arrow"} className="ml-1.5" />

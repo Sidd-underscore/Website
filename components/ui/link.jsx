@@ -13,10 +13,16 @@ export function Link({ className, ...props }) {
   );
 }
 
+export const ROOM_FOR_HAND =
+  "before:-ml-hand can-hover:pr-hand hover:pl-hand focus-visible:pl-hand block w-fit text-wrap hover:pr-0 focus-visible:pr-0";
+
 export function EntryLink(props) {
   return (
     <NextLink
-      className="group-hover:text-accent-hover decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0 after:content-['']"
+      className={cn(
+        ROOM_FOR_HAND,
+        "group-hover:text-accent-hover decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0 after:content-['']",
+      )}
       {...props}
     />
   );

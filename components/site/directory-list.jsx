@@ -6,7 +6,7 @@ const SURFACES = {
   page: {
     row: "hover:bg-row-hover focus-visible:bg-row-hover",
     detail: "text-muted",
-    dots: "text-edge group-hover:text-muted",
+    dots: "text-edge can-hover:min-w-hand group-hover:text-muted group-hover:min-w-0 group-focus-visible:min-w-0",
     number: "text-paper",
   },
   windows: {
@@ -33,7 +33,7 @@ function DirectoryRow({
       href={href}
       newTab={href.startsWith("http")}
       className={cn(
-        "group pixel flex items-baseline gap-x-2 px-1 before:mr-0",
+        "group pixel flex items-baseline gap-x-2 px-1 before:-mr-2",
         detail && "flex-wrap sm:flex-nowrap",
         style.row,
         !isOnWindows && TEXT_COLOR[color],
