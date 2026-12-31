@@ -9,7 +9,7 @@ import { EntryLink } from "@/components/ui/link";
 function ProjectTags({ types, technologies, onPickTechnology, onPickType }) {
   return (
     <p className="font-pixel text-small flex flex-wrap items-center gap-y-1 uppercase">
-      <span className="text-edge mr-1">TYPE:</span>
+      <span className="text-muted mr-1">TYPE:</span>
       {types.map((type, index) => (
         <span key={type}>
           <button
@@ -28,7 +28,7 @@ function ProjectTags({ types, technologies, onPickTechnology, onPickType }) {
           <span aria-hidden="true" className="text-edge mx-2">
             /
           </span>
-          <span className="text-edge mr-1">Built with:</span>
+          <span className="text-muted mr-1">Built with:</span>
         </>
       ) : null}
 
