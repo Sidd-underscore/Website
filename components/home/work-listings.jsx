@@ -7,7 +7,7 @@ import { Bullets } from "@/components/ui/bullets";
 import { EntryLink } from "@/components/ui/link";
 
 export function WorkDetails({ details }) {
-  if (typeof details[0] === "object" && details[0]?.title) {
+  if (details[0].title) {
     return (
       <div className="flex flex-col gap-y-3">
         {details.map((group) => (
@@ -25,7 +25,6 @@ export function WorkDetails({ details }) {
 export function WorkListings({
   items,
   title,
-  intro,
   defaultTypes,
   headingLevel,
   className,
@@ -38,7 +37,6 @@ export function WorkListings({
       id="work-heading"
       number={600}
       title={title}
-      intro={intro}
       headingLevel={headingLevel}
       className={className}
       noun="roles"

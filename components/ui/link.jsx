@@ -13,13 +13,10 @@ export function Link({ className, ...props }) {
   );
 }
 
-export function EntryLink({ className, ...props }) {
+export function EntryLink(props) {
   return (
     <NextLink
-      className={cn(
-        "group-hover:text-accent-hover decoration-2 underline-offset-[0.15em] group-hover:underline after:absolute after:inset-0 after:content-['']",
-        className,
-      )}
+      className="group-hover:text-accent-hover decoration-2 underline-offset-[0.15em] group-hover:underline after:absolute after:inset-0 after:content-['']"
       {...props}
     />
   );

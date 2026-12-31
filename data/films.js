@@ -2,8 +2,6 @@ export const HOLE_IN_THE_SOCK_URL = "https://films.sidd.studio";
 
 export const CHICAGO = {
   title: "Chicago",
-  subtitle: "Live at Lincoln High School",
-  year: 2026,
   heading: "Chicago The Musical (Full Show Live at Lincoln High School 2026)",
   description:
     "A professional movie of Lincoln High School's highest-grossing show, Chicago The Musical (2026). With a total of 12 TB of raw footage (about 12 hours worth), 100+ costume changes, 120+ LED lighting fixtures, half a mile of power and network cabling, and over 60 cast and crew members, this show was truly spectacular.",

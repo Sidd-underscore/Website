@@ -3,7 +3,7 @@
 import NextLink from "next/link";
 import { cn } from "@/lib/utils";
 import { useFace } from "@/components/site/face";
-import { DitherTrail, Lamp, Ruler, Truss } from "@/components/ui/pixel-art";
+import { DitherTrail, Ruler, Truss } from "@/components/ui/pixel-art";
 
 const TITLE =
   "min-w-0 text-2xl leading-[1.05] font-bold uppercase sm:text-3xl lg:text-4xl";
@@ -130,14 +130,10 @@ export function Section({
   );
 }
 
-export function Toolbar({ className, ...props }) {
+export function Toolbar({ children }) {
   return (
-    <div
-      className={cn(
-        "border-edge flex flex-wrap items-center gap-2 border-b-2 border-dotted pb-3",
-        className,
-      )}
-      {...props}
-    />
+    <div className="border-edge flex flex-wrap items-center gap-2 border-b-2 border-dotted pb-3">
+      {children}
+    </div>
   );
 }

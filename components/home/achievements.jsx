@@ -11,10 +11,7 @@ function latestYear(achievement) {
 }
 
 export function Achievements({
-  className,
-  defaultAchievementTypes,
-  title = "Achievements",
-  intro,
+  defaultAchievementTypes = [],
   headingLevel = "h2",
 }) {
   const items = [...achievements]
@@ -27,7 +24,7 @@ export function Achievements({
       ranking: achievement.ranking,
       descriptions: achievement.descriptions,
       types: achievement.type,
-      link: achievement.link ?? null,
+      link: achievement.link,
       scores:
         achievement.split?.type === "score"
           ? achievement.split.children.map((child) => ({
@@ -41,11 +38,8 @@ export function Achievements({
   return (
     <ResultsBoard
       items={items}
-      title={title}
-      intro={intro}
-      defaultTypes={defaultAchievementTypes ?? []}
+      defaultTypes={defaultAchievementTypes}
       headingLevel={headingLevel}
-      className={className}
     />
   );
 }

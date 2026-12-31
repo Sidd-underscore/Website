@@ -17,8 +17,8 @@ const LIGHT = { azimuth: 235, elevation: 55 };
 
 const SHADE = 0.45;
 
-export function GlobeMark({ alt = "", className }) {
-  const id = useId().replace(/[^\w-]/g, "");
+export function GlobeMark({ className }) {
+  const id = useId();
   const [x, y, w, h] = SPRITE.StarGlobe;
   const [sheetW, sheetH] = SHEET;
   const ref = (name) => `url(#${name}-${id})`;
@@ -26,9 +26,7 @@ export function GlobeMark({ alt = "", className }) {
   return (
     <svg
       viewBox={`0 0 ${w} ${h}`}
-      role={alt ? "img" : undefined}
-      aria-label={alt || undefined}
-      aria-hidden={alt ? undefined : true}
+      aria-hidden="true"
       className={cn(
         "inline-block h-[1em] w-[2em] shrink-0 overflow-visible",
         className,

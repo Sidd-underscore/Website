@@ -16,7 +16,7 @@ import {
   isTyping,
   useReducedMotion,
 } from "@/components/site/state";
-import { Cursor, Frame } from "@/components/site/text";
+import { Frame } from "@/components/site/text";
 import { Grille } from "@/components/ui/pixel-art";
 import { PixelIcon } from "@/components/ui/pixel-icon";
 import { RemoteDock } from "@/components/site/remote-dock";
@@ -44,7 +44,6 @@ const BADGES = {
       <>
         <span className="pixel flex-1 px-[0.4ch] text-center">
           {key.label.toUpperCase()}
-          <Cursor />
         </span>
         <span className="pixel bg-green text-ink hidden h-full items-center px-[0.4ch] md:flex">
           P{key.number}
@@ -166,17 +165,13 @@ export function SiteShell({ directory, badgePages, children }) {
       const number = Number(digits);
       const page = directory.find((item) => item.number === number);
       const target = page ? page.path : "/" + digits;
-      const samePage = target.split("#")[0] === pathname;
+      const samePage = target === pathname;
 
       setAnnouncement(
         `Page ${digits}${page ? ", " + page.title : ", searching"}`,
       );
 
       const arrive = () => {
-        if (page?.external) {
-          window.location.assign(target);
-          return;
-        }
         router.push(target);
         if (samePage) {
           clearInterval(timerRef.current);

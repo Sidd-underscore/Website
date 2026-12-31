@@ -60,8 +60,6 @@ function keyInfo(name) {
       return { label: "P +", tip: "Next page" };
     case "key_down":
       return { label: "P -", tip: "Previous page" };
-    default:
-      return { label: "", tip: "" };
   }
 }
 
@@ -255,7 +253,7 @@ export function RemoteDock({
       const hitTargets = [];
       let lcd = null;
       const indicators = [];
-      const decalHosts = [];
+      let nameplate = null;
 
       const light = new THREE.Vector3(-1, 1.4, -1).normalize();
 
@@ -279,7 +277,7 @@ export function RemoteDock({
         });
         if (object.name === "ir" || object.name === "led")
           indicators.push(object);
-        if (object.name.startsWith("status_")) decalHosts.push(object);
+        if (object.name === "status_l") nameplate = object;
         if (object.name.startsWith("key_")) {
           object.geometry.computeBoundingBox();
           const box = object.geometry.boundingBox;
@@ -312,31 +310,28 @@ export function RemoteDock({
         nose[axis] = off[axis] > 0 ? body.max[axis] : body.min[axis];
       }
 
-      const PRINTS = {
-        status_l: { text: "sidd.studio", ink: "#000000", from: 0.06, to: 1 },
-      };
-      for (const host of decalHosts) {
-        const print = PRINTS[host.name];
-        if (!print) continue;
-        host.geometry.computeBoundingBox();
-        const box = host.geometry.boundingBox;
-        const w = (box.max.x - box.min.x) * (print.to - print.from);
+      function printNameplate() {
+        const text = "sidd.studio";
+        const margin = 0.06;
+        nameplate.geometry.computeBoundingBox();
+        const box = nameplate.geometry.boundingBox;
+        const w = (box.max.x - box.min.x) * (1 - margin);
         const d = box.max.z - box.min.z;
         const canvas2d = document.createElement("canvas");
         canvas2d.width = 512;
         canvas2d.height = Math.round((512 * d) / w);
         const ctx = canvas2d.getContext("2d");
-        ctx.fillStyle = print.ink;
+        ctx.fillStyle = "#000000";
 
         let size = Math.round(canvas2d.height * 0.95);
         ctx.font = `${size}px ${fontFamily}`;
-        const fit = ctx.measureText(print.text).width;
+        const fit = ctx.measureText(text).width;
         if (fit > canvas2d.width) {
           size = Math.floor((size * canvas2d.width) / fit);
           ctx.font = `${size}px ${fontFamily}`;
         }
         ctx.textBaseline = "middle";
-        ctx.fillText(print.text, 0, canvas2d.height * 0.54);
+        ctx.fillText(text, 0, canvas2d.height * 0.54);
         const texture = new THREE.CanvasTexture(canvas2d);
         texture.colorSpace = THREE.SRGBColorSpace;
         texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
@@ -349,13 +344,14 @@ export function RemoteDock({
         });
         const decal = new THREE.Mesh(geometry, material);
         decal.position.set(
-          box.min.x + (box.max.x - box.min.x) * print.from + w / 2,
+          box.min.x + (box.max.x - box.min.x) * margin + w / 2,
           box.max.y + 0.00006,
           (box.min.z + box.max.z) / 2,
         );
-        host.add(decal);
+        nameplate.add(decal);
         disposables.push(texture, geometry, material);
       }
+      printNameplate();
 
       for (const [name, key] of keyMeshes) {
         const info = keyInfo(name);
@@ -867,9 +863,6 @@ export function RemoteDock({
     };
   }, [open, close]);
 
-  const pages = FIXED_PAGES.map((page) =>
-    directory.find((item) => item.number === page.number),
-  ).filter(Boolean);
   const blanks = 3 - entry.length;
   const failed = status === "failed";
 
@@ -983,7 +976,7 @@ export function RemoteDock({
             <p className="pixel text-ink mx-1 mt-1">Directory:</p>
 
             <WinWell as="ul" className="bg-paper pixel mx-1 mt-1 p-1">
-              {pages.map((page) => {
+              {FIXED_PAGES.map((page) => {
                 const here = page.number === currentNumber;
                 return (
                   <li key={page.number}>
@@ -999,11 +992,11 @@ export function RemoteDock({
                       )}
                     >
                       <span
-                        className={cn(
+                        className={
                           here
                             ? "text-yellow"
-                            : "text-blue group-hover:text-paper group-focus-visible:text-paper",
-                        )}
+                            : "text-blue group-hover:text-paper group-focus-visible:text-paper"
+                        }
                       >
                         {page.number}
                       </span>

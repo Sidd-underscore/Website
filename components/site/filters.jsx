@@ -17,7 +17,7 @@ function toggleIn(list, value) {
     : [...list, value];
 }
 
-export function FilterKey({ pressed, color = "accent", onClick, children }) {
+export function FilterKey({ pressed, color, onClick, children }) {
   return (
     <button
       type="button"
@@ -50,8 +50,7 @@ export function passes(values, selected) {
 export function countValues(items, key) {
   const counts = {};
   for (const item of items) {
-    for (const value of item[key] ?? [])
-      counts[value] = (counts[value] ?? 0) + 1;
+    for (const value of item[key]) counts[value] = (counts[value] ?? 0) + 1;
   }
   return counts;
 }
@@ -82,7 +81,7 @@ function FilterMenu({ label, values, selected, counts, onChange }) {
           key={value}
           role="menuitemcheckbox"
           checked={selected.includes(value)}
-          detail={counts?.[value]}
+          detail={counts[value]}
           onSelect={() => onChange(toggleIn(selected, value))}
         >
           {value}
@@ -100,13 +99,7 @@ function FilterMenu({ label, values, selected, counts, onChange }) {
   );
 }
 
-export function FilterBar({
-  filters,
-  shown,
-  total,
-  noun = "entries",
-  onClear,
-}) {
+export function FilterBar({ filters, shown, total, noun, onClear }) {
   const tags = filters.flatMap((filter) =>
     filter.selected.map((value) => ({
       key: filter.label + value,
@@ -155,7 +148,7 @@ export function FilterBar({
   );
 }
 
-export function NothingFound({ onClear, what = "entries" }) {
+export function NothingFound({ onClear, what }) {
   return (
     <p className="text-mute py-6">
       No {what} match these filters.{" "}

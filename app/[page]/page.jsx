@@ -1,9 +1,9 @@
 import { forbidden, notFound, redirect, unauthorized } from "next/navigation";
-import { buildDirectory, findPage } from "@/lib/pages";
+import { directory, findPage } from "@/lib/pages";
 
 export function generateStaticParams() {
-  return buildDirectory()
-    .filter((page) => !page.hidden && page.path !== "/" + page.number)
+  return directory
+    .filter((page) => !page.hidden)
     .map((page) => ({ page: String(page.number) }));
 }
 

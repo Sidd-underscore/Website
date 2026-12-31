@@ -14,19 +14,15 @@ const PROSE = cn(
   "prose-ul:list-['✦__'] prose-code:before:content-none prose-code:after:content-none",
 );
 
-export function Prose({ as: Tag = "div", className, ...props }) {
-  return <Tag className={cn(PROSE, className)} {...props} />;
+export function Prose({ children }) {
+  return <article className={PROSE}>{children}</article>;
 }
 
-export function Caption({ as: Tag = "p", className, ...props }) {
+export function Caption({ as: Tag = "p", children }) {
   return (
-    <Tag
-      className={cn(
-        "not-prose font-pixel text-caption text-mute mt-[0.6em] mb-[2em] leading-[1.3]",
-        className,
-      )}
-      {...props}
-    />
+    <Tag className="not-prose font-pixel text-caption text-mute mt-[0.6em] mb-[2em] leading-[1.3]">
+      {children}
+    </Tag>
   );
 }
 

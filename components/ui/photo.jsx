@@ -7,13 +7,12 @@ export function Photo({
   ratio = "16 / 9",
   fit = "cover",
   position,
-  sizes = "100vw",
+  sizes,
   eager = false,
   frame = true,
   light = false,
   className,
 }) {
-  const url = typeof src === "string" ? src : src?.src;
   return (
     <div
       className={cn(
@@ -24,9 +23,9 @@ export function Photo({
       )}
       style={{ aspectRatio: ratio }}
     >
-      {url ? (
+      {src ? (
         <Image
-          src={url}
+          src={src}
           alt={alt}
           fill
           sizes={sizes}

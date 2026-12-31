@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 
 export function StatusScreen({
   number,
-  color = "yellow",
+  color,
   title,
   numeral,
   aside,
@@ -22,10 +22,6 @@ export function StatusScreen({
             {numeral ?? (
               <MosaicText
                 text={String(number)}
-                cols={36}
-                rows={8}
-                separated
-                alt={String(number)}
                 className={TEXT[color]}
               />
             )}
@@ -124,9 +120,11 @@ const NOISE = [
   { blur: "blur-[1px]", duration: "32s, 9s" },
 ];
 
-export function Scrambled({ rows = 8, cols = 48 }) {
+const SCRAMBLE_COLUMNS = 48;
+
+export function Scrambled({ rows = 8 }) {
   const lines = Array.from({ length: rows }, (_, row) =>
-    Array.from({ length: cols }, (_, col) => {
+    Array.from({ length: SCRAMBLE_COLUMNS }, (_, col) => {
       const seed = Math.abs(Math.sin((row + 1) * 91.7 + col * 13.3) * 10000);
       return SCRAMBLE[Math.floor(seed) % SCRAMBLE.length];
     }).join(""),

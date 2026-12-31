@@ -8,7 +8,7 @@ import { ScrollBar, ScrollbarScript } from "@/components/ui/win-scrollbar";
 import { BADGE_PAGES } from "@/data/pages";
 import { SITE } from "@/data/site.mjs";
 import { buildJsonLd } from "@/lib/agent-content.mjs";
-import { buildDirectory } from "@/lib/pages";
+import { directory } from "@/lib/pages";
 
 const iosevka = Iosevka_Charon({
   weight: ["400", "500", "700"],
@@ -52,8 +52,6 @@ export const viewport = {
 };
 
 const jsonLd = JSON.stringify(buildJsonLd()).replace(/</g, "\\u003c");
-
-const directory = buildDirectory();
 
 function TailwindIndicator() {
   if (process.env.NODE_ENV === "production") return null;

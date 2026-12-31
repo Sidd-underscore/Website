@@ -3,12 +3,10 @@
 import { useEffect } from "react";
 import { ErrorMessage, StatusScreen, TestCard } from "@/components/site/status";
 
-export default function Error({ error, retry, reset }) {
+export default function Error({ error, retry }) {
   useEffect(() => {
     console.error(error);
   }, [error]);
-
-  const tryAgain = retry ?? reset;
 
   return (
     <>
@@ -19,7 +17,7 @@ export default function Error({ error, retry, reset }) {
         title="Something broke"
         numeral={<TestCard />}
       >
-        <ErrorMessage code={error?.digest} onRetry={tryAgain}>
+        <ErrorMessage code={error?.digest} onRetry={retry}>
           This page hit an error while loading. Try it again, or go back to the
           index.
         </ErrorMessage>

@@ -4,21 +4,12 @@ import { Action } from "@/components/ui/action";
 import { Hand } from "@/components/ui/hand";
 import { PixelIcon } from "@/components/ui/pixel-icon";
 
-export function Frame({ as: Tag = "div", face, className, ...props }) {
+export function Frame({ face, className, ...props }) {
   return (
-    <Tag
+    <div
       data-face={face}
       className={cn("mx-auto w-full px-(--gutter)", className)}
       {...props}
-    />
-  );
-}
-
-export function Cursor() {
-  return (
-    <span
-      aria-hidden="true"
-      className="motion-safe:animate-blink h-[1ch] w-[1ch] select-none"
     />
   );
 }
@@ -29,11 +20,11 @@ export function Label({ as: Tag = "span", className, ...props }) {
   );
 }
 
-export function Intro({ className, ...props }) {
-  return <p className={cn("text-mute text-lg", className)} {...props} />;
+export function Intro({ children }) {
+  return <p className="text-mute text-lg">{children}</p>;
 }
 
-function PageKey({ number, color = "paper" }) {
+function PageKey({ number, color }) {
   return (
     <span
       className={cn("pixel inline-block shrink-0 px-[0.6ch]", field(color))}
@@ -146,7 +137,7 @@ export function PageTitle({
           aria-hidden="true"
           className={cn(
             "h-[10px] min-w-0 flex-1 bg-size-[10px_10px]",
-            CHECKER[color] ?? CHECKER.paper,
+            CHECKER[color],
           )}
         />
         <PageKey number={number} color={color} />
@@ -156,14 +147,11 @@ export function PageTitle({
   );
 }
 
-export function SectionTitle({ id, title, className }) {
+export function SectionTitle({ id, title }) {
   return (
     <h2
       id={id}
-      className={cn(
-        "flex min-w-0 items-baseline gap-x-[0.35em] pb-2 text-2xl leading-[1.05] font-bold uppercase sm:text-3xl lg:text-4xl",
-        className,
-      )}
+      className="flex min-w-0 items-baseline gap-x-[0.35em] pb-2 text-2xl leading-[1.05] font-bold uppercase sm:text-3xl lg:text-4xl"
     >
       <span
         aria-hidden="true"
@@ -174,7 +162,7 @@ export function SectionTitle({ id, title, className }) {
   );
 }
 
-export function PageRow({
+function PageRow({
   href,
   number,
   label,
@@ -229,7 +217,7 @@ export function PageRow({
           ? "hover:bg-win-light focus-visible:bg-win-light"
           : "hover:bg-paper/8 focus-visible:bg-paper/8",
         wrapped ? "block" : "flex items-baseline gap-[1ch]",
-        casing ? "text-ink" : (TEXT[color] ?? TEXT.paper),
+        casing ? "text-ink" : TEXT[color],
         className,
       )}
     >

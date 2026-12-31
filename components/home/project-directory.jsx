@@ -7,14 +7,18 @@ import { passes } from "@/components/site/filters";
 import { EntryLink } from "@/components/ui/link";
 import { Photo } from "@/components/ui/photo";
 import { Hand } from "@/components/ui/hand";
-import { WinFrame, fileName } from "@/components/ui/win-frame";
+import { WinFrame } from "@/components/ui/win-frame";
+
+function fileName(url) {
+  const parts = url.split("?")[0].split("/").pop().split(".");
+  return `${parts[0]}.${parts.at(-1)}`.toLowerCase();
+}
 
 export function ProjectPicture({
   image,
   imageName,
   screen,
   name,
-  ratio = "16 / 10",
   sizes,
   eager,
   status,
@@ -24,7 +28,7 @@ export function ProjectPicture({
       <Photo
         src={image}
         alt={screen ? `${name}, a screenshot` : name}
-        ratio={ratio}
+        ratio="4 / 3"
         position={screen ? "50% 0%" : undefined}
         sizes={sizes}
         eager={eager}
@@ -38,7 +42,6 @@ export function ProjectPicture({
 export function ProjectDirectory({
   items,
   title,
-  intro,
   defaultTypes,
   defaultTech,
   headingLevel,
@@ -60,7 +63,6 @@ export function ProjectDirectory({
       id="projects-heading"
       number={500}
       title={title}
-      intro={intro}
       color="green"
       headingLevel={headingLevel}
       data-accent={headingLevel === "h1" ? "green" : undefined}
@@ -140,7 +142,6 @@ export function ProjectDirectory({
               imageName={preview.imageName}
               screen={preview.screen}
               name={preview.name}
-              ratio="4 / 3"
               sizes="40vw"
               status={[preview.name, `P${preview.number}`]}
             />

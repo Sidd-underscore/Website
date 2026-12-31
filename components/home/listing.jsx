@@ -1,13 +1,12 @@
 import { FIXED_PAGES } from "@/data/pages";
 import { Section } from "@/components/site/section";
-import { Intro, PageTitle } from "@/components/site/text";
+import { PageTitle } from "@/components/site/text";
 import {
   FilterBar,
   NothingFound,
   allValues,
   countValues,
 } from "@/components/site/filters";
-
 
 export function listingFilter(label, key, items, selected, onChange) {
   return {
@@ -18,13 +17,13 @@ export function listingFilter(label, key, items, selected, onChange) {
     onChange,
   };
 }
+
 export function Listing({
   id,
   number,
   title,
-  intro,
-  color = "paper",
-  headingLevel = "h2",
+  color,
+  headingLevel,
   noun,
   filters,
   shown,
@@ -62,9 +61,7 @@ export function Listing({
         title={title}
         color={color}
         className="pb-6"
-      >
-        {intro ? <Intro className="max-w-[60ch]">{intro}</Intro> : null}
-      </PageTitle>
+      />
       {list}
     </section>
   );

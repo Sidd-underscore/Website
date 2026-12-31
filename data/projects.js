@@ -1,7 +1,7 @@
 import { Caption, Figure } from "@/components/ui/prose";
 import { VideoEmbed } from "@/components/ui/video-embed";
 import { ChicagoPlayer } from "@/components/film/chicago-player";
-import { CHICAGO, HOLE_IN_THE_SOCK_URL } from "@/data/films";
+import { CHICAGO } from "@/data/films";
 import { technologyInformation } from "@/data/technologies";
 
 import purai_homepage_light from "@/public/images/projects/purai/purai-homepage-light.png";
@@ -858,7 +858,7 @@ export const projects = [
     name: "cobalt-ext",
     id: "cobalt-ext",
     description:
-      " a browser extension that allows you to conveniently download Instagram reels, YouTube videos/shorts, and videos on Twitter, with a thoughtful design. Powered, but not affiliated with, cobalt.tools ",
+      "a browser extension that allows you to conveniently download Instagram reels, YouTube videos/shorts, and videos on Twitter, with a thoughtful design. Powered, but not affiliated with, cobalt.tools",
     technologies: [technologyInformation.js, technologyInformation.html],
     type: ["browser extension", "coding"],
     url: "https://github.com/Sidd-underscore/cobalt-ext",
@@ -1024,7 +1024,7 @@ export const projects = [
       CHICAGO.description,
     technologies: [],
     type: ["video", "film"],
-    url: HOLE_IN_THE_SOCK_URL + "/chicago",
+    url: CHICAGO.url,
     longDescription: (
       <>
         <h2>Watch the film</h2>
@@ -1038,7 +1038,7 @@ export const projects = [
           </p>
       </>
     ),
-    featuredImage: { src: CHICAGO.poster, width: 1280, height: 720 },
+    featuredImage: { src: CHICAGO.poster },
     featuredImageName: "chicago-poster.jpg",
   },
   {
@@ -1051,7 +1051,6 @@ export const projects = [
       technologyInformation.davinciresolve,
     ],
     type: ["lighting", "video"],
-    url: "",
     projectPath: "/lightshows",
     featuredImage: lightshows_teaser,
   },

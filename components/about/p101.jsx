@@ -12,9 +12,9 @@ export function AboutPage() {
     ...resolveLink({ page }),
     items: files.map(summarizeEntry),
   }));
-  const timeline = TIMELINE.map(({ to, ...item }) => {
-    const link = resolveLink(to);
-    return { ...item, href: link.href ?? null, page: link.number ?? null };
+  const timeline = TIMELINE.map(({ when, type, title, to }) => {
+    const { href, number } = resolveLink(to);
+    return { when, type, title, href, page: number };
   });
 
   return (
@@ -24,7 +24,6 @@ export function AboutPage() {
           id="101"
           number={101}
           title="About"
-          color="blue"
           face="about"
         />
       </section>

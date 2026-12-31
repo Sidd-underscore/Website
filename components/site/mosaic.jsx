@@ -3,22 +3,26 @@
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
-function sample(image, width, height) {
+const WIDTH = 72;
+const HEIGHT = 24;
+const GAP = 0.22;
+
+function sample(image) {
   const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
+  canvas.width = WIDTH;
+  canvas.height = HEIGHT;
   const context = canvas.getContext("2d", { willReadFrequently: true });
   context.imageSmoothingQuality = "high";
-  context.drawImage(image, 0, 0, width, height);
-  const { data } = context.getImageData(0, 0, width, height);
-  const grid = new Uint8Array(width * height);
+  context.drawImage(image, 0, 0, WIDTH, HEIGHT);
+  const { data } = context.getImageData(0, 0, WIDTH, HEIGHT);
+  const grid = new Uint8Array(WIDTH * HEIGHT);
   for (let index = 0; index < grid.length; index++) {
     grid[index] = data[index * 4 + 3] > 127 ? 1 : 0;
   }
   return grid;
 }
 
-function paint(canvas, grid, width, height, separated) {
+function paint(canvas, grid) {
   const bounds = canvas.getBoundingClientRect();
   const ratio = window.devicePixelRatio || 1;
   const pixelWidth = Math.round(bounds.width * ratio);
@@ -30,17 +34,16 @@ function paint(canvas, grid, width, height, separated) {
   const context = canvas.getContext("2d");
   context.fillStyle = getComputedStyle(canvas).color;
 
-  const sixelWidth = pixelWidth / width;
-  const sixelHeight = pixelHeight / height;
-  // Separated graphics: a gap round each sixel.
-  const gapX = separated ? Math.max(1, Math.round(sixelWidth * 0.22)) : 0;
-  const gapY = separated ? Math.max(1, Math.round(sixelHeight * 0.22)) : 0;
+  const sixelWidth = pixelWidth / WIDTH;
+  const sixelHeight = pixelHeight / HEIGHT;
+  const gapX = Math.max(1, Math.round(sixelWidth * GAP));
+  const gapY = Math.max(1, Math.round(sixelHeight * GAP));
 
-  for (let y = 0; y < height; y++) {
+  for (let y = 0; y < HEIGHT; y++) {
     const y0 = Math.round(y * sixelHeight);
     const y1 = Math.round((y + 1) * sixelHeight);
-    for (let x = 0; x < width; x++) {
-      if (!grid[y * width + x]) continue;
+    for (let x = 0; x < WIDTH; x++) {
+      if (!grid[y * WIDTH + x]) continue;
       const x0 = Math.round(x * sixelWidth);
       const x1 = Math.round((x + 1) * sixelWidth);
       context.fillRect(x0 + gapX, y0, x1 - x0 - gapX, y1 - y0 - gapY);
@@ -48,38 +51,23 @@ function paint(canvas, grid, width, height, separated) {
   }
 }
 
-export function MosaicText({
-  text,
-  cols = 30,
-  rows = 8,
-  separated = false,
-  alt = "",
-  className,
-}) {
+export function MosaicText({ text, className }) {
   const canvasRef = useRef(null);
-  const width = cols * 2;
-  const height = rows * 3;
 
   useEffect(() => {
     const canvas = canvasRef.current;
 
-    const escaped = String(text)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
     const svg =
-      `<svg xmlns="http://www.w3.org/2000/svg" width="${width * 10}" height="${height * 10}">` +
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH * 10}" height="${HEIGHT * 10}">` +
       `<text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" ` +
       `font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" ` +
-      `font-size="${Math.round(height * 10 * 1.05)}" fill="#fff">${escaped}</text></svg>`;
+      `font-size="${Math.round(HEIGHT * 10 * 1.05)}" fill="#fff">${text}</text></svg>`;
 
     let grid = null;
-    const observer = new ResizeObserver(() => {
-      if (grid) paint(canvas, grid, width, height, separated);
-    });
+    const observer = new ResizeObserver(() => paint(canvas, grid));
     const image = new Image();
     image.onload = () => {
-      grid = sample(image, width, height);
+      grid = sample(image);
       observer.observe(canvas);
     };
     image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
@@ -88,16 +76,15 @@ export function MosaicText({
       image.onload = null;
       observer.disconnect();
     };
-  }, [text, width, height, separated]);
+  }, [text]);
 
   return (
     <canvas
       ref={canvasRef}
-      role={alt ? "img" : undefined}
-      aria-label={alt || undefined}
-      aria-hidden={alt ? undefined : true}
+      role="img"
+      aria-label={text}
       className={cn("block w-full", className)}
-      style={{ aspectRatio: `${width} / ${height}` }}
+      style={{ aspectRatio: `${WIDTH} / ${HEIGHT}` }}
     />
   );
 }

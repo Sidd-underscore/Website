@@ -28,7 +28,7 @@ export async function generateMetadata(props) {
 
   return {
     title: project.name + " / Projects",
-    description: project.description.trim(),
+    description: project.description,
   };
 }
 
@@ -39,7 +39,7 @@ export default async function ProjectPage(props) {
   if (!project) notFound();
 
   const number = projectNumber(project);
-  const technologies = (project.technologies ?? []).map(
+  const technologies = project.technologies.map(
     (technology) => technology.name,
   );
 
@@ -50,7 +50,7 @@ export default async function ProjectPage(props) {
       <div className="grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)]">
         <div className="flex min-w-0 flex-col gap-y-6">
           <p className="text-title leading-snug font-medium">
-            {project.description.trim()}
+            {project.description}
           </p>
           <Facts>
             <Fact label="Type">{project.type.join(", ")}</Fact>
@@ -70,18 +70,17 @@ export default async function ProjectPage(props) {
 
         {project.featuredImage ? (
           <ProjectPicture
-            image={project.featuredImage}
+            image={project.featuredImage.src}
             imageName={project.featuredImageName}
             screen={isScreenshot(project)}
             name={project.name}
-            ratio="4 / 3"
             sizes="(min-width: 64rem) 45vw, 100vw"
             eager
           />
         ) : null}
       </div>
 
-      <Prose as="article">{project.longDescription}</Prose>
+      <Prose>{project.longDescription}</Prose>
 
       <Projects title="Other projects" exclude={project.id} className="pt-8" />
     </Frame>

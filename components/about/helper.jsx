@@ -10,14 +10,25 @@ import { SITE } from "@/data/site.mjs";
 const MESSAGE =
   "I love to code, work as a theatrical lighting technician, and make films. Explore my projects and work experience in this explorer or click the buttons below for a full list!";
 
+const BODY_OFFSET = { translate: "0 12px" };
+
+// Eyes and brows sit right of the body's center in the sheet; `left` (not
+// `translate`, which the brow animation owns) pulls them over its middle.
+const FACE_OFFSET = { left: "-20px" };
+
 const LAYERS = [
-  { name: "helper-body" },
+  { name: "helper-body", style: BODY_OFFSET },
   {
     // The origin is the middle of the eyes, so a blink closes in place.
     name: "helper-eyes",
+    style: FACE_OFFSET,
     motion: "origin-[51%_24%] motion-safe:animate-helper-eyes",
   },
-  { name: "helper-brows", motion: "motion-safe:animate-helper-brows" },
+  {
+    name: "helper-brows",
+    style: FACE_OFFSET,
+    motion: "motion-safe:animate-helper-brows",
+  },
 ];
 
 // Sidd's helper is white, so on the window's white it needs an ink edge.
@@ -30,38 +41,27 @@ const LINKS = [
   { href: SITE.resume, label: "View Resume" },
 ];
 
-const BODY_OFFSET = 6;
-
-// Eyes and brows sit right of the body's center in the sheet; `left` (not
-// `translate`, which the brow animation owns) pulls them over its middle.
-const FACE_OFFSET = -10;
-
-function HelperFigure({ scale = 1, className }) {
+function HelperFigure() {
   const [, , cellWidth, cellHeight] = SPRITE["helper-body"];
-  const width = `${cellWidth * scale}px`;
-  const height = `${cellHeight * scale}px`;
+  const width = `${cellWidth * 2}px`;
+  const height = `${cellHeight * 2}px`;
   return (
     <span
       aria-hidden="true"
       className={cn(
         "motion-safe:animate-helper-bob relative inline-block shrink-0",
         INK_EDGE,
-        className,
       )}
       style={{ width, height }}
     >
-      {LAYERS.map(({ name, motion }) => (
+      {LAYERS.map(({ name, motion, style }) => (
         <Sprite
           key={name}
           name={name}
           width={width}
           height={height}
           className={cn("absolute inset-0", motion)}
-          style={
-            name === "helper-body"
-              ? { translate: `0 ${BODY_OFFSET * scale}px` }
-              : { left: `${FACE_OFFSET * scale}px` }
-          }
+          style={style}
         />
       ))}
     </span>
@@ -123,7 +123,7 @@ export function Helper({ className }) {
         }
         className="shrink-0 cursor-pointer"
       >
-        <HelperFigure scale={2} />
+        <HelperFigure />
       </button>
     </div>
   );

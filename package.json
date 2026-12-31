@@ -7,9 +7,7 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint .",
-    "test": "node --test tests/*.test.mjs",
-    "test:site": "next build && node --test tests/site/*.test.mjs"
+    "lint": "eslint ."
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

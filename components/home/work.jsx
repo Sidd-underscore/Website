@@ -1,13 +1,11 @@
 import { work } from "@/data/work";
 import { workNumber } from "@/lib/pages";
-import { titleList } from "@/lib/utils";
 import { WorkListings } from "@/components/home/work-listings";
 
 export function Work({
   className,
-  defaultWorkTypes,
-  title,
-  intro,
+  defaultWorkTypes = [],
+  title = "Work",
   exclude,
   headingLevel = "h2",
 }) {
@@ -23,15 +21,11 @@ export function Work({
       details: workItem.details,
     }));
 
-  const types = defaultWorkTypes ?? [];
-  const prefix = titleList(types);
-
   return (
     <WorkListings
       items={items}
-      title={title ?? `${prefix ? prefix + " " : ""}Work`}
-      intro={intro}
-      defaultTypes={types}
+      title={title}
+      defaultTypes={defaultWorkTypes}
       headingLevel={headingLevel}
       className={className}
     />

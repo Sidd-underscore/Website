@@ -1,13 +1,7 @@
-import NextLink from "next/link";
-import { Wordmark } from "@/components/site/wordmark";
 import { Frame, PageRows, pageRow } from "@/components/site/text";
 import { Grille } from "@/components/ui/pixel-art";
 import { SOCIALS } from "@/data/site.mjs";
 import { INFO_PAGES } from "@/data/pages";
-import { buildDirectory } from "@/lib/pages";
-
-// Every page you can key in; the status screens don't count.
-const pageCount = buildDirectory().filter((page) => !page.hidden).length;
 
 export function SiteFooter() {
   return (

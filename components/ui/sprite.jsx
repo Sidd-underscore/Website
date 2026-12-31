@@ -8,7 +8,7 @@ function times(length, factor) {
 }
 
 export function spriteStyle(name, width, height, paint = "image") {
-  const [x, y, w, h] = SPRITE[name] ?? SPRITE.Sun;
+  const [x, y, w, h] = SPRITE[name];
   const size = `${times(width, SHEET[0] / w)} ${times(height, SHEET[1] / h)}`;
   const position = `${times(width, -x / w)} ${times(height, -y / h)}`;
   return paint === "mask"
@@ -38,7 +38,6 @@ export function Sprite({
   label,
   className,
   style,
-  ...props
 }) {
   return (
     <span
@@ -51,7 +50,6 @@ export function Sprite({
         className,
       )}
       style={{ ...spriteStyle(name, width, height, paint), ...style }}
-      {...props}
     />
   );
 }

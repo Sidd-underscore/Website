@@ -95,5 +95,3 @@ export function Listings({ items }) {
     </>
   );
 }
-
-// will anybody ever ever read this? I don't know. But if you do,

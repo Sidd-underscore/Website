@@ -5,7 +5,6 @@ export const SITE = {
   url: "https://www.sidd.studio",
   title: "Sidd",
   homeTitle: "Sidd: Software & Web Development, Film, Lighting Design",
-  tagline: "I write code, make films, and am a theatrical lighting technician.",
   description:
     "I'm a software and web developer, filmmaker and theatrical lighting technician. Learn more about my coding projects, freelance and internship work, films, lightshows and awards.",
   email: "hello@sidd.studio",

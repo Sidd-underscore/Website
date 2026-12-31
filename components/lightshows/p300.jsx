@@ -104,7 +104,6 @@ function Monitor({ rigs }) {
           running={flip.running}
           duration={RENDER_TIME}
           onDone={() => flip.step(1)}
-          color="yellow"
         />
 
         <Photo
@@ -193,26 +192,24 @@ function OnDemand({ shows, shorts }) {
     items.map((item) => ({ id: item.id, title: showTitle(item.title) }));
   return (
     <Section id="demand-heading" title="Watch the shows">
-      <div>
-        <VideoPlayer
-          name="lightshows.mp4"
-          label="Lightshow"
-          groups={[
-            {
-              layout: "list",
-              label: `Shows (${shows.length})`,
-              half: true,
-              items: named(shows),
-            },
-            {
-              layout: "list",
-              label: `Shorts (${shorts.length})`,
-              half: true,
-              items: named(shorts),
-            },
-          ]}
-        />
-      </div>
+      <VideoPlayer
+        name="lightshows.mp4"
+        label="Lightshow"
+        groups={[
+          {
+            layout: "list",
+            label: `Shows (${shows.length})`,
+            half: true,
+            items: named(shows),
+          },
+          {
+            layout: "list",
+            label: `Shorts (${shorts.length})`,
+            half: true,
+            items: named(shorts),
+          },
+        ]}
+      />
     </Section>
   );
 }

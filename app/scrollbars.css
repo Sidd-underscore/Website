@@ -1,17 +1,11 @@
 
 @layer base {
-
-  html {
-    overflow-y: scroll;
-  }
-
   ::-webkit-scrollbar {
     width: 16px;
     height: 16px;
   }
 
   ::-webkit-scrollbar-track {
-
     @apply checker-win-shade bg-ink bg-size-[2px_2px];
   }
 
@@ -76,18 +70,18 @@
     background-position: -1px -85px;
   }
 
-
   ::-webkit-scrollbar-button:active {
     box-shadow: var(--shadow-win-pressed);
   }
-
 
   @supports not selector(::-webkit-scrollbar) {
     html {
       scrollbar-color: var(--color-win) var(--color-win-shade);
     }
   }
-}@layer components {
+}
+
+@layer components {
   html.drawn-scrollbars,
   .drawn-scrollbars [data-drawn-scroll] {
     scrollbar-width: none;

@@ -61,7 +61,6 @@
   --animate-blink: blink 1s steps(1) infinite;
   --animate-pop: pop 160ms steps(2) both;
   --animate-hop: hop 420ms steps(1);
-  --animate-drop: drop 600ms steps(1) infinite;
   --animate-wipe-right: wipe-right 160ms steps(4) both;
   --animate-wipe-down: wipe-down 160ms steps(4) both;
   --animate-helper-eyes: helper-eyes 4.6s steps(1) infinite;
@@ -89,12 +88,6 @@
     }
     66% {
       translate: 0 -1px;
-    }
-  }
-
-  @keyframes drop {
-    50% {
-      translate: 0 2px;
     }
   }
 
@@ -194,12 +187,6 @@
   }
 }
 
-/* face-code:text-green applies on a page whose Frame has face="code". */
-@custom-variant face-about ([data-face="about"] &);
-@custom-variant face-code ([data-face="code"] &);
-@custom-variant face-lights ([data-face="lights"] &);
-@custom-variant face-film ([data-face="film"] &);
-
 @custom-variant lifted (&:is(:hover, :focus-visible):not(:active, :disabled));
 
 @custom-variant pressed (&:is(:active, [aria-pressed="true"], [aria-expanded="true"], [aria-selected="true"]));
@@ -287,16 +274,13 @@
 
   *,
   ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
+  ::before {
     border-color: var(--color-line);
     border-radius: 0 !important;
   }
 
   html {
     @apply bg-ink text-paper scroll-pt-26 scroll-pb-4 overflow-y-scroll text-[17px] scheme-dark md:scroll-pt-20 md:text-[18px] 2xl:text-[19px];
-    -webkit-text-size-adjust: 100%;
   }
 
   body {
@@ -313,29 +297,12 @@
     outline-offset: var(--focus-offset, 2px);
   }
 
-  b,
-  strong {
-    @apply font-bold;
-  }
-
   p,
   li {
     @apply text-pretty;
   }
 
-  input,
-  textarea,
-  [contenteditable] {
-    @apply caret-yellow;
-  }
-
   canvas {
     image-rendering: pixelated;
-  }
-
-  p ul,
-  button button,
-  p div {
-    background-color: red !important;
   }
 }

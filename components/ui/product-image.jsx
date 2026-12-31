@@ -1,14 +1,7 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-export function ProductImage({
-  src,
-  staticImage = false,
-  alt = "",
-  className,
-  size,
-  ...props
-}) {
+export function ProductImage({ src, staticImage = false, alt = "", size }) {
   const href = typeof src === "string" ? src : src.src;
   const height = size === "large" ? "h-[min(40rem,70vh)]" : "h-[min(24rem,60vh)]";
 
@@ -28,10 +21,8 @@ export function ProductImage({
         className={cn(
           "block w-auto max-w-none border-2 border-paper group-hover:border-yellow",
           height,
-          className,
         )}
         src={src}
-        {...props}
       />
       <span className="sr-only">
         {alt ? alt + ": " : ""}open the full-size image in a new tab

@@ -13,13 +13,13 @@ export const metadata = {
 export default function FilmRoute() {
   return (
     <Frame face="film" className="flex flex-col gap-y-20 pt-8">
-      <PageTitle number={400} title="Film" color="magenta" face="film">
+      <PageTitle number={400} title="Film" face="film">
         <Intro>
           I make movies, projection systems, livestreams, and lightshows. In 2026, I created a production studio with my best friend called &quot;Hole in the Sock Films&quot; (<Link href="https://films.sidd.studio">films.sidd.studio</Link>), specializing in video production for live events, movies, documentaries, short films, and more.
         </Intro>
       </PageTitle>
       <FilmPage />
-      <Projects defaultProjectTypes={["video"]} />
+      <Projects title="Video Projects" defaultProjectTypes={["video"]} />
       <Work title="Film work" defaultWorkTypes={["livestreaming", "projections"]} />
     </Frame>
   );

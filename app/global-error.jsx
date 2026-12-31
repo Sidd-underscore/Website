@@ -20,9 +20,7 @@ const vt323 = VT323({
 });
 
 // Replaces the root layout when the layout itself fails
-export default function GlobalError({ error, retry, reset }) {
-  const tryAgain = retry ?? reset;
-
+export default function GlobalError({ error, retry }) {
   return (
     <html lang="en" className={`${iosevka.variable} ${vt323.variable}`}>
       <body className="bg-ink text-paper min-h-dvh font-sans">
@@ -42,7 +40,7 @@ export default function GlobalError({ error, retry, reset }) {
             title="Something broke"
             numeral={<TestCard caption="THE WHOLE SITE IS DOWN" />}
           >
-            <ErrorMessage code={error?.digest} onRetry={tryAgain}>
+            <ErrorMessage code={error?.digest} onRetry={retry}>
               The whole site failed to load, not just this page. Wait a moment
               and try again.
             </ErrorMessage>

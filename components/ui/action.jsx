@@ -1,9 +1,5 @@
 import NextLink from "next/link";
 
-export function NewTabHint() {
-  return <span className="sr-only"> (opens in a new tab)</span>;
-}
-
 export function Action({ href, newTab = false, children, ...props }) {
   if (!href) {
     return (
@@ -16,7 +12,7 @@ export function Action({ href, newTab = false, children, ...props }) {
     return (
       <a href={href} target="_blank" rel="noreferrer" {...props}>
         {children}
-        <NewTabHint />
+        <span className="sr-only"> (opens in a new tab)</span>
       </a>
     );
   }

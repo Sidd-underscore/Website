@@ -3,7 +3,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { useReducedMotion } from "@/components/site/state";
-import { FILL } from "@/lib/colors";
 import { KEY_LIFT } from "@/components/ui/button";
 import { PixelIcon } from "@/components/ui/pixel-icon";
 
@@ -68,13 +67,7 @@ function useBlockCount(ref) {
   return count;
 }
 
-export function FlipProgress({
-  running,
-  duration,
-  onDone,
-  color = "paper",
-  className,
-}) {
+export function FlipProgress({ running, duration, onDone }) {
   const reducedMotion = useReducedMotion();
   const wellRef = useRef(null);
   const blocks = useBlockCount(wellRef);
@@ -82,14 +75,11 @@ export function FlipProgress({
     <div
       ref={wellRef}
       aria-hidden="true"
-      className={cn("bg-well shadow-win-sunken h-[18px] p-[4px]", className)}
+      className="bg-well shadow-win-sunken h-[18px] p-[4px]"
     >
       {reducedMotion || !blocks ? null : (
         <div
-          className={cn(
-            "animate-wipe-right h-full mask-[repeating-linear-gradient(to_right,black_0_8px,transparent_8px_10px)] motion-reduce:hidden",
-            FILL[color],
-          )}
+          className="animate-wipe-right bg-yellow h-full mask-[repeating-linear-gradient(to_right,black_0_8px,transparent_8px_10px)]"
           style={{
             width: blocks * BLOCK_STEP,
             animationDuration: `${duration}ms`,
@@ -131,7 +121,6 @@ export function FlipControls({
   holding,
   onStep,
   onToggle,
-  compact = false,
 }) {
   return (
     <div className="pixel flex shrink-0 items-center">
@@ -160,9 +149,7 @@ export function FlipControls({
         )}
       >
         <PixelIcon name={holding ? "play" : "pause"} />
-        <span className={compact ? "sr-only" : undefined}>
-          {holding ? "PLAY" : "PAUSE"}
-        </span>
+        {holding ? "PLAY" : "PAUSE"}
         <span className="sr-only"> {label}</span>
       </button>
     </div>

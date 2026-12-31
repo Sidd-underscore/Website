@@ -73,7 +73,7 @@ function PlayList({
   );
 }
 
-export function VideoPlayer({ name, label, poster, groups, className }) {
+export function VideoPlayer({ name, label, poster, groups }) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const reduced = useReducedMotion();
@@ -103,7 +103,6 @@ export function VideoPlayer({ name, label, poster, groups, className }) {
       as="div"
       icon="play"
       title={`${name} - Media Player`}
-      className={className}
       footer={
         <div className="pixel text-ink flex flex-col gap-y-3 px-1 pt-3 pb-1 normal-case">
           <div className="grid gap-3 sm:grid-cols-2">
@@ -198,7 +197,7 @@ export function VideoPlayer({ name, label, poster, groups, className }) {
       <YouTubeScreen
         ref={screenRef}
         embed={`/${video.id}?autoplay=1&rel=0`}
-        title={label ? `${label}: ${video.title}` : video.title}
+        title={`${label}: ${video.title}`}
         playLabel={video.title}
         poster={poster ?? youtubePoster(video.id)}
         playing={playing}

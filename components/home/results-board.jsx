@@ -7,12 +7,6 @@ import { Action } from "@/components/ui/action";
 import { Bullets } from "@/components/ui/bullets";
 import { PixelIcon } from "@/components/ui/pixel-icon";
 
-const CATEGORY = {
-  award: "AWARD",
-  certification: "CERTIFICATION",
-  membership: "MEMBER",
-};
-
 function ResultLink({ link }) {
   const external = /^https?:/.test(link.url);
   return (
@@ -27,14 +21,7 @@ function ResultLink({ link }) {
   );
 }
 
-export function ResultsBoard({
-  items,
-  title = "Achievements",
-  intro,
-  defaultTypes,
-  headingLevel,
-  className,
-}) {
+export function ResultsBoard({ items, defaultTypes, headingLevel }) {
   const [types, setTypes] = useState(defaultTypes);
   const ItemHeading = headingLevel === "h1" ? "h2" : "h3";
   const shown = items.filter((item) => passes(item.types, types));
@@ -43,18 +30,15 @@ export function ResultsBoard({
     <Listing
       id="results-heading"
       number={700}
-      title={title}
-      intro={intro}
+      title="Achievements"
       headingLevel={headingLevel}
-      className={className}
       noun="results"
       shown={shown.length}
       total={items.length}
       filters={[listingFilter("Type", "types", items, types, setTypes)]}
     >
       <ol className="flex flex-col">
-        {shown.map((item) => {
-          return (
+        {shown.map((item) => (
             <li key={item.id} className="border-line border-b last:border-b-0">
               <details className="group">
                 <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_1.5rem] items-center gap-x-6 gap-y-3 py-5 lg:grid-cols-[9rem_minmax(0,1fr)_auto_1.5rem] [&::-webkit-details-marker]:hidden">
@@ -67,9 +51,7 @@ export function ResultsBoard({
                       {item.name}
                     </ItemHeading>
                     <span className="font-pixel text-caption text-mute text-balance">
-                      {item.ranking
-                        ? item.ranking.toUpperCase()
-                        : (CATEGORY[item.category] ?? CATEGORY.award)}
+                      {(item.ranking ?? item.category).toUpperCase()}
                     </span>
                   </span>
 
@@ -114,8 +96,7 @@ export function ResultsBoard({
                 </div>
               </details>
             </li>
-          );
-        })}
+          ))}
       </ol>
     </Listing>
   );

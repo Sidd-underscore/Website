@@ -20,7 +20,7 @@ function ditherPath(width, height, density) {
   return path;
 }
 
-function Tiles({ width, height, size, rainbow = false, className, children }) {
+function Tiles({ width, height, size, className, children }) {
   const id = useId();
   return (
     <svg
@@ -33,38 +33,16 @@ function Tiles({ width, height, size, rainbow = false, className, children }) {
     >
       <defs>
         <pattern
-          id={id + "tile"}
+          id={id}
           width={width}
           height={height}
           patternUnits="userSpaceOnUse"
           patternTransform={`scale(${size})`}
-          // A mask reads white as "show".
-          fill={rainbow ? "white" : undefined}
         >
           {children}
         </pattern>
-        {rainbow ? (
-          <>
-            <linearGradient id={id + "rainbow"}>
-              <stop offset="0" className="[stop-color:var(--color-magenta)]" />
-              <stop
-                offset="0.55"
-                className="[stop-color:var(--color-yellow)]"
-              />
-              <stop offset="1" className="[stop-color:var(--color-green)]" />
-            </linearGradient>
-            <mask id={id + "mask"}>
-              <rect width="100%" height="100%" fill={`url(#${id}tile)`} />
-            </mask>
-          </>
-        ) : null}
       </defs>
-      <rect
-        width="100%"
-        height="100%"
-        fill={rainbow ? `url(#${id}rainbow)` : `url(#${id}tile)`}
-        mask={rainbow ? `url(#${id}mask)` : undefined}
-      />
+      <rect width="100%" height="100%" fill={`url(#${id})`} />
     </svg>
   );
 }
@@ -72,19 +50,13 @@ function Tiles({ width, height, size, rainbow = false, className, children }) {
 const TRAIL = 72;
 const TRAIL_PATH = ditherPath(TRAIL, 4, (x) => 1 - x / TRAIL);
 
-export function DitherTrail({ size = 4, rainbow, className }) {
+export function DitherTrail({ className }) {
   return (
     <span
       aria-hidden="true"
       className={cn("block min-w-0 overflow-hidden", className)}
     >
-      <Tiles
-        width={TRAIL}
-        height={4}
-        size={size}
-        rainbow={rainbow}
-        className="h-full w-[288px]"
-      >
+      <Tiles width={TRAIL} height={4} size={4} className="h-full w-[288px]">
         <path d={TRAIL_PATH} />
       </Tiles>
     </span>
@@ -107,9 +79,9 @@ export function Truss({ className }) {
   );
 }
 
-export function Grille({ className }) {
+export function Grille() {
   return (
-    <Tiles width={4} height={10} size={2} className={className}>
+    <Tiles width={4} height={10} size={2}>
       {[
         [0, 0],
         [2, 2],
