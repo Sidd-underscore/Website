@@ -2,7 +2,6 @@ import { Explorer } from "@/components/about/explorer";
 import { Timeline } from "@/components/about/timeline";
 import { PageFrame } from "@/components/site/page-frame";
 import { PageTitle } from "@/components/site/page-title";
-import { SayHello } from "@/components/site/say-hello";
 import { Section } from "@/components/site/section";
 import { EXPLORER_FOLDERS, TIMELINE } from "@/data/about";
 import { resolveLink, summarizeEntry } from "@/lib/about-entries";
@@ -44,8 +43,6 @@ export default function AboutPage() {
       >
         <Timeline entries={timeline} />
       </Section>
-
-      <SayHello />
     </PageFrame>
   );
 }

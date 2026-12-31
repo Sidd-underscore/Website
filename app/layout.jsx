@@ -73,7 +73,7 @@ export default function RootLayout({ children }) {
         <main
           id="main"
           tabIndex={-1}
-          className="bg-ink min-w-0 flex-1 pb-24 outline-none"
+          className="bg-ink min-w-0 flex-1 pb-20 outline-none"
         >
           {children}
         </main>
