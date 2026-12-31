@@ -54,7 +54,7 @@ export default function FilmPage() {
         meta="FILMS.SIDD.STUDIO"
       >
         <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-          <ChicagoPlayer />
+          <ChicagoPlayer eager />
           <div className="flex min-w-0 flex-col gap-y-4">
             <h3 className="text-entry-title leading-tight font-bold">
               {CHICAGO.heading}

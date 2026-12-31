@@ -14,9 +14,9 @@ export function Photo({
   className,
 }) {
   return (
-    <div
+    <span
       className={cn(
-        "relative overflow-hidden bg-size-[16px_16px]",
+        "relative block overflow-hidden bg-size-[16px_16px]",
         light ? "bg-paper checker-windows-light" : "bg-ink checker-shade",
         frame && "border-paper border-2",
         className,
@@ -35,6 +35,6 @@ export function Photo({
           style={position ? { objectPosition: position } : undefined}
         />
       ) : null}
-    </div>
+    </span>
   );
 }

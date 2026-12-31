@@ -1,7 +1,7 @@
 import { VideoPlayer } from "@/components/ui/video-player";
 import { CHICAGO } from "@/data/films";
 
-export function ChicagoPlayer({ sizes }) {
+export function ChicagoPlayer({ sizes, eager }) {
   const { films, clips, poster } = CHICAGO;
   return (
     <VideoPlayer
@@ -9,6 +9,7 @@ export function ChicagoPlayer({ sizes }) {
       label="Chicago, live at Lincoln High School"
       poster={poster}
       sizes={sizes}
+      eager={eager}
       groups={[
         { layout: "buttons", videos: films },
         {

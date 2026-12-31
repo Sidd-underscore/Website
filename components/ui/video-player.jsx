@@ -111,6 +111,7 @@ export function VideoPlayer({
   label,
   poster,
   sizes = "(min-width: 64rem) 60vw, 100vw",
+  eager,
   groups,
 }) {
   const videos = groups.flatMap((group) => group.videos);
@@ -179,6 +180,7 @@ export function VideoPlayer({
         playLabel={current.title}
         poster={poster ?? youtubePoster(current.id)}
         sizes={sizes}
+        eager={eager}
         playing={playing}
         onPlay={() => play(current.id)}
         className="scroll-my-20"

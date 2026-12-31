@@ -13,6 +13,7 @@ export function YouTubeScreen({
   playLabel = title,
   poster,
   sizes = "100vw",
+  eager,
   playing,
   onPlay,
   className,
@@ -48,6 +49,7 @@ export function YouTubeScreen({
             frame={false}
             src={poster}
             sizes={sizes}
+            eager={eager}
             className="absolute inset-0"
           />
           <div className="bg-black-a5 absolute inset-0 flex items-end justify-center p-4">

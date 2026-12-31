@@ -3,10 +3,26 @@ import localFont from "next/font/local";
 
 const iosevka = Iosevka_Charon({
   weight: ["400", "500", "700"],
-  style: ["normal", "italic"],
   subsets: ["latin"],
   variable: "--font-iosevka",
   adjustFontFallback: false,
+});
+
+const iosevkaForLogo = Iosevka_Charon({
+  weight: "700",
+  style: "italic",
+  subsets: ["latin"],
+  variable: "--font-iosevka-logo",
+  adjustFontFallback: false,
+});
+
+const iosevkaForQuotes = Iosevka_Charon({
+  weight: ["400", "500"],
+  style: "italic",
+  subsets: ["latin"],
+  variable: "--font-iosevka-quotes",
+  adjustFontFallback: false,
+  preload: false,
 });
 
 const jacquard = Jacquard_24({
@@ -39,6 +55,8 @@ const iosevkaSymbols = localFont({
 
 export const fontVariables = [
   iosevka.variable,
+  iosevkaForLogo.variable,
+  iosevkaForQuotes.variable,
   iosevkaSymbols.variable,
   jacquard.variable,
   vt323.variable,
