@@ -49,14 +49,14 @@ function PlayList({
               aria-current={active ? "true" : undefined}
               onClick={() => onPlay(at)}
               className={cn(
-                "group focus-dotted-paper focus-inset-2 hover:bg-blue hover:text-paper focus-visible:bg-blue focus-visible:text-paper flex w-full cursor-pointer gap-x-2 px-1 text-left",
-                active ? "bg-blue text-paper" : "text-ink",
+                "group focus-dotted-paper focus-inset-2 hover:bg-indigo-9 hover:text-paper focus-visible:bg-indigo-9 focus-visible:text-paper flex w-full cursor-pointer gap-x-2 px-1 text-left",
+                active ? "bg-indigo-9 text-paper" : "text-ink",
               )}
             >
               <span
                 className={cn(
                   "group-hover:text-paper group-focus-visible:text-paper",
-                  active ? "text-paper" : "text-blue",
+                  active ? "text-paper" : "text-indigo-9",
                 )}
               >
                 {twoDigits(offset + 1)}

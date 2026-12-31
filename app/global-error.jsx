@@ -9,7 +9,7 @@ import { ErrorMessage, StatusScreen, TestCard } from "@/components/site/status";
 // Replaces the root layout when the layout itself fails
 export default function GlobalError({ error, retry }) {
   return (
-    <html lang="en" className={fontVariables}>
+    <html lang="en" className={`dark ${fontVariables}`}>
       <body className="bg-ink text-paper min-h-dvh font-sans">
         <title>Something broke / Sidd</title>
         <header className="hand-none bg-win text-ink shadow-win-raised focus-dotted-ink">

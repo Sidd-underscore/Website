@@ -104,7 +104,9 @@ export function RenderMonitor({ rigs }) {
                   className={cn(
                     KEY_LIFT,
                     "relative block w-full cursor-pointer border-2",
-                    active ? "border-yellow" : "border-edge hover:border-paper",
+                    active
+                      ? "border-yellow-9"
+                      : "border-edge hover:border-paper",
                   )}
                 >
                   <Photo
@@ -115,12 +117,12 @@ export function RenderMonitor({ rigs }) {
                     sizes="(min-width: 40rem) 12vw, 24vw"
                   />
                   {active ? (
-                    <span className="bg-yellow text-ink absolute top-0 left-0 flex size-6 items-center justify-center">
+                    <span className="bg-yellow-9 text-ink absolute top-0 left-0 flex size-6 items-center justify-center">
                       <PixelIcon name="check" />
                     </span>
                   ) : null}
                   {snapshot.plot ? (
-                    <span className="bg-ink/80 font-pixel text-caption text-cyan absolute inset-x-0 bottom-0 text-center leading-tight">
+                    <span className="bg-black-a10 font-pixel text-caption text-cyan-11 absolute inset-x-0 bottom-0 text-center leading-tight">
                       PLOT
                     </span>
                   ) : null}

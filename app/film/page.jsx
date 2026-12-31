@@ -17,7 +17,7 @@ const LINKS = [
     href: CHICAGO.url,
     label: "Watch Chicago on films.sidd.studio",
     number: "Open",
-    color: "magenta",
+    color: "pink",
   },
   {
     href: CHICAGO.download.url,

@@ -7,26 +7,26 @@ import { PixelIcon } from "@/components/ui/pixel-icon";
 import { BADGE_PAGES } from "@/data/pages";
 
 const BADGES = {
-  blue: {
-    badge: "bg-blue text-paper justify-center px-1",
+  indigo: {
+    badge: "bg-indigo-9 text-paper justify-center px-1",
     label: "text-title font-bold tracking-tight uppercase",
-    number: "bg-paper text-blue px-0.5 leading-none md:inline",
+    number: "bg-paper text-indigo-9 px-0.5 leading-none md:inline",
   },
   green: {
-    badge: "border-green bg-ink text-green border",
+    badge: "border-green-11 bg-ink text-green-11 border",
     label: "pixel flex-1 px-1 text-center uppercase",
-    number: "bg-green text-ink h-full items-center px-1 md:flex",
+    number: "bg-green-11 text-ink h-full items-center px-1 md:flex",
   },
   yellow: {
-    badge: "bg-yellow text-ink justify-center px-1",
+    badge: "bg-yellow-9 text-ink justify-center px-1",
     label: "font-poster text-title leading-none",
-    number: "text-yellow bg-ink px-0.5 leading-none md:inline",
+    number: "text-yellow-9 bg-ink px-0.5 leading-none md:inline",
   },
-  magenta: {
-    badge: "bg-magenta text-ink justify-center px-1",
+  pink: {
+    badge: "bg-pink-11 text-ink justify-center px-1",
     icon: "play",
     label: "text-title font-bold uppercase",
-    number: "text-magenta bg-ink px-0.5 leading-none md:inline",
+    number: "text-pink-11 bg-ink px-0.5 leading-none md:inline",
   },
 };
 
@@ -59,7 +59,7 @@ function Logo() {
         viewBox="0 0 262 18"
         className="h-auto w-full font-sans text-[20px] font-bold tracking-tighter italic"
       >
-        {["fill-paper", "fill-ink md:group-hover:fill-blue"].map(
+        {["fill-paper", "fill-ink md:group-hover:fill-indigo-9"].map(
           (fill, layer) => (
             <text
               key={fill}
@@ -83,7 +83,7 @@ export function SiteHeader() {
     <>
       <a
         href="#main"
-        className="hand-none pixel bg-blue text-paper sr-only px-2 focus:not-sr-only focus:fixed focus:top-0 focus:left-0 focus:z-50"
+        className="hand-none pixel bg-indigo-9 text-paper sr-only px-2 focus:not-sr-only focus:fixed focus:top-0 focus:left-0 focus:z-50"
       >
         Skip to content
       </a>

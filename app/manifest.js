@@ -1,3 +1,5 @@
+import { slateDark } from "@radix-ui/colors";
+
 export default function manifest() {
   return {
     name: "Sidd",
@@ -5,8 +7,8 @@ export default function manifest() {
     description: "I code, produce films, design lights, and more",
     start_url: "/",
     display: "standalone",
-    background_color: "#000000",
-    theme_color: "#000000",
+    background_color: slateDark.slate1,
+    theme_color: slateDark.slate1,
     icons: [
       {
         src: "/favicon.ico",

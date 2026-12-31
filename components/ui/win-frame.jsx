@@ -46,7 +46,7 @@ export function TitleBar({
   return (
     <div
       className={cn(
-        "pixel bg-blue text-paper flex items-center gap-x-1.5 py-0.5 pr-0.5 pl-1",
+        "pixel bg-indigo-9 text-paper flex items-center gap-x-1.5 py-0.5 pr-0.5 pl-1",
         className,
       )}
     >

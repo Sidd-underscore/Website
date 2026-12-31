@@ -52,21 +52,21 @@ function displayContent(state, cursorShown) {
     return {
       number: entry + cursor + "_".repeat(2 - entry.length),
       caption: "TUNING",
-      color: "--color-blue-lit",
+      color: "--color-indigo-11",
     };
   }
   if (searching !== null) {
     return {
       number: threeDigits(searching),
       caption: "SEARCHING",
-      color: "--color-cyan",
+      color: "--color-cyan-11",
     };
   }
   const page = directory.find(({ number }) => number === currentNumber);
   return {
     number: threeDigits(currentNumber),
     caption: (page?.title ?? "NO SIGNAL").toUpperCase(),
-    color: "--color-blue-lit",
+    color: "--color-indigo-11",
   };
 }
 

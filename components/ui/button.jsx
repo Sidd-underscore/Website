@@ -5,12 +5,12 @@ export const KEY_LIFT =
   "ease-step motion-safe:transition-[translate,box-shadow] motion-safe:duration-100 motion-safe:lifted:-translate-[2px] motion-safe:lifted:shadow-key active:duration-0";
 
 const SOLID = {
-  yellow: "border-yellow bg-yellow",
-  green: "border-green bg-green",
-  red: "border-red bg-red",
-  magenta: "border-magenta bg-magenta",
+  yellow: "border-yellow-9 bg-yellow-9",
+  green: "border-green-11 bg-green-11",
+  red: "border-red-9 bg-red-9",
+  pink: "border-pink-11 bg-pink-11",
   paper:
-    "border-paper bg-paper shadow-blue-lit hover:border-ink hover:bg-ink hover:text-paper",
+    "border-paper bg-paper shadow-indigo-11 hover:border-ink hover:bg-ink hover:text-paper",
 };
 
 const VARIANTS = {

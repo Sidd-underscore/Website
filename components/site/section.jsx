@@ -18,7 +18,7 @@ function CodeHead({ id, title, meta }) {
         id={id}
         className={cn(
           SECTION_TITLE,
-          "font-pixel bg-ink text-green -translate-y-1/2 px-1 leading-none font-normal",
+          "font-pixel bg-ink text-green-11 -translate-y-1/2 px-1 leading-none font-normal",
         )}
       >
         {title}
@@ -31,13 +31,13 @@ function CodeHead({ id, title, meta }) {
 function LightsHead({ id, title, meta }) {
   return (
     <div>
-      <Truss className="text-neutral-700" />
+      <Truss className="text-line" />
       <div className="flex items-end gap-x-3 pb-3">
         <h2
           id={id}
           className={cn(
             SECTION_TITLE,
-            "font-poster text-yellow flex-1 pt-3 font-normal normal-case",
+            "font-poster text-yellow-9 flex-1 pt-3 font-normal normal-case",
           )}
         >
           {title}
@@ -50,7 +50,7 @@ function LightsHead({ id, title, meta }) {
 
 function FilmHead({ id, title, meta }) {
   return (
-    <div className="text-magenta">
+    <div className="text-pink-11">
       <Ruler className="opacity-50" />
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 pt-3 pb-3">
         <h2 id={id} className={cn(SECTION_TITLE, "tracking-[0.12em]")}>
@@ -64,10 +64,13 @@ function FilmHead({ id, title, meta }) {
 
 function AboutHead({ id, title, meta }) {
   return (
-    <div className="text-blue mb-3 flex items-stretch">
+    <div className="text-indigo-9 mb-3 flex items-stretch">
       <h2
         id={id}
-        className={cn(SECTION_TITLE, "bg-blue text-paper shrink-0 px-3 py-1.5")}
+        className={cn(
+          SECTION_TITLE,
+          "bg-indigo-9 text-paper shrink-0 px-3 py-1.5",
+        )}
       >
         {title}
       </h2>
@@ -121,7 +124,7 @@ export function Section({
       aria-labelledby={id}
       className={cn(
         "flex min-w-0 flex-col",
-        face === "code" && "border-green/50 mt-3 border-2 px-3 pb-1 md:px-5",
+        face === "code" && "border-green-8 mt-3 border-2 px-3 pb-1 md:px-5",
         className,
       )}
       {...props}

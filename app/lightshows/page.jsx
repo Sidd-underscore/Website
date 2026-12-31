@@ -60,13 +60,13 @@ function Process() {
             key={step.what}
             className="border-line grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 border-b py-3 last:border-b-0"
           >
-            <span className="pixel text-yellow">{index + 1}</span>
+            <span className="pixel text-yellow-9">{index + 1}</span>
             <div className="min-w-0">
               <p className="pixel">
                 <Action
                   href={step.href}
                   newTab
-                  className="text-paper hover:text-yellow underline decoration-1 underline-offset-4"
+                  className="text-paper hover:text-yellow-9 underline decoration-1 underline-offset-4"
                 >
                   {step.tool}
                   <PixelIcon name="external" className="ml-1.5" />

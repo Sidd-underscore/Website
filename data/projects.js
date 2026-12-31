@@ -105,7 +105,7 @@ export const projects = [
       "A map of Portland marked with hospitals and emergency shelters",
     longDescription: (
       <>
-        <p className="bg-blue text-paper focus-solid-paper px-2">
+        <p className="bg-indigo-9 text-paper focus-solid-paper px-2">
           <strong>HONORABLE MENTION</strong> in the 2025 Congressional App
           Challenge, Oregon&apos;s First Congressional District.{" "}
           <Link
@@ -273,7 +273,7 @@ export const projects = [
           className="my-8"
         />
 
-        <p className="text-cyan">
+        <p className="text-cyan-11">
           Developed by Brian Wei and Siddharth Modha for the 2025 Congressional
           App Challenge.{" "}
           <Link href="https://bonamici.house.gov/media/press-releases/bonamici-announces-winner-oregons-first-congressional-districts-2025">

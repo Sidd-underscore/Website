@@ -50,7 +50,7 @@ export function YouTubeScreen({
             sizes={sizes}
             className="absolute inset-0"
           />
-          <div className="bg-ink/30 absolute inset-0 flex items-end justify-center p-4">
+          <div className="bg-black-a5 absolute inset-0 flex items-end justify-center p-4">
             <WinButton onClick={play} className="pixel max-w-full normal-case">
               <PixelIcon name="play" />
               <span className="min-w-0">Play {playLabel}</span>

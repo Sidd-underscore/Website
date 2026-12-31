@@ -18,7 +18,7 @@ function GalleryPhoto({ src, alt, width = src.width, height = src.height }) {
         href={src.src ?? src}
         target="_blank"
         rel="noreferrer"
-        className="group before:bg-blue before:text-paper relative block cursor-zoom-in before:absolute before:top-0 before:left-0 before:z-10 before:w-auto before:px-2 before:text-3xl"
+        className="group before:bg-indigo-9 before:text-paper relative block cursor-zoom-in before:absolute before:top-0 before:left-0 before:z-10 before:w-auto before:px-2 before:text-3xl"
       >
         <Image
           src={src}
@@ -28,7 +28,7 @@ function GalleryPhoto({ src, alt, width = src.width, height = src.height }) {
           sizes={`min(${widestInRem}rem, ${widestInVh}vh, 100vw)`}
           quality={90}
           placeholder={src.blurDataURL ? "blur" : "empty"}
-          className="border-paper group-hover:border-blue-lit block h-auto w-full border-2"
+          className="border-paper group-hover:border-indigo-11 block h-auto w-full border-2"
         />
         <span className="sr-only"> (opens the full image in a new tab)</span>
       </a>

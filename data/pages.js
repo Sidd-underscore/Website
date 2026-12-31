@@ -5,7 +5,7 @@ export const FIXED_PAGES = [
     path: "/about",
     title: "About Sidd",
     badge: "About",
-    color: "blue",
+    color: "indigo",
   },
   {
     number: 200,
@@ -26,7 +26,7 @@ export const FIXED_PAGES = [
     path: "/film",
     title: "Film",
     badge: "Film",
-    color: "magenta",
+    color: "pink",
   },
   { number: 500, path: "/projects", title: "Projects", color: "paper" },
   { number: 600, path: "/work", title: "Work", color: "paper" },
@@ -42,6 +42,6 @@ export const INFO_PAGES = [
 
 export const STATUS_PAGES = [
   { number: 401, path: "/401", title: "How did we get here?", color: "cyan" },
-  { number: 403, path: "/403", title: "Access restricted", color: "magenta" },
-  { number: 404, path: "/404", title: "Page not found", color: "blue" },
+  { number: 403, path: "/403", title: "Access restricted", color: "pink" },
+  { number: 404, path: "/404", title: "Page not found", color: "indigo" },
 ];

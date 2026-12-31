@@ -24,7 +24,7 @@ export const ABOUT_COLUMNS = [
     id: "film",
     page: 400,
     name: "Film",
-    color: "magenta",
+    color: "pink",
     files: [
       { project: "chicago-the-musical" },
       { project: "amelie" },

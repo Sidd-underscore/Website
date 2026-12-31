@@ -55,7 +55,7 @@ export default async function ProjectPage(props) {
           <Facts>
             <Fact label="Type">{project.type.join(", ")}</Fact>
             {project.technologies.length > 0 ? (
-              <Fact label="Built with" className="text-green">
+              <Fact label="Built with" className="text-green-11">
                 {project.technologies.join(", ")}
               </Fact>
             ) : null}

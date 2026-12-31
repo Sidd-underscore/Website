@@ -86,7 +86,7 @@ function FileTile({ item, selected, focusable, onSelect, onOpen, id }) {
         className={cn(
           "bg-win-light shadow-win-sunken block w-full p-0.5 outline-offset-2",
           selected
-            ? "outline-blue outline-2 outline-solid group-focus-visible:outline-4"
+            ? "outline-indigo-9 outline-2 outline-solid group-focus-visible:outline-4"
             : "group-hover:outline-ink group-hover:outline-1 group-hover:outline-solid",
         )}
       >
@@ -108,7 +108,7 @@ function FileTile({ item, selected, focusable, onSelect, onOpen, id }) {
       <span
         className={cn(
           "line-clamp-2 px-1 text-center text-sm leading-snug",
-          selected && "bg-blue text-paper",
+          selected && "bg-indigo-9 text-paper",
         )}
       >
         {item.title}

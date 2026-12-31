@@ -1,3 +1,4 @@
+import { slateDark } from "@radix-ui/colors";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
@@ -27,7 +28,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#000000",
+  themeColor: slateDark.slate1,
   colorScheme: "dark",
 };
 
@@ -37,7 +38,7 @@ function TailwindIndicator() {
   if (process.env.NODE_ENV === "production") return null;
 
   return (
-    <div className="pixel bg-blue text-paper fixed bottom-12 left-1 z-50 px-1">
+    <div className="pixel bg-indigo-9 text-paper fixed bottom-12 left-1 z-50 px-1">
       <div className="block sm:hidden">xs</div>
       <div className="hidden sm:block md:hidden">sm</div>
       <div className="hidden md:block lg:hidden">md</div>
@@ -50,7 +51,11 @@ function TailwindIndicator() {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning className={fontVariables}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`dark ${fontVariables}`}
+    >
       <body className="text-paper flex min-h-dvh flex-col font-sans">
         <ScrollbarScript />
         <script

@@ -31,13 +31,13 @@ export const SOCIALS = [
     detail: SITE.email,
     href: "mailto:" + SITE.email,
     number: "Send",
-    color: "blue",
+    color: "indigo",
   },
   {
     label: "YouTube",
     detail: "@sidd-underscore",
     href: SITE.youtube,
     number: "Open",
-    color: "magenta",
+    color: "pink",
   },
 ];

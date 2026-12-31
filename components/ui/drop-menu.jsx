@@ -150,7 +150,7 @@ export function MenuItem({
       aria-checked={role === "menuitem" ? undefined : checked}
       data-closes={closes || undefined}
       onClick={onSelect}
-      className="group pixel hover:bg-blue hover:text-paper focus-visible:bg-blue focus-visible:text-paper focus-dotted-paper focus-inset-2 grid w-full cursor-pointer grid-cols-[1.4rem_minmax(0,1fr)_auto] items-center gap-x-2 px-1.5 py-px text-left uppercase"
+      className="group pixel hover:bg-indigo-9 hover:text-paper focus-visible:bg-indigo-9 focus-visible:text-paper focus-dotted-paper focus-inset-2 grid w-full cursor-pointer grid-cols-[1.4rem_minmax(0,1fr)_auto] items-center gap-x-2 px-1.5 py-px text-left uppercase"
     >
       <span aria-hidden="true">
         {checked ? <PixelIcon name="check" /> : null}

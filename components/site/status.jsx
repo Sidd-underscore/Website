@@ -44,7 +44,7 @@ export function StatusScreen({
 
 export function NotFoundScreen(props) {
   return (
-    <StatusScreen number={404} color="blue" {...props}>
+    <StatusScreen number={404} color="indigo" {...props}>
       <Searching />
     </StatusScreen>
   );
@@ -52,12 +52,12 @@ export function NotFoundScreen(props) {
 
 const BARS = [
   "bg-paper",
-  "bg-yellow",
-  "bg-cyan",
-  "bg-green",
-  "bg-magenta",
-  "bg-red",
-  "bg-blue",
+  "bg-yellow-9",
+  "bg-cyan-9",
+  "bg-green-11",
+  "bg-pink-11",
+  "bg-red-9",
+  "bg-indigo-9",
 ];
 
 export function TestCard({ caption = "SIDD.STUDIO" }) {
@@ -77,7 +77,7 @@ export function TestCard({ caption = "SIDD.STUDIO" }) {
           <span key={bar} className={index % 2 ? "bg-ink" : bar} />
         ))}
       </div>
-      <div className="bg-ink checker-blue flex h-16 items-center justify-center bg-size-[10px_10px]">
+      <div className="bg-ink checker-indigo-9 flex h-16 items-center justify-center bg-size-[10px_10px]">
         <span className="pixel border-paper bg-ink text-paper border-2 px-4">
           {caption}
         </span>

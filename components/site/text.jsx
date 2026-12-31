@@ -36,14 +36,15 @@ const PAGE_TITLE = "even-capitals min-w-0 font-bold wrap-anywhere uppercase";
 
 const FACES = {
   about: {
-    banner: "bg-blue text-paper",
+    banner: "bg-indigo-9 text-paper",
     title: "tracking-tight",
-    number: "bg-paper text-blue px-1.5",
+    number: "bg-paper text-indigo-9 px-1.5",
   },
   code: {
-    banner: "border-green text-green items-stretch border-2 p-0 md:p-0 lg:p-0",
+    banner:
+      "border-green-11 text-green-11 items-stretch border-2 p-0 md:p-0 lg:p-0",
     title: "font-pixel flex-1 p-3 font-normal md:p-4 lg:p-6",
-    number: "bg-green text-ink flex items-end px-3 pb-3 md:pb-4 lg:pb-6",
+    number: "bg-green-11 text-ink flex items-end px-3 pb-3 md:pb-4 lg:pb-6",
     after: (
       <span
         aria-hidden="true"
@@ -52,11 +53,11 @@ const FACES = {
     ),
   },
   lights: {
-    banner: "bg-yellow text-ink",
+    banner: "bg-yellow-9 text-ink",
     title: "font-poster font-normal normal-case",
   },
   film: {
-    banner: "bg-magenta text-ink",
+    banner: "bg-pink-11 text-ink",
     title: "flex items-center gap-x-[0.15em] tracking-[0.16em]",
     before: <PixelIcon name="play" size={0.55} />,
   },
@@ -180,7 +181,7 @@ function PageRow({
         detail && "flex-wrap sm:flex-nowrap",
         casing
           ? "text-ink hover:bg-win-light focus-visible:bg-win-light"
-          : `${TEXT[color]} hover:bg-paper/8 focus-visible:bg-paper/8`,
+          : `${TEXT[color]} hover:bg-row-hover focus-visible:bg-row-hover`,
         className,
       )}
     >

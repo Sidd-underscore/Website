@@ -61,11 +61,11 @@ export function FlipProgress({ running, duration, onDone }) {
     <div
       ref={wellRef}
       aria-hidden="true"
-      className="bg-well shadow-win-sunken h-[18px] p-[4px]"
+      className="bg-ink shadow-win-sunken h-[18px] p-[4px]"
     >
       {reducedMotion || !blocks ? null : (
         <div
-          className="animate-wipe-right bg-yellow h-full mask-[repeating-linear-gradient(to_right,black_0_8px,transparent_8px_10px)]"
+          className="animate-wipe-right bg-yellow-9 h-full mask-[repeating-linear-gradient(to_right,black_0_8px,transparent_8px_10px)]"
           style={{
             width: blocks * BLOCK_STEP,
             animationDuration: `${duration}ms`,

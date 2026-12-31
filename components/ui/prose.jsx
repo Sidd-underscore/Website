@@ -8,7 +8,7 @@ const PROSE = cn(
   // A rule of checks runs out from each heading to the edge.
   "prose-h2:flex prose-h2:items-center prose-h2:gap-x-3 prose-h2:after:checker-edge prose-h2:after:h-[8px] prose-h2:after:min-w-0 prose-h2:after:flex-1 prose-h2:after:bg-size-[8px_8px] prose-h2:after:content-['']",
   "prose-h3:mt-10 prose-h3:mb-2.5 prose-h3:text-title prose-h3:leading-tight prose-h3:font-bold",
-  "prose-a:font-normal prose-a:decoration-1 prose-a:underline-offset-4 prose-a:hover:bg-cyan prose-a:hover:text-ink prose-a:hover:no-underline",
+  "prose-a:font-normal prose-a:decoration-1 prose-a:underline-offset-4 prose-a:hover:bg-cyan-9 prose-a:hover:text-ink prose-a:hover:no-underline",
   // ↗ A link that leaves the site says so.
   "prose-a:[&[href^=http]]:after:ml-1 prose-a:[&[href^=http]]:after:inline-block prose-a:[&[href^=http]]:after:content-['↗']",
   "prose-ul:list-['✦__'] prose-code:text-[1em] prose-code:wrap-anywhere prose-code:[font-size-adjust:0.52] prose-code:before:content-none prose-code:after:content-none",

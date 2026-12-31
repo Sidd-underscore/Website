@@ -27,15 +27,15 @@ function Directory({ currentNumber, onVisit }) {
               className={cn(
                 "group focus-dotted-paper focus-inset-2 flex gap-x-2 px-1",
                 here
-                  ? "bg-blue text-paper"
-                  : "text-ink hover:bg-blue hover:text-paper focus-visible:bg-blue focus-visible:text-paper",
+                  ? "bg-indigo-9 text-paper"
+                  : "text-ink hover:bg-indigo-9 hover:text-paper focus-visible:bg-indigo-9 focus-visible:text-paper",
               )}
             >
               <span
                 className={
                   here
                     ? undefined
-                    : "text-blue group-hover:text-paper group-focus-visible:text-paper"
+                    : "text-indigo-9 group-hover:text-paper group-focus-visible:text-paper"
                 }
               >
                 {page.number}

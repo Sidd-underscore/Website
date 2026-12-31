@@ -12,7 +12,7 @@ function StepButton({ icon, label, disabled, onClick }) {
       type="button"
       aria-disabled={disabled}
       onClick={disabled ? undefined : onClick}
-      className="group text-paper hover:bg-paper/10 aria-disabled:text-edge flex size-8 cursor-pointer items-center justify-center aria-disabled:cursor-default aria-disabled:hover:bg-transparent"
+      className="group text-paper hover:bg-row-hover aria-disabled:text-edge flex size-8 cursor-pointer items-center justify-center aria-disabled:cursor-default aria-disabled:hover:bg-transparent"
     >
       <PixelIcon
         name={icon}

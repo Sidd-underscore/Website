@@ -239,7 +239,7 @@ export function RemoteDock({
                 WIN_BUTTON,
                 "focus-inset-4 pixel right-0 bottom-0 flex h-8 w-22 items-center justify-center gap-x-1.5",
               )
-            : "outline-blue-lit focus-visible:ring-ink right-[4%] bottom-[1.5%] aspect-3/5 h-[30%] max-h-[150px] min-h-[72px] cursor-pointer focus-visible:ring-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dashed",
+            : "outline-indigo-11 focus-visible:ring-ink right-[4%] bottom-[1.5%] aspect-3/5 h-[30%] max-h-[150px] min-h-[72px] cursor-pointer focus-visible:ring-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dashed",
         )}
       >
         {failed ? (

@@ -8,7 +8,7 @@ import { Toolbar } from "@/components/site/section";
 import { Label } from "@/components/site/text";
 import { EntryLink } from "@/components/ui/link";
 
-const TYPE_COLOR = { Code: "green", Lights: "yellow", Film: "magenta" };
+const TYPE_COLOR = { Code: "green", Lights: "yellow", Film: "pink" };
 
 const FILTERS = ["All", "Code", "Lights", "Film"];
 
@@ -21,7 +21,7 @@ function TimelineRow({ entry }) {
       className={cn(
         ROW,
         "border-line relative border-b py-3",
-        entry.href && "group hover:bg-paper/8",
+        entry.href && "group hover:bg-row-hover",
       )}
     >
       <p className="pixel uppercase md:contents">

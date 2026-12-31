@@ -13,7 +13,7 @@ export function SayHi() {
   return (
     <section
       aria-labelledby="say-hi"
-      className="bg-blue text-paper focus-solid-paper relative overflow-hidden px-(--gutter) py-8"
+      className="bg-indigo-9 text-paper focus-solid-paper relative overflow-hidden px-(--gutter) py-8 [--color-row-hover:var(--black-a3)]"
     >
       <div className="flex min-w-0 flex-col items-start gap-y-5">
         <h2
