@@ -5,7 +5,7 @@ export function Link({ className, ...props }) {
   return (
     <NextLink
       className={cn(
-        "text-cyan hover:bg-cyan hover:text-ink focus-visible:bg-cyan focus-visible:text-ink underline decoration-2 underline-offset-[0.2em] hover:no-underline",
+        "text-cyan-11 hover:bg-cyan-9 hover:text-ink focus-visible:bg-cyan-9 focus-visible:text-ink relative underline decoration-2 underline-offset-4 before:absolute before:top-0 before:left-1 before:leading-tight hover:-ml-8 hover:pl-8 hover:no-underline focus-visible:before:content-none",
         className,
       )}
       {...props}
@@ -13,12 +13,15 @@ export function Link({ className, ...props }) {
   );
 }
 
-export function EntryLink({ className, ...props }) {
+export const ROOM_FOR_HAND =
+  "before:-ml-hand can-hover:pr-hand hover:pl-hand focus-visible:pl-hand block w-fit text-wrap hover:pr-0 focus-visible:pr-0";
+
+export function EntryLink(props) {
   return (
     <NextLink
       className={cn(
-        "group-hover:text-accent-hover decoration-2 underline-offset-[0.15em] group-hover:underline after:absolute after:inset-0 after:content-['']",
-        className,
+        ROOM_FOR_HAND,
+        "group-hover:text-accent-hover decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0 after:content-['']",
       )}
       {...props}
     />

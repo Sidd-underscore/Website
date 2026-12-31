@@ -1,56 +1,54 @@
 import { NextResponse } from "next/server";
-
 import {
-  MARKDOWN_MEDIA_TYPE,
+  MARKDOWN_HEADERS,
   resolveMarkdownRequest,
-} from "@/lib/agent-content.mjs";
+} from "@/lib/markdown/request";
 
 export const config = {
   matcher: ["/((?!_next/|md$|md/|api/).*)"],
 };
 
-const MARKDOWN_ROUTE = "/md";
+const READ_ONLY_METHODS = ["GET", "HEAD"];
 
-const MARKDOWN_HEADERS = {
-  "Content-Type": MARKDOWN_MEDIA_TYPE,
-  "Content-Disposition": "inline",
-  Vary: "Accept",
-  "Cache-Control": "public, max-age=0, must-revalidate",
-};
+async function fetchMarkdown(url, method) {
+  try {
+    const rendered = await fetch(url, { headers: { Accept: "text/markdown" } });
+    const isUsable = rendered.ok || rendered.status === 404;
+    if (!isUsable) return null;
 
-export async function proxy(request) {
-  const { markdown, path } = resolveMarkdownRequest(
-    request.nextUrl.pathname,
-    request.headers.get("accept"),
-  );
-
-  const readOnly = request.method === "GET" || request.method === "HEAD";
-
-  if (markdown && readOnly) {
-    const target = new URL(
-      path === "/" ? MARKDOWN_ROUTE : MARKDOWN_ROUTE + path,
-      request.nextUrl.origin,
-    );
-
-    try {
-      const rendered = await fetch(target, {
-        headers: { Accept: "text/markdown" },
-      });
-
-      if (rendered.ok || rendered.status === 404) {
-        return new Response(
-          request.method === "HEAD" ? null : await rendered.text(),
-          { status: rendered.status, headers: MARKDOWN_HEADERS },
-        );
-      }
-    } catch {}
-
-    const rewritten = NextResponse.rewrite(target);
-    rewritten.headers.set("Vary", "Accept");
-    return rewritten;
+    const body = method === "HEAD" ? null : await rendered.text();
+    return new Response(body, {
+      status: rendered.status,
+      headers: { ...MARKDOWN_HEADERS, Vary: "Accept" },
+    });
+  } catch {
+    return null;
   }
+}
 
+function rewriteToMarkdown(url) {
+  const response = NextResponse.rewrite(url);
+  response.headers.set("Vary", "Accept");
+  return response;
+}
+
+function continueToPage() {
   const response = NextResponse.next();
   response.headers.append("Vary", "Accept");
   return response;
+}
+
+export async function proxy(request) {
+  const { method, nextUrl, headers } = request;
+  const { wantsMarkdown, path } = resolveMarkdownRequest(
+    nextUrl.pathname,
+    headers.get("accept"),
+  );
+  if (!wantsMarkdown || !READ_ONLY_METHODS.includes(method)) {
+    return continueToPage();
+  }
+
+  const markdownPath = path === "/" ? "/md" : `/md${path}`;
+  const url = new URL(markdownPath, nextUrl.origin);
+  return (await fetchMarkdown(url, method)) ?? rewriteToMarkdown(url);
 }

@@ -1,5 +1,5 @@
-import { Achievements } from "@/components/home/achievements";
-import { Frame } from "@/components/site/text";
+import { Achievements } from "@/components/listings/achievements";
+import { PageFrame } from "@/components/site/page-frame";
 
 export const metadata = {
   title: "Achievements",
@@ -9,8 +9,8 @@ export const metadata = {
 
 export default function AchievementsPage() {
   return (
-    <Frame className="pt-8">
+    <PageFrame className="pt-8">
       <Achievements headingLevel="h1" />
-    </Frame>
+    </PageFrame>
   );
 }

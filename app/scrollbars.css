@@ -1,29 +1,22 @@
-
 @layer base {
-
-  html {
-    overflow-y: scroll;
-  }
-
   ::-webkit-scrollbar {
     width: 16px;
     height: 16px;
   }
 
   ::-webkit-scrollbar-track {
-
-    @apply checker-win-shade bg-ink bg-size-[2px_2px];
+    @apply checker-windows-shade bg-ink bg-size-[2px_2px];
   }
 
   ::-webkit-scrollbar-thumb {
     min-height: 16px;
     min-width: 16px;
-    background-color: var(--color-win);
-    box-shadow: var(--shadow-win-raised);
+    background-color: var(--color-windows);
+    box-shadow: var(--shadow-windows-raised);
   }
 
   ::-webkit-scrollbar-corner {
-    background-color: var(--color-win);
+    background-color: var(--color-windows);
   }
 
   ::-webkit-scrollbar-button {
@@ -37,11 +30,11 @@
     display: block;
     width: 16px;
     height: 16px;
-    background-color: var(--color-win);
+    background-color: var(--color-windows);
     background-image: url("/icons.svg");
     background-size: 252px 126px;
     background-repeat: no-repeat;
-    box-shadow: var(--shadow-win-raised);
+    box-shadow: var(--shadow-windows-raised);
   }
 
   ::-webkit-scrollbar-button:single-button:vertical:decrement:start {
@@ -76,18 +69,18 @@
     background-position: -1px -85px;
   }
 
-
   ::-webkit-scrollbar-button:active {
-    box-shadow: var(--shadow-win-pressed);
+    box-shadow: var(--shadow-windows-pressed);
   }
-
 
   @supports not selector(::-webkit-scrollbar) {
     html {
-      scrollbar-color: var(--color-win) var(--color-win-shade);
+      scrollbar-color: var(--color-windows) var(--color-windows-shade);
     }
   }
-}@layer components {
+}
+
+@layer components {
   html.drawn-scrollbars,
   .drawn-scrollbars [data-drawn-scroll] {
     scrollbar-width: none;

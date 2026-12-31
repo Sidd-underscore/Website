@@ -1,5 +1,4 @@
-import { Searching } from "@/components/site/searching";
-import { StatusScreen } from "@/components/site/status";
+import { NotFoundScreen } from "@/components/status/status-screen";
 
 export const metadata = {
   title: "Page not found",
@@ -8,9 +7,5 @@ export const metadata = {
 };
 
 export default function NotFound() {
-  return (
-    <StatusScreen number={404} color="yellow" title="Page not found">
-      <Searching />
-    </StatusScreen>
-  );
+  return <NotFoundScreen title="Page not found" />;
 }

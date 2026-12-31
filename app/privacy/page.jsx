@@ -1,5 +1,5 @@
-import { TrustPage } from "@/components/site/trust-page";
-import { PRIVACY } from "@/data/trust.mjs";
+import { InformationPage } from "@/components/site/information-page";
+import { PRIVACY } from "@/data/information-pages";
 
 export const metadata = {
   title: PRIVACY.title,
@@ -8,10 +8,10 @@ export const metadata = {
 
 export default function PrivacyPage() {
   return (
-    <TrustPage
+    <InformationPage
       number={103}
       content={PRIVACY}
-      meta={"Last updated " + PRIVACY.updated}
+      meta={`Last updated ${PRIVACY.updated}`}
     />
   );
 }

@@ -1,210 +1,191 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
-import { useReducedMotion } from "@/components/site/state";
+import { flushSync } from "react-dom";
 import { PixelIcon } from "@/components/ui/pixel-icon";
-import { WinButton } from "@/components/ui/win-button";
-import { WinFrame, WinWell } from "@/components/ui/win-frame";
+import { WindowsButton } from "@/components/ui/windows-button";
+import { WindowsFrame, WindowsWell } from "@/components/ui/windows-frame";
+import { WindowsListRow } from "@/components/ui/windows-list-row";
 import { YouTubeScreen } from "@/components/ui/youtube-screen";
+import { useReducedMotion } from "@/lib/hooks";
+import { cn, twoDigits } from "@/lib/utils";
 
-const twoDigits = (n) => String(n).padStart(2, "0");
-const youtubePoster = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+function youtubePoster(id) {
+  return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+}
 
-function PlayKey({ item, pressed, onPlay }) {
+function VideoButtons({ videos, playingId, className, onPlay }) {
   return (
-    <WinButton
-      aria-pressed={pressed}
-      onClick={onPlay}
-      className="flex min-w-[10ch] flex-1 items-center justify-center px-[1.2ch] py-[0.2em]"
-    >
-      <span className="flex items-center gap-x-[0.8ch]">
-        <PixelIcon name="play" />
-        {item.title}
-      </span>
-    </WinButton>
+    <div className={cn("flex min-w-0 flex-wrap gap-1", className)}>
+      {videos.map((video) => (
+        <WindowsButton
+          key={video.id}
+          aria-pressed={video.id === playingId}
+          onClick={() => onPlay(video.id)}
+          className="min-w-24 flex-1"
+        >
+          <PixelIcon name="play" />
+          {video.title}
+        </WindowsButton>
+      ))}
+    </div>
   );
 }
 
-function PlayList({
-  items,
-  start,
-  current,
-  playing,
-  columns,
-  labelledBy,
+function VideoList({
+  label,
+  videos,
+  twoColumns,
+  playingId,
+  className,
   onPlay,
 }) {
+  const labelId = useId();
   return (
-    <WinWell
-      as="ol"
-      aria-labelledby={labelledBy}
-      className={cn("bg-paper gap-x-[2ch] p-1", columns && "sm:columns-2")}
+    <fieldset
+      className={cn(
+        "border-windows-shade shadow-windows-etched min-w-0 border px-3 pt-2 pb-3",
+        className,
+      )}
     >
-      {items.map((item, offset) => {
-        const at = start + offset;
-        const active = playing && at === current;
-        return (
-          <li key={item.id} className="break-inside-avoid">
-            <button
-              type="button"
-              aria-current={active ? "true" : undefined}
-              onClick={() => onPlay(at)}
-              title={item.title}
-              className={cn(
-                "group hover:bg-blue hover:text-paper focus-visible:bg-blue focus-visible:text-paper flex w-full cursor-pointer gap-x-[1ch] px-[0.5ch] text-left",
-                active ? "bg-blue text-paper" : "text-ink",
-              )}
-            >
-              <span
-                className={cn(
-                  "group-hover:text-paper group-focus-visible:text-paper",
-                  active ? "text-paper" : "text-blue",
-                )}
-              >
-                {twoDigits(offset + 1)}
-              </span>
-              <span className="min-w-0 truncate">{item.title}</span>
-            </button>
-          </li>
-        );
-      })}
-    </WinWell>
+      <legend id={labelId} className="bg-paper px-2">
+        {label}
+      </legend>
+      <WindowsWell
+        as="ol"
+        aria-labelledby={labelId}
+        className={cn("bg-paper gap-x-4 p-1", twoColumns && "sm:columns-2")}
+      >
+        {videos.map((video, index) => {
+          const active = video.id === playingId;
+          return (
+            <li key={video.id} className="break-inside-avoid">
+              <WindowsListRow
+                number={twoDigits(index + 1)}
+                title={video.title}
+                active={active}
+                aria-current={active ? "true" : undefined}
+                onClick={() => onPlay(video.id)}
+              />
+            </li>
+          );
+        })}
+      </WindowsWell>
+    </fieldset>
   );
 }
 
-export function VideoPlayer({ name, label, poster, groups, className }) {
-  const [index, setIndex] = useState(0);
+function PlayerControls({ index, count, playingTitle, onStep, onStop }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+      <div className="flex items-center gap-1">
+        <WindowsButton onClick={() => onStep(-1)}>
+          <PixelIcon name="previous" label="Previous video" />
+        </WindowsButton>
+        <span className="min-w-12 text-center">
+          {twoDigits(index + 1)}/{twoDigits(count)}
+        </span>
+        <WindowsButton onClick={() => onStep(1)}>
+          <PixelIcon name="next" label="Next video" />
+        </WindowsButton>
+      </div>
+      <p aria-live="polite" className="min-w-0 flex-1">
+        {playingTitle ? (
+          <>
+            Playing: <span className="font-bold">{playingTitle}</span>
+          </>
+        ) : null}
+      </p>
+      {playingTitle ? (
+        <WindowsButton onClick={onStop}>
+          <PixelIcon name="stop" />
+          Stop
+        </WindowsButton>
+      ) : null}
+    </div>
+  );
+}
+
+export function VideoPlayer({
+  fileName,
+  label,
+  poster,
+  sizes = "(min-width: 64rem) 60vw, 100vw",
+  eager,
+  groups,
+}) {
+  const videos = groups.flatMap((group) => group.videos);
+  const [currentId, setCurrentId] = useState(videos[0].id);
   const [playing, setPlaying] = useState(false);
-  const reduced = useReducedMotion();
+  const reducedMotion = useReducedMotion();
   const screenRef = useRef(null);
-  const baseId = useId();
 
-  const starts = [];
-  const videos = [];
-  for (const group of groups) {
-    starts.push(videos.length);
-    videos.push(...group.items);
-  }
-  const video = videos[index];
+  const index = videos.findIndex((video) => video.id === currentId);
+  const current = videos[index];
+  const playingId = playing ? currentId : null;
 
-  function play(next) {
-    setIndex(next);
+  function play(id) {
+    setCurrentId(id);
     setPlaying(true);
-    screenRef.current?.scrollIntoView({
+    screenRef.current.scrollIntoView({
       block: "nearest",
-      behavior: reduced ? "auto" : "smooth",
+      behavior: reducedMotion ? "auto" : "smooth",
     });
   }
-  const step = (by) => play((index + by + videos.length) % videos.length);
+
+  function step(by) {
+    const next = videos[(index + by + videos.length) % videos.length];
+    play(next.id);
+  }
+
+  function stop() {
+    flushSync(() => setPlaying(false));
+    screenRef.current.querySelector("button").focus();
+  }
 
   return (
-    <WinFrame
-      as="div"
-      icon="play"
-      title={`${name} - Media Player`}
-      className={className}
+    <WindowsFrame
+      icon={<PixelIcon name="play" />}
+      title={`${fileName} - Media Player`}
+      className="max-w-240"
       footer={
         <div className="pixel text-ink flex flex-col gap-y-3 px-1 pt-3 pb-1 normal-case">
           <div className="grid gap-3 sm:grid-cols-2">
-            {groups.map((group, groupIndex) => {
-              const legendId = `${baseId}-${groupIndex}`;
-              const start = starts[groupIndex];
-              const body =
-                group.layout === "keys" ? (
-                  <div className="flex flex-wrap gap-1">
-                    {group.items.map((item, offset) => (
-                      <PlayKey
-                        key={item.id}
-                        item={item}
-                        pressed={playing && index === start + offset}
-                        onPlay={() => play(start + offset)}
-                      />
-                    ))}
-                  </div>
-                ) : (
-                  <PlayList
-                    items={group.items}
-                    start={start}
-                    current={index}
-                    playing={playing}
-                    columns={group.columns}
-                    labelledBy={group.label ? legendId : undefined}
-                    onPlay={play}
-                  />
-                );
-              const span = group.half ? "min-w-0" : "min-w-0 sm:col-span-2";
-              return group.label ? (
-                <fieldset
-                  key={legendId}
-                  className={cn(
-                    "border-win-shade shadow-win-etched border px-[0.6em] pt-[0.35em] pb-[0.6em]",
-                    span,
-                  )}
-                >
-                  <legend id={legendId} className="bg-paper px-[0.8ch]">
-                    {group.label}
-                  </legend>
-                  {body}
-                </fieldset>
-              ) : (
-                <div key={legendId} className={span}>
-                  {body}
-                </div>
+            {groups.map(({ layout, halfWidth, ...group }) => {
+              const Videos = layout === "buttons" ? VideoButtons : VideoList;
+              return (
+                <Videos
+                  key={group.videos[0].id}
+                  {...group}
+                  playingId={playingId}
+                  className={halfWidth ? undefined : "sm:col-span-2"}
+                  onPlay={play}
+                />
               );
             })}
           </div>
-
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <div className="flex items-center gap-1">
-              <WinButton
-                onClick={() => step(-1)}
-                className="flex items-center px-[0.8ch] py-[0.1em]"
-              >
-                <PixelIcon name="prev" label="Previous video" />
-              </WinButton>
-              <span className="min-w-[5ch] text-center">
-                {twoDigits(index + 1)}/{twoDigits(videos.length)}
-              </span>
-              <WinButton
-                onClick={() => step(1)}
-                className="flex items-center px-[0.8ch] py-[0.1em]"
-              >
-                <PixelIcon name="next" label="Next video" />
-              </WinButton>
-            </div>
-            <p aria-live="polite" className="min-w-0 flex-1 truncate">
-              {playing ? (
-                <>
-                  Playing: <span className="font-bold">{video.title}</span>
-                </>
-              ) : null}
-            </p>
-            {playing ? (
-              <WinButton
-                onClick={() => setPlaying(false)}
-                className="flex items-center px-[1.2ch] py-[0.1em]"
-              >
-                <span className="flex items-center gap-x-[0.8ch]">
-                  <PixelIcon name="stop" />
-                  Stop
-                </span>
-              </WinButton>
-            ) : null}
-          </div>
+          <PlayerControls
+            index={index}
+            count={videos.length}
+            playingTitle={playing ? current.title : null}
+            onStep={step}
+            onStop={stop}
+          />
         </div>
       }
     >
       <YouTubeScreen
         ref={screenRef}
-        embed={`/${video.id}?autoplay=1&rel=0`}
-        title={label ? `${label}: ${video.title}` : video.title}
-        playLabel={video.title}
-        poster={poster ?? youtubePoster(video.id)}
+        embed={`/${current.id}?autoplay=1&rel=0`}
+        title={`${label}: ${current.title}`}
+        playLabel={current.title}
+        poster={poster ?? youtubePoster(current.id)}
+        sizes={sizes}
+        eager={eager}
         playing={playing}
-        onPlay={() => play(index)}
+        onPlay={() => play(current.id)}
         className="scroll-my-20"
       />
-    </WinFrame>
+    </WindowsFrame>
   );
 }

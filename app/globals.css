@@ -1,75 +1,102 @@
 @import "tailwindcss";
+@import "@radix-ui/colors/slate-dark.css" layer(theme);
+@import "@radix-ui/colors/indigo-dark.css" layer(theme);
+@import "@radix-ui/colors/green-dark.css" layer(theme);
+@import "@radix-ui/colors/pink-dark.css" layer(theme);
+@import "@radix-ui/colors/cyan-dark.css" layer(theme);
+@import "@radix-ui/colors/red-dark.css" layer(theme);
+@import "@radix-ui/colors/yellow.css" layer(theme);
+@import "@radix-ui/colors/gray.css" layer(theme);
+@import "@radix-ui/colors/black-alpha.css" layer(theme);
+@import "@radix-ui/colors/white-alpha.css" layer(theme);
 @import "./scrollbars.css";
 
 @plugin "@tailwindcss/typography";
 
 @theme {
   --font-sans:
-    var(--font-iosevka), "Iosevka", ui-sans-serif, system-ui, sans-serif;
+    var(--font-symbols), var(--font-iosevka), "Iosevka", ui-sans-serif,
+    system-ui, sans-serif;
   --font-pixel:
-    var(--font-vt323), var(--font-iosevka), ui-monospace, "Cascadia Mono",
-    Consolas, monospace;
+    var(--font-vt323), var(--font-symbols), var(--font-iosevka), ui-monospace,
+    "Cascadia Mono", Consolas, monospace;
   --font-mono:
     var(--font-vt323), ui-monospace, "Cascadia Mono", Consolas, monospace;
   --font-poster: var(--font-jacquard), "UnifrakturCook", serif;
 
-  --color-ink: #000000;
-  --color-paper: #ffffff;
-  --color-mute: #a4a9b5;
-  --color-edge: #686d79;
-  --color-line: #3a3f4b;
+  --color-*: initial;
 
-  --color-red: #ff3b30;
-  --color-green: #45e52c;
-  --color-yellow: #ffe121;
-  --color-blue: #1f2bff;
-  --color-blue-lit: #626bff;
-  --color-magenta: #ff59f2;
-  --color-cyan: #00d7ff;
+  --color-ink: var(--slate-1);
+  --color-shade: var(--slate-2);
+  --color-line: var(--slate-6);
+  --color-edge: var(--slate-9);
+  --color-muted: var(--slate-11);
+  --color-paper: var(--gray-1);
 
+  --color-indigo-9: var(--indigo-9);
+  --color-indigo-11: var(--indigo-11);
+  --color-green-8: var(--green-8);
+  --color-green-11: var(--green-11);
+  --color-yellow-9: var(--yellow-9);
+  --color-pink-11: var(--pink-11);
+  --color-cyan-9: var(--cyan-9);
+  --color-cyan-11: var(--cyan-11);
+  --color-red-9: var(--red-9);
+  --color-black-a5: var(--black-a5);
+  --color-black-a10: var(--black-a10);
+
+  --color-row-hover: var(--white-a2);
   --color-accent: var(--color-paper);
-  --color-accent-hover: var(--color-yellow);
+  --color-accent-hover: var(--color-indigo-11);
+  --color-fill-hover: var(--color-indigo-9);
+  --color-fill-hover-text: var(--color-paper);
 
-  --color-win: #c0c0c0;
-  --color-win-light: #dfdfdf;
-  --color-win-shade: #808080;
-  --color-win-tip: #ffffe1;
+  --color-windows: var(--gray-8);
+  --color-windows-light: var(--gray-5);
+  --color-windows-shade: var(--gray-10);
+  --color-windows-muted: var(--slate-7);
+  --color-windows-tooltip: var(--yellow-2);
 
-  --color-shade: #14161b;
-  --color-well: #0b0c0f;
+  --spacing-hand: 1.75rem;
 
-  --text-caption: 1.05rem; /* pixel captions and labels */
-  --text-body-lg: 1.15rem; /* notices, a section's opening paragraph */
-  --text-title: 1.3rem; /* names of entries, cards and stories */
-  --text-lede: 1.4rem; /* the line beside or under a page title */
+  --text-small: 0.875rem;
+  --text-caption: 1.05rem;
+  --text-body-large: 1.15rem;
+  --text-entry-title: 1.3rem;
+  --text-lead: 1.4rem;
+  --text-section-title: var(--section-title);
+  --text-subpage-title: var(--subpage-title);
+  --text-page-title: var(--page-title);
 
-  --shadow-win-raised:
+  --shadow-windows-raised:
     inset -1px -1px var(--color-ink), inset 1px 1px var(--color-paper),
-    inset -2px -2px var(--color-win-shade), inset 2px 2px var(--color-win-light);
-  --shadow-win-sunken:
-    inset -1px -1px var(--color-paper), inset 1px 1px var(--color-win-shade),
-    inset -2px -2px var(--color-win-light), inset 2px 2px var(--color-ink);
-  --shadow-win-pressed:
+    inset -2px -2px var(--color-windows-shade),
+    inset 2px 2px var(--color-windows-light);
+  --shadow-windows-sunken:
+    inset -1px -1px var(--color-paper),
+    inset 1px 1px var(--color-windows-shade),
+    inset -2px -2px var(--color-windows-light), inset 2px 2px var(--color-ink);
+  --shadow-windows-pressed:
     inset -1px -1px var(--color-paper), inset 1px 1px var(--color-ink),
-    inset -2px -2px var(--color-win-light), inset 2px 2px var(--color-win-shade);
-  --shadow-win-etched:
+    inset -2px -2px var(--color-windows-light),
+    inset 2px 2px var(--color-windows-shade);
+  --shadow-windows-etched:
     1px 1px 0 var(--color-paper), inset 1px 1px 0 var(--color-paper);
-  --shadow-key: 2px 2px 0 var(--color-yellow);
+  --shadow-lift: 2px 2px 0 var(--color-indigo-9);
 
   --ease-step: steps(2);
 
-  --animate-blink: blink 1s steps(1) infinite;
+  --animate-blink: blink 1s steps(1) 4;
   --animate-pop: pop 160ms steps(2) both;
   --animate-hop: hop 420ms steps(1);
-  --animate-drop: drop 600ms steps(1) infinite;
   --animate-wipe-right: wipe-right 160ms steps(4) both;
   --animate-wipe-down: wipe-down 160ms steps(4) both;
-  --animate-helper-eyes: helper-eyes 4.6s steps(1) infinite;
-  --animate-helper-brows: helper-brows 9s steps(1) infinite;
-  --animate-helper-bob: helper-bob 2.4s steps(1) infinite;
+  --animate-helper-eyes: helper-eyes 4.6s steps(1);
+  --animate-helper-brows: helper-brows 4.8s steps(1);
+  --animate-helper-bob: helper-bob 2.4s steps(1) 2;
   --animate-helper-balloon: helper-balloon 180ms steps(3) both;
   --animate-scramble:
-    scramble-drift 18s linear infinite, scramble-flicker 5s steps(8) infinite;
+    scramble-drift 4.8s ease-out both, scramble-flicker 2.4s steps(8) 2;
 
   @keyframes blink {
     50% {
@@ -89,12 +116,6 @@
     }
     66% {
       translate: 0 -1px;
-    }
-  }
-
-  @keyframes drop {
-    50% {
-      translate: 0 2px;
     }
   }
 
@@ -194,11 +215,9 @@
   }
 }
 
-/* face-code:text-green applies on a page whose Frame has face="code". */
-@custom-variant face-about ([data-face="about"] &);
-@custom-variant face-code ([data-face="code"] &);
-@custom-variant face-lights ([data-face="lights"] &);
-@custom-variant face-film ([data-face="film"] &);
+@custom-variant tall (@media (min-height: 30rem));
+
+@custom-variant can-hover (@media (hover: hover));
 
 @custom-variant lifted (&:is(:hover, :focus-visible):not(:active, :disabled));
 
@@ -208,6 +227,10 @@
 
 @utility pixel {
   @apply font-pixel text-xl leading-[1.2] tracking-normal;
+}
+
+@utility even-capitals {
+  font-size-adjust: cap-height 0.735;
 }
 
 @utility font-pixel {
@@ -224,6 +247,14 @@
   );
 }
 
+@utility hand-none {
+  --hand: none;
+}
+
+@utility focus-solid-* {
+  --focus-ring: 2px solid --value(--color-*);
+}
+
 @utility focus-dotted-* {
   --focus-ring: 1px dotted --value(--color-*);
 }
@@ -236,67 +267,93 @@
   --tw-prose-body: var(--color-paper);
   --tw-prose-headings: var(--color-paper);
   --tw-prose-lead: var(--color-paper);
-  --tw-prose-links: var(--color-cyan);
+  --tw-prose-links: var(--color-cyan-11);
   --tw-prose-bold: var(--color-paper);
-  --tw-prose-counters: var(--color-mute);
-  --tw-prose-bullets: var(--color-mute);
+  --tw-prose-counters: var(--color-muted);
+  --tw-prose-bullets: var(--color-muted);
   --tw-prose-hr: var(--color-line);
   --tw-prose-quotes: var(--color-paper);
   --tw-prose-quote-borders: var(--color-edge);
-  --tw-prose-captions: var(--color-mute);
-  --tw-prose-code: var(--color-green);
-  --tw-prose-pre-code: var(--color-green);
-  --tw-prose-pre-bg: var(--color-well);
+  --tw-prose-captions: var(--color-muted);
+  --tw-prose-code: var(--color-green-11);
+  --tw-prose-pre-code: var(--color-green-11);
+  --tw-prose-pre-bg: var(--color-shade);
   --tw-prose-th-borders: var(--color-edge);
   --tw-prose-td-borders: var(--color-line);
 }
 
 @layer base {
   :root {
-    --gutter: 16px;
+    --hand: "☞" / "";
+    --gutter: 1rem;
+    --section-title: 1.5rem;
+    --subpage-title: 2.25rem;
+    --page-title: 2.75rem;
+
+    @variant sm {
+      --section-title: 1.875rem;
+      --page-title: 5rem;
+    }
 
     @variant md {
-      --gutter: 28px;
+      --gutter: 1.5rem;
+      --subpage-title: 3.25rem;
+      --page-title: 6rem;
+    }
+
+    @variant lg {
+      --section-title: 2.25rem;
+      --subpage-title: 4rem;
+      --page-title: 8rem;
+    }
+
+    @variant xl {
+      --subpage-title: 5rem;
     }
 
     @variant 2xl {
-      --gutter: 40px;
+      --gutter: 2rem;
     }
   }
 
-  [data-face="about"] {
-    --color-accent: var(--color-blue);
+  [data-theme="about"] {
+    --color-accent: var(--color-indigo-9);
     --color-accent-hover: var(--color-paper);
   }
 
-  [data-face="code"],
+  [data-theme="code"],
   [data-accent="green"] {
-    --color-accent: var(--color-green);
-    --color-accent-hover: var(--color-green);
+    --color-accent: var(--color-green-11);
+    --color-accent-hover: var(--color-green-11);
   }
 
-  [data-face="lights"] {
-    --color-accent: var(--color-yellow);
-    --color-accent-hover: var(--color-yellow);
+  [data-theme="lights"] {
+    --color-accent: var(--color-yellow-9);
+    --color-accent-hover: var(--color-yellow-9);
   }
 
-  [data-face="film"] {
-    --color-accent: var(--color-magenta);
-    --color-accent-hover: var(--color-magenta);
+  [data-theme="film"] {
+    --color-accent: var(--color-pink-11);
+    --color-accent-hover: var(--color-pink-11);
+  }
+
+  [data-theme="code"],
+  [data-theme="lights"],
+  [data-theme="film"],
+  [data-accent] {
+    --color-fill-hover: var(--color-accent);
+    --color-fill-hover-text: var(--color-ink);
   }
 
   *,
   ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
+  ::before {
     border-color: var(--color-line);
     border-radius: 0 !important;
   }
 
   html {
-    @apply bg-ink text-paper scroll-pt-26 scroll-pb-4 overflow-y-scroll text-[17px] scheme-dark md:scroll-pt-20 md:text-[18px] 2xl:text-[19px];
-    -webkit-text-size-adjust: 100%;
+    @apply bg-ink text-paper tall:scroll-pt-26 tall:scroll-pb-44 tall:md:scroll-pt-20 scroll-py-4 overflow-y-scroll text-[106.25%] scheme-dark md:text-[112.5%] 2xl:text-[118.75%];
   }
 
   body {
@@ -305,17 +362,28 @@
   }
 
   ::selection {
-    @apply bg-yellow text-ink;
+    @apply bg-indigo-9 text-paper;
   }
 
   :focus-visible {
-    outline: var(--focus-ring, 2px solid var(--color-yellow));
+    outline: var(--focus-ring, 2px solid var(--color-indigo-11));
     outline-offset: var(--focus-offset, 2px);
   }
 
-  b,
-  strong {
-    @apply font-bold;
+  a::before {
+    --tw-content: var(--hand);
+    content: var(--tw-content);
+    @apply font-pixel motion-safe:animate-wipe-right w-hand hidden shrink-0 leading-none;
+  }
+
+  a:focus-visible::before {
+    display: inline-block;
+  }
+
+  @media (hover: hover) {
+    a:hover::before {
+      display: inline-block;
+    }
   }
 
   p,
@@ -323,19 +391,7 @@
     @apply text-pretty;
   }
 
-  input,
-  textarea,
-  [contenteditable] {
-    @apply caret-yellow;
-  }
-
   canvas {
     image-rendering: pixelated;
-  }
-
-  p ul,
-  button button,
-  p div {
-    background-color: red !important;
   }
 }

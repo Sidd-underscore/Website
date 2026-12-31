@@ -1,18 +1,31 @@
-import { cn } from "@/lib/utils";
+"use client";
+
+import { useRef } from "react";
+import { flushSync } from "react-dom";
 import { Photo } from "@/components/ui/photo";
 import { PixelIcon } from "@/components/ui/pixel-icon";
-import { WinButton } from "@/components/ui/win-button";
+import { WindowsButton } from "@/components/ui/windows-button";
+import { cn } from "@/lib/utils";
 
 export function YouTubeScreen({
   embed,
   title,
   playLabel = title,
   poster,
+  sizes = "100vw",
+  eager,
   playing,
   onPlay,
   className,
   ...props
 }) {
+  const frameRef = useRef(null);
+
+  function play() {
+    flushSync(onPlay);
+    frameRef.current.focus();
+  }
+
   return (
     <div
       className={cn("bg-ink relative aspect-video overflow-hidden", className)}
@@ -21,6 +34,7 @@ export function YouTubeScreen({
       {playing ? (
         <iframe
           key={embed}
+          ref={frameRef}
           src={`https://www.youtube-nocookie.com/embed${embed}`}
           title={title}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -34,19 +48,18 @@ export function YouTubeScreen({
             key={poster}
             frame={false}
             src={poster}
-            sizes="(min-width: 64rem) 60vw, 100vw"
+            sizes={sizes}
+            eager={eager}
             className="absolute inset-0"
           />
-          <div className="bg-ink/30 absolute inset-0 flex items-end justify-center p-4">
-            <WinButton
-              onClick={onPlay}
-              className="pixel flex max-w-full items-center px-[1.2ch] py-[0.2em] normal-case"
+          <div className="bg-black-a5 absolute inset-0 flex items-end justify-center">
+            <WindowsButton
+              onClick={play}
+              className="pixel my-auto max-w-full normal-case"
             >
-              <span className="flex min-w-0 items-center gap-x-[0.8ch]">
-                <PixelIcon name="play" />
-                <span className="truncate">Play {playLabel}</span>
-              </span>
-            </WinButton>
+              <PixelIcon name="play" />
+              <span className="min-w-0">Play {playLabel}</span>
+            </WindowsButton>
           </div>
         </>
       )}

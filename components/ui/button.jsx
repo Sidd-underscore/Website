@@ -1,19 +1,16 @@
+import { ButtonOrLink } from "@/components/ui/button-or-link";
 import { cn } from "@/lib/utils";
-import { Action } from "@/components/ui/action";
 
-
-export const KEY_LIFT =
-  "ease-step motion-safe:transition-[translate,box-shadow] motion-safe:duration-100 motion-safe:lifted:-translate-[2px] motion-safe:lifted:shadow-key active:duration-0";
+export const LIFT_ON_HOVER =
+  "ease-step motion-safe:transition-[translate,box-shadow] motion-safe:duration-100 motion-safe:lifted:-translate-[2px] motion-safe:lifted:shadow-lift active:duration-0";
 
 const SOLID = {
-  yellow: "border-yellow bg-yellow shadow-yellow",
-  green: "border-green bg-green shadow-green",
-  red: "border-red bg-red shadow-red",
-  blue: "border-blue bg-blue text-paper shadow-blue hover:text-ink",
-  cyan: "border-cyan bg-cyan shadow-cyan",
-  magenta: "border-magenta bg-magenta shadow-magenta",
+  yellow: "border-yellow-9 bg-yellow-9",
+  green: "border-green-11 bg-green-11",
+  red: "border-red-9 bg-red-9",
+  pink: "border-pink-11 bg-pink-11",
   paper:
-    "border-paper bg-paper shadow-paper hover:border-yellow hover:bg-yellow",
+    "border-paper bg-paper shadow-indigo-11 hover:border-ink hover:bg-ink hover:text-paper",
 };
 
 const VARIANTS = {
@@ -22,20 +19,14 @@ const VARIANTS = {
     "border-edge text-paper hover:border-paper hover:bg-paper hover:text-ink",
 };
 
-
-export function Button({
-  variant = "solid",
-  color = "yellow",
-  className,
-  ...props
-}) {
+export function Button({ variant = "solid", color, className, ...props }) {
   return (
-    <Action
+    <ButtonOrLink
       className={cn(
-        "pixel inline-flex w-fit cursor-pointer items-center gap-x-[0.6ch] border-2 px-[1ch] uppercase",
-        KEY_LIFT,
+        "pixel hand-none inline-flex w-fit cursor-pointer items-center gap-x-1.5 border-2 px-2 uppercase",
+        LIFT_ON_HOVER,
         VARIANTS[variant],
-        variant === "solid" && (SOLID[color] ?? SOLID.yellow),
+        variant === "solid" && SOLID[color],
         className,
       )}
       {...props}
@@ -43,12 +34,11 @@ export function Button({
   );
 }
 
-
 export function TextButton({ className, ...props }) {
   return (
-    <Action
+    <ButtonOrLink
       className={cn(
-        "text-paper hover:text-accent-hover cursor-pointer underline decoration-1 underline-offset-[0.2em]",
+        "text-paper hover:text-accent-hover cursor-pointer underline decoration-1 underline-offset-4",
         className,
       )}
       {...props}

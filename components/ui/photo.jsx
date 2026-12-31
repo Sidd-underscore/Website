@@ -7,26 +7,25 @@ export function Photo({
   ratio = "16 / 9",
   fit = "cover",
   position,
-  sizes = "100vw",
+  sizes,
   eager = false,
   frame = true,
   light = false,
   className,
 }) {
-  const url = typeof src === "string" ? src : src?.src;
   return (
-    <div
+    <span
       className={cn(
-        "relative overflow-hidden bg-size-[16px_16px]",
-        light ? "bg-paper checker-win-light" : "bg-ink checker-shade",
+        "relative block overflow-hidden bg-size-[16px_16px]",
+        light ? "bg-paper checker-windows-light" : "bg-ink checker-shade",
         frame && "border-paper border-2",
         className,
       )}
       style={{ aspectRatio: ratio }}
     >
-      {url ? (
+      {src ? (
         <Image
-          src={url}
+          src={src}
           alt={alt}
           fill
           sizes={sizes}
@@ -36,6 +35,6 @@ export function Photo({
           style={position ? { objectPosition: position } : undefined}
         />
       ) : null}
-    </div>
+    </span>
   );
 }

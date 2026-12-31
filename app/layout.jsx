@@ -1,39 +1,23 @@
+import { slateDark } from "@radix-ui/colors";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Iosevka_Charon, Jacquard_24, VT323 } from "next/font/google";
-import "./globals.css";
-import { SiteShell } from "@/components/site/shell";
+import { RemoteControl } from "@/components/remote/remote-control";
 import { SiteFooter } from "@/components/site/footer";
-import { ScrollBar, ScrollbarScript } from "@/components/ui/win-scrollbar";
-import { BADGE_PAGES } from "@/data/pages";
-import { SITE } from "@/data/site.mjs";
-import { buildJsonLd } from "@/lib/agent-content.mjs";
-import { buildDirectory } from "@/lib/pages";
-
-const iosevka = Iosevka_Charon({
-  weight: ["400", "500", "700"],
-  style: ["normal", "italic"],
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-iosevka",
-  adjustFontFallback: false,
-});
-
-const jacquard = Jacquard_24({
-  weight: "400",
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-jacquard",
-});
-
-const vt323 = VT323({
-  weight: "400",
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-vt323",
-});
+import { SiteHeader } from "@/components/site/header";
+import {
+  WindowsScrollbar,
+  WindowsScrollbarScript,
+} from "@/components/ui/windows-scrollbar";
+import { SITE } from "@/data/site";
+import { directory } from "@/lib/pages";
+import { structuredData } from "@/lib/structured-data";
+import { fontVariables } from "./fonts";
+import "./globals.css";
 
 export const metadata = {
   title: { default: SITE.title, template: "%s / Sidd" },
   description: SITE.description,
-  metadataBase: new URL(SITE.url),
+  metadataBase: new URL(SITE.canonicalUrl),
   alternates: { canonical: "./" },
   openGraph: {
     type: "website",
@@ -47,19 +31,20 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#000000",
+  themeColor: slateDark.slate1,
   colorScheme: "dark",
 };
 
-const jsonLd = JSON.stringify(buildJsonLd()).replace(/</g, "\\u003c");
-
-const directory = buildDirectory();
+const structuredDataJson = JSON.stringify(structuredData).replace(
+  /</g,
+  "\\u003c",
+);
 
 function TailwindIndicator() {
   if (process.env.NODE_ENV === "production") return null;
 
   return (
-    <div className="pixel bg-blue text-paper fixed bottom-12 left-1 z-50 px-[0.5ch]">
+    <div className="pixel bg-indigo-9 text-paper fixed bottom-12 left-1 z-50 px-1">
       <div className="block sm:hidden">xs</div>
       <div className="hidden sm:block md:hidden">sm</div>
       <div className="hidden md:block lg:hidden">md</div>
@@ -75,26 +60,26 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${iosevka.variable} ${jacquard.variable} ${vt323.variable}`}
+      className={`dark ${fontVariables}`}
     >
       <body className="text-paper flex min-h-dvh flex-col font-sans">
-        <ScrollbarScript />
+        <WindowsScrollbarScript />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: jsonLd }}
+          dangerouslySetInnerHTML={{ __html: structuredDataJson }}
         />
-        <SiteShell directory={directory} badgePages={BADGE_PAGES}>
-          <main
-            id="main"
-            tabIndex={-1}
-            className="bg-ink min-w-0 flex-1 pb-24 outline-none"
-          >
-            {children}
-          </main>
-          <SiteFooter />
-        </SiteShell>
+        <SiteHeader />
+        <RemoteControl directory={directory} />
+        <main
+          id="main"
+          tabIndex={-1}
+          className="bg-ink min-w-0 flex-1 pb-20 outline-none"
+        >
+          {children}
+        </main>
+        <SiteFooter />
 
-        <ScrollBar page />
+        <WindowsScrollbar page />
         <TailwindIndicator />
         <Analytics />
         <SpeedInsights />

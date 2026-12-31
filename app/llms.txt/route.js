@@ -1,12 +1,6 @@
-import { renderLlmsTxt } from "@/lib/agent-content.mjs";
-import { getAgentData } from "@/lib/agent-data";
+import { renderLlmsTxt } from "@/lib/markdown/llms-txt";
+import { MARKDOWN_HEADERS } from "@/lib/markdown/request";
 
 export function GET() {
-  return new Response(renderLlmsTxt(getAgentData()), {
-    headers: {
-      "Content-Type": "text/markdown; charset=utf-8",
-      "Content-Disposition": "inline",
-      "Cache-Control": "public, max-age=0, must-revalidate",
-    },
-  });
+  return new Response(renderLlmsTxt(), { headers: MARKDOWN_HEADERS });
 }
