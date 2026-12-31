@@ -3,6 +3,7 @@
 import NextLink from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { CheckMark } from "@/components/ui/check-mark";
 import { PixelIcon } from "@/components/ui/pixel-icon";
 import { WIN_BUTTON, WinButton } from "@/components/ui/win-button";
 import {
@@ -109,6 +110,10 @@ function dockSize() {
   return { w, h: Math.round(h) };
 }
 
+function parkedLength(dockHeight) {
+  return Math.max(72, Math.min(150, dockHeight * 0.3));
+}
+
 const ease = (current, target, dt, speed) =>
   current + (target - current) * (1 - Math.exp(-dt * speed));
 
@@ -133,6 +138,7 @@ export function RemoteDock({
   const dockRef = useRef(null);
   const canvasRef = useRef(null);
   const zapRef = useRef(null);
+  const focusRingRef = useRef(null);
   const buttonRef = useRef(null);
   const keypadRef = useRef(null);
 
@@ -443,7 +449,7 @@ export function RemoteDock({
         ctx.textAlign = "left";
         let big;
         let small;
-        let colour = "#ffe121";
+        let colour = "#646dff";
         if (entry && entry.length < 3) {
           big =
             "P" + entry + (blinkOn ? "_" : " ") + "_".repeat(2 - entry.length);
@@ -506,11 +512,11 @@ export function RemoteDock({
         const { width: w, height: h } = state;
         const unit =
           (2 * camera.position.z * Math.tan((22 * Math.PI) / 360)) / h;
-        const parkedLength = Math.min(150, h * 0.3);
+        const length = parkedLength(h);
         const parked = {
-          x: w / 2 - parkedLength * 0.36,
-          y: -h / 2 + parkedLength * 0.56,
-          length: parkedLength * (1 + state.lift * 0.06),
+          x: w / 2 - length * 0.36,
+          y: -h / 2 + length * 0.56,
+          length: length * (1 + state.lift * 0.06),
           rx: -0.55 + state.lift * 0.25,
           ry: -0.45 + state.lift * 0.15,
           rz: 0.32 - state.lift * 0.08,
@@ -591,6 +597,7 @@ export function RemoteDock({
 
         placeAt(state.t, now);
         renderer.render(world, camera);
+        placeFocusRing();
         zapper.follow();
         if (moving) raf = requestAnimationFrame(frame);
         else {
@@ -605,12 +612,39 @@ export function RemoteDock({
         raf = requestAnimationFrame(frame);
       }
 
-      function onScreen(point) {
-        const v = pose.localToWorld(point.clone()).project(camera);
+      function toCanvas(worldPoint) {
+        const v = worldPoint.project(camera);
         return {
           x: ((v.x + 1) / 2) * state.width,
           y: ((1 - v.y) / 2) * state.height,
         };
+      }
+
+      function onScreen(point) {
+        return toCanvas(pose.localToWorld(point.clone()));
+      }
+
+      function placeFocusRing() {
+        const ring = focusRingRef.current;
+        const key = keyMeshes.get(state.focusKey);
+        ring.hidden = !key || !live.current.open;
+        if (ring.hidden) return;
+        const { min, max } = key.mesh.geometry.boundingBox;
+        const corners = [min.x, max.x].flatMap((x) =>
+          [min.z, max.z].map((z) =>
+            toCanvas(key.mesh.localToWorld(new THREE.Vector3(x, max.y, z))),
+          ),
+        );
+        const xs = corners.map((corner) => corner.x);
+        const ys = corners.map((corner) => corner.y);
+        const left = Math.min(...xs);
+        const top = Math.min(...ys);
+        Object.assign(ring.style, {
+          left: `${left}px`,
+          top: `${top}px`,
+          width: `${Math.max(...xs) - left}px`,
+          height: `${Math.max(...ys) - top}px`,
+        });
       }
       const zapper = zapRef.current
         ? createZapper(zapRef.current, () => {
@@ -829,12 +863,10 @@ export function RemoteDock({
 
   useEffect(() => {
     if (status !== "ready") return;
-    const first = setTimeout(() => scene.current.nudge?.(), 4000);
-    const id = setInterval(() => scene.current.nudge?.(), 11000);
-    return () => {
-      clearTimeout(first);
-      clearInterval(id);
-    };
+    const nudges = [4000, 15000].map((delay) =>
+      setTimeout(() => scene.current.nudge?.(), delay),
+    );
+    return () => nudges.forEach(clearTimeout);
   }, [status]);
 
   useEffect(() => {
@@ -866,11 +898,19 @@ export function RemoteDock({
 
   const blanks = 3 - entry.length;
   const failed = status === "failed";
+  const parked = parkedLength(size.h);
+
+  function onBlur(event) {
+    const next = event.relatedTarget;
+    if (open && next && !event.currentTarget.contains(next)) close(false);
+  }
 
   return (
-    <div
+    <aside
       ref={dockRef}
-      className="pointer-events-none fixed right-2 bottom-2 z-30 sm:right-4 sm:bottom-4"
+      aria-label="Remote control"
+      onBlur={onBlur}
+      className="hand-none pointer-events-none fixed right-2 bottom-2 z-30 sm:right-4 sm:bottom-4"
       style={{ width: size.w, height: size.h }}
     >
       <div
@@ -888,26 +928,44 @@ export function RemoteDock({
         )}
       />
 
+      <div
+        ref={focusRingRef}
+        hidden
+        aria-hidden="true"
+        className="outline-ink pointer-events-none absolute outline-2 outline-dashed"
+      />
+
       <button
         ref={buttonRef}
         type="button"
         aria-expanded={open}
-        aria-controls="remote"
-        aria-label={open ? "Put the remote down" : "Pick up the remote"}
+        aria-controls={open ? "remote" : undefined}
+        aria-label="Remote"
         onClick={() => onOpenChange(!open)}
         onPointerEnter={() => scene.current.hover?.(true)}
         onPointerLeave={() => scene.current.hover?.(false)}
         onPointerMove={(event) => scene.current.aim?.(event)}
         className={cn(
-          "focus-visible:outline-yellow absolute right-0 bottom-0 focus-visible:outline-2 focus-visible:outline-dashed",
+          "absolute",
           open ? "pointer-events-none" : "pointer-events-auto",
           failed
             ? cn(
                 WIN_BUTTON,
-                "pixel flex h-8 w-22 items-center justify-center gap-x-[0.6ch]",
+                "focus-inset-4",
+                "pixel right-0 bottom-0 flex h-8 w-22 items-center justify-center gap-x-1.5",
               )
-            : "h-42 w-28 cursor-pointer",
+            : "outline-blue-lit focus-visible:ring-ink cursor-pointer focus-visible:ring-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dashed",
         )}
+        style={
+          failed
+            ? undefined
+            : {
+                width: parked * 0.6,
+                height: parked,
+                right: parked * 0.06,
+                bottom: parked * 0.06,
+              }
+        }
       >
         {failed ? (
           <>
@@ -918,15 +976,23 @@ export function RemoteDock({
       </button>
 
       {open ? (
-        <div id="remote" role="group" aria-label="Remote">
+        <div id="remote">
           {!failed ? (
-            <div ref={keypadRef} className="sr-only">
+            <div
+              ref={keypadRef}
+              role="group"
+              aria-label="Keys"
+              className="sr-only"
+            >
               {KEY_ORDER.map((name) => (
                 <button
                   key={name}
                   type="button"
                   data-autofocus={name === "key_1" ? true : undefined}
-                  onFocus={() => scene.current.focus?.(name)}
+                  onFocus={(event) => {
+                    const byKeyboard = event.target.matches(":focus-visible");
+                    scene.current.focus?.(byKeyboard ? name : null);
+                  }}
                   onBlur={() => scene.current.focus?.(null)}
                   onClick={() => press(name)}
                 >
@@ -940,10 +1006,10 @@ export function RemoteDock({
             aria-labelledby="remote-directory-title"
             className={cn(
               WIN_PANEL,
-              "motion-safe:animate-wipe-down pointer-events-auto absolute p-0.5",
+              "motion-safe:animate-wipe-down pointer-events-auto absolute overflow-y-auto p-0.5",
               failed
-                ? "right-0 bottom-10 w-60"
-                : "top-[7%] right-[calc(100%+10px)] w-52 max-w-[calc(100vw-100%-1.75rem)]",
+                ? "right-0 bottom-10 max-h-[calc(100dvh-4rem)] w-60"
+                : "tall:top-[7%] tall:bottom-auto right-full bottom-0 mr-2.5 max-h-[calc(100dvh-2rem)] w-52 max-w-[calc(100vw-100%-1.75rem)]",
             )}
           >
             <TitleBar
@@ -960,7 +1026,7 @@ export function RemoteDock({
                     <PixelIcon
                       name="close"
                       label="Close, put the remote down"
-                      className="text-[0.94em]"
+                      className="text-base"
                     />
                   </TitleBox>
                 </>
@@ -968,9 +1034,9 @@ export function RemoteDock({
             >
               <h2
                 id="remote-directory-title"
-                className="min-w-0 flex-1 truncate"
+                className="min-w-0 flex-1 truncate uppercase"
               >
-                REMOTE
+                Remote
               </h2>
             </TitleBar>
 
@@ -986,7 +1052,7 @@ export function RemoteDock({
                       aria-current={here ? "page" : undefined}
                       onClick={() => scene.current.pulse?.(null)}
                       className={cn(
-                        "group focus-dotted-paper focus-inset-2 flex gap-x-[1ch] px-[0.5ch]",
+                        "group focus-dotted-paper focus-inset-2 flex gap-x-2 px-1",
                         here
                           ? "bg-blue text-paper"
                           : "text-ink hover:bg-blue hover:text-paper focus-visible:bg-blue focus-visible:text-paper",
@@ -995,7 +1061,7 @@ export function RemoteDock({
                       <span
                         className={
                           here
-                            ? "text-yellow"
+                            ? undefined
                             : "text-blue group-hover:text-paper group-focus-visible:text-paper"
                         }
                       >
@@ -1014,42 +1080,33 @@ export function RemoteDock({
                   <WinButton
                     key={key}
                     onClick={() => (key === "Clear" ? onClear() : onDigit(key))}
-                    className={cn(
-                      "py-[0.15em] text-center",
-                      key === "Clear" && "col-span-2",
-                    )}
+                    className={key === "Clear" ? "col-span-2" : undefined}
                   >
-                    <span className="inline-block">{key}</span>
+                    {key}
                   </WinButton>
                 ))}
               </div>
             ) : null}
 
-            <div className="pixel mx-1 mt-1 hidden items-center sm:flex">
-              <button
-                type="button"
-                role="checkbox"
-                aria-checked={keyboardEnabled}
-                onClick={onKeyboardToggle}
-                className="flex cursor-pointer items-center gap-x-[0.8ch]"
-              >
-                <span
-                  aria-hidden="true"
-                  className="bg-paper text-ink shadow-win-sunken flex size-[0.85em] items-center justify-center"
-                >
-                  {keyboardEnabled ? (
-                    <PixelIcon name="check" className="text-[0.75em]" />
-                  ) : null}
-                </span>
-                Use keyboard to type
-              </button>
-            </div>
+            <label className="pixel mx-1 mt-1 flex cursor-pointer items-center gap-x-2 pointer-coarse:hidden">
+              <input
+                type="checkbox"
+                checked={keyboardEnabled}
+                onChange={onKeyboardToggle}
+                className="peer sr-only"
+              />
+              <CheckMark
+                checked={keyboardEnabled}
+                className="outline-ink outline-offset-2 peer-focus-visible:outline-1 peer-focus-visible:outline-dotted"
+              />
+              Use keyboard to type
+            </label>
 
             <div className="pixel mt-1 flex gap-1">
               <WinWell
                 as="output"
                 aria-label="Number keyed in"
-                className="min-w-0 flex-1 px-[0.8ch]"
+                className="min-w-0 flex-1 px-2"
               >
                 P{entry}
                 {blanks > 0 ? (
@@ -1059,7 +1116,7 @@ export function RemoteDock({
                   </>
                 ) : null}
               </WinWell>
-              <WinWell as="span" className="px-[0.8ch]">
+              <WinWell as="span" className="px-2">
                 {searching !== null ? "TUNING" : `P${currentNumber}`}
               </WinWell>
             </div>
@@ -1070,12 +1127,12 @@ export function RemoteDock({
       {tip ? (
         <p
           aria-hidden="true"
-          className="pixel bg-win-tip text-ink border-ink pointer-events-none absolute z-10 border px-[0.6ch] whitespace-nowrap"
+          className="pixel bg-win-tip text-ink border-ink pointer-events-none absolute z-10 border px-1.5 whitespace-nowrap"
           style={{ left: tip.x, top: tip.y + 22, translate: "-50% 0" }}
         >
           {tip.text}
         </p>
       ) : null}
-    </div>
+    </aside>
   );
 }

@@ -19,7 +19,25 @@ export const SITE = {
 };
 
 export const SOCIALS = [
-  { label: "GITHUB", detail: "@Sidd-underscore", href: SITE.github, number: "OPEN", color: "green" },
-  { label: "EMAIL", detail: SITE.email, href: "mailto:" + SITE.email, number: "SEND", color: "yellow" },
-  { label: "YOUTUBE", detail: "@sidd-underscore", href: SITE.youtube, number: "OPEN", color: "magenta" },
+  {
+    label: "GitHub",
+    detail: "@Sidd-underscore",
+    href: SITE.github,
+    number: "Open",
+    color: "green",
+  },
+  {
+    label: "Email",
+    detail: SITE.email,
+    href: "mailto:" + SITE.email,
+    number: "Send",
+    color: "blue",
+  },
+  {
+    label: "YouTube",
+    detail: "@sidd-underscore",
+    href: SITE.youtube,
+    number: "Open",
+    color: "magenta",
+  },
 ];

@@ -10,13 +10,13 @@ export const metadata = {
 
 const CHANNELS = [
   ...SOCIALS,
-  { label: "RESUME", detail: "Google Docs", href: SITE.resume, number: "OPEN", color: "paper" },
+  { label: "Resume", detail: "Google Docs", href: SITE.resume, number: "Open" },
 ];
 
 export default function ContactPage() {
   return (
     <TrustPage number={102} content={CONTACT}>
-      <PageRows rows={CHANNELS} wrapDetail />
+      <PageRows rows={CHANNELS} />
     </TrustPage>
   );
 }

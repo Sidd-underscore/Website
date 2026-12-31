@@ -12,7 +12,7 @@ export const metadata = {
 
 export default function HomePage() {
   return (
-    <Frame className="flex flex-col gap-y-20 pt-8 lg:pt-10">
+    <Frame className="flex flex-col gap-y-20 pt-8">
       <Welcome />
       <Projects />
       <Work />

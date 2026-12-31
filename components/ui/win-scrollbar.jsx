@@ -16,14 +16,12 @@ const DELAY = 300;
 const REPEAT = 50;
 
 function markDrawnScrollbars() {
-  try {
-    if (
-      (!CSS.supports("selector(::-webkit-scrollbar)") &&
-        matchMedia("(pointer: fine)").matches) ||
-      localStorage.getItem("win98-scrollbars") === "draw"
-    )
-      document.documentElement.classList.add("drawn-scrollbars");
-  } catch {}
+  if (
+    !CSS.supports("selector(::-webkit-scrollbar)") &&
+    matchMedia("(pointer: fine)").matches
+  ) {
+    document.documentElement.classList.add("drawn-scrollbars");
+  }
 }
 
 const SCROLLBAR_SCRIPT = `(${markDrawnScrollbars.toString()})()`;
@@ -54,7 +52,7 @@ function ArrowKey({ ref, icon }) {
   return (
     <div
       ref={ref}
-      className="bg-win shadow-win-raised data-pressed:shadow-win-pressed flex size-[16px] shrink-0 data-pressed:*:translate-px"
+      className="bg-win shadow-win-raised data-pressed:shadow-win-pressed flex size-4 shrink-0 data-pressed:*:translate-px"
     >
       <Sprite name={icon} width="16px" height="16px" />
     </div>

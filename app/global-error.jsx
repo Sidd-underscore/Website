@@ -12,9 +12,9 @@ export default function GlobalError({ error, retry }) {
     <html lang="en" className={fontVariables}>
       <body className="bg-ink text-paper min-h-dvh font-sans">
         <title>Something broke / Sidd</title>
-        <header className="bg-win text-ink shadow-win-raised focus-dotted-ink">
+        <header className="hand-none bg-win text-ink shadow-win-raised focus-dotted-ink">
           <Frame className="pixel flex gap-x-4 py-1">
-            <NextLink href="/" className="hover:text-blue">
+            <NextLink href="/" className="hover:underline">
               SIDD.STUDIO
             </NextLink>
             <span>P500</span>

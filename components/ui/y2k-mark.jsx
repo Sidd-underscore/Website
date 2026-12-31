@@ -27,10 +27,7 @@ export function GlobeMark({ className }) {
     <svg
       viewBox={`0 0 ${w} ${h}`}
       aria-hidden="true"
-      className={cn(
-        "inline-block h-[1em] w-[2em] shrink-0 overflow-visible",
-        className,
-      )}
+      className={cn("shrink-0 overflow-visible", className)}
     >
       <defs>
         <mask

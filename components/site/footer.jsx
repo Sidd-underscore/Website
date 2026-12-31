@@ -5,12 +5,12 @@ import { INFO_PAGES } from "@/data/pages";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-win text-ink shadow-win-raised focus-dotted-ink pt-3 pb-16">
+    <footer className="hand-none bg-win text-ink shadow-win-raised focus-dotted-ink pt-3 pb-16">
       <Frame className="flex flex-col gap-y-5">
         <Grille />
         <div className="flex flex-col gap-y-3">
           <nav aria-label="Elsewhere">
-            <PageRows rows={SOCIALS} wrapDetail casing rowClassName="py-0.5" />
+            <PageRows rows={SOCIALS} casing rowClassName="py-0.5" />
           </nav>
           <nav aria-label="About this site">
             <PageRows

@@ -1,3 +1,7 @@
+"use client";
+
+import { useRef } from "react";
+import { flushSync } from "react-dom";
 import { cn } from "@/lib/utils";
 import { Photo } from "@/components/ui/photo";
 import { PixelIcon } from "@/components/ui/pixel-icon";
@@ -13,6 +17,13 @@ export function YouTubeScreen({
   className,
   ...props
 }) {
+  const frameRef = useRef(null);
+
+  function play() {
+    flushSync(onPlay);
+    frameRef.current.focus();
+  }
+
   return (
     <div
       className={cn("bg-ink relative aspect-video overflow-hidden", className)}
@@ -21,6 +32,7 @@ export function YouTubeScreen({
       {playing ? (
         <iframe
           key={embed}
+          ref={frameRef}
           src={`https://www.youtube-nocookie.com/embed${embed}`}
           title={title}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -38,14 +50,9 @@ export function YouTubeScreen({
             className="absolute inset-0"
           />
           <div className="bg-ink/30 absolute inset-0 flex items-end justify-center p-4">
-            <WinButton
-              onClick={onPlay}
-              className="pixel flex max-w-full items-center px-[1.2ch] py-[0.2em] normal-case"
-            >
-              <span className="flex min-w-0 items-center gap-x-[0.8ch]">
-                <PixelIcon name="play" />
-                <span className="truncate">Play {playLabel}</span>
-              </span>
+            <WinButton onClick={play} className="pixel max-w-full normal-case">
+              <PixelIcon name="play" />
+              <span className="min-w-0">Play {playLabel}</span>
             </WinButton>
           </div>
         </>

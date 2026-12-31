@@ -1,7 +1,6 @@
 import { cn } from "@/lib/utils";
-import { CHECKER, TEXT, field } from "@/lib/colors";
+import { CHECKER, FIELD, TEXT } from "@/lib/colors";
 import { Action } from "@/components/ui/action";
-import { Hand } from "@/components/ui/hand";
 import { PixelIcon } from "@/components/ui/pixel-icon";
 
 export function Frame({ face, className, ...props }) {
@@ -21,81 +20,68 @@ export function Label({ as: Tag = "span", className, ...props }) {
 }
 
 export function Intro({ children }) {
-  return <p className="text-mute text-lg">{children}</p>;
+  return <p className="text-mute text-body-lg">{children}</p>;
 }
 
 function PageKey({ number, color }) {
   return (
-    <span
-      className={cn("pixel inline-block shrink-0 px-[0.6ch]", field(color))}
-    >
+    <span className={cn("pixel inline-block shrink-0 px-1.5", FIELD[color])}>
       <span aria-hidden="true">P{number}</span>
       <span className="sr-only">Page {number}</span>
     </span>
   );
 }
 
-function titleSize(title) {
-  const { length } = String(title);
-  if (length <= 8) return "text-7xl sm:text-9xl";
-  if (length <= 14) return "text-5xl sm:text-7xl md:text-8xl lg:text-9xl";
-  if (length <= 28) return "text-4xl md:text-6xl lg:text-7xl xl:text-8xl";
-  return "text-4xl md:text-5xl lg:text-6xl xl:text-7xl";
-}
+const PAGE_TITLE = "even-capitals min-w-0 font-bold wrap-anywhere uppercase";
 
 const FACES = {
   about: {
-    banner: "bg-blue text-paper p-3 md:p-4 lg:p-6",
-    title:
-      "text-5xl leading-[0.9] font-bold tracking-tight uppercase sm:text-7xl md:text-8xl lg:text-9xl 2xl:text-[10.5rem]",
-    number: "bg-paper text-blue px-[0.3ch]",
+    banner: "bg-blue text-paper",
+    title: "tracking-tight",
+    number: "bg-paper text-blue px-1.5",
   },
   code: {
-    banner: "border-green text-green items-stretch gap-x-0 border-2",
-    title:
-      "font-pixel flex-1 px-[0.25em] py-[0.08em] text-6xl leading-[0.85] font-normal uppercase sm:text-8xl lg:text-[9rem] xl:text-[11rem] 2xl:text-[13rem]",
-    number: "bg-green text-ink flex items-end px-[0.4ch] pb-[0.3em]",
+    banner: "border-green text-green items-stretch border-2 p-0 md:p-0 lg:p-0",
+    title: "font-pixel flex-1 p-3 font-normal md:p-4 lg:p-6",
+    number: "bg-green text-ink flex items-end px-3 pb-3 md:pb-4 lg:pb-6",
     after: (
       <span
         aria-hidden="true"
-        className="motion-safe:animate-blink ml-[0.08em] inline-block h-[0.62em] w-[0.42em] bg-current"
+        className="motion-safe:animate-blink ml-[0.1em] inline-block h-[0.735em] w-[0.5em] bg-current"
       />
     ),
   },
   lights: {
-    banner: "bg-yellow text-ink p-3 md:p-4 lg:p-6",
-    title:
-      "font-poster text-7xl leading-[0.8] font-normal sm:text-8xl md:text-9xl lg:text-[9rem] xl:text-[11rem] 2xl:text-[13rem]",
+    banner: "bg-yellow text-ink",
+    title: "font-poster font-normal normal-case",
   },
   film: {
-    banner: "bg-magenta text-ink p-3 md:p-4 lg:p-6",
-    title:
-      "flex items-center gap-x-[0.15em] text-5xl leading-[0.9] font-bold tracking-[0.16em] uppercase sm:text-7xl md:text-8xl lg:text-9xl 2xl:text-[10.5rem]",
+    banner: "bg-magenta text-ink",
+    title: "flex items-center gap-x-[0.15em] tracking-[0.16em]",
     before: <PixelIcon name="play" size={0.55} />,
   },
 };
 
-function FacedTitle({ face, number, title, id }) {
-  const {
-    banner,
-    title: titleClass,
-    number: numberClass,
-    before,
-    after,
-  } = FACES[face];
+function BannerTitle({ face, number, title }) {
+  const style = FACES[face];
   return (
-    <div className={cn("flex items-end justify-between gap-x-4", banner)}>
-      <h1 id={id} className={cn("min-w-0 wrap-anywhere", titleClass)}>
-        {before}
+    <div
+      className={cn(
+        "flex items-end justify-between gap-x-4 p-3 md:p-4 lg:p-6",
+        style.banner,
+      )}
+    >
+      <h1 className={cn("text-page leading-[0.9]", PAGE_TITLE, style.title)}>
+        {style.before}
         <span className="min-w-0">{title}</span>
-        {after}
+        {style.after}
         <span className="sr-only"> Page {number}</span>
       </h1>
       <span
         aria-hidden="true"
         className={cn(
-          "font-pixel shrink-0 text-2xl leading-none md:text-4xl lg:text-5xl 2xl:text-6xl",
-          numberClass,
+          "even-capitals font-pixel text-section shrink-0 leading-none",
+          style.number,
         )}
       >
         P{number}
@@ -104,30 +90,14 @@ function FacedTitle({ face, number, title, id }) {
   );
 }
 
-export function PageTitle({
-  number,
-  title,
-  color = "paper",
-  face,
-  id,
-  className,
-  children,
-}) {
-  if (face) {
-    return (
-      <header className={cn("flex flex-col gap-y-5", className)}>
-        <FacedTitle face={face} number={number} title={title} id={id} />
-        {children}
-      </header>
-    );
-  }
+function PlainTitle({ id, number, title, color, subpage }) {
   return (
-    <header className={cn("flex flex-col gap-y-4", className)}>
+    <>
       <h1
         id={id}
         className={cn(
-          "min-w-0 leading-[0.92] font-bold uppercase",
-          titleSize(title),
+          subpage ? "text-subpage leading-none" : "text-page leading-[0.9]",
+          PAGE_TITLE,
         )}
       >
         {title}
@@ -142,23 +112,50 @@ export function PageTitle({
         />
         <PageKey number={number} color={color} />
       </div>
+    </>
+  );
+}
+
+export function PageTitle({
+  id,
+  number,
+  title,
+  color = "paper",
+  face,
+  subpage = false,
+  className,
+  children,
+}) {
+  return (
+    <header className={cn("flex flex-col gap-y-5", className)}>
+      {face ? (
+        <BannerTitle face={face} number={number} title={title} />
+      ) : (
+        <PlainTitle
+          id={id}
+          number={number}
+          title={title}
+          color={color}
+          subpage={subpage}
+        />
+      )}
       {children}
     </header>
   );
 }
 
 export const SECTION_TITLE =
-  "min-w-0 text-2xl leading-[1.05] font-bold uppercase sm:text-3xl lg:text-4xl";
+  "even-capitals text-section min-w-0 leading-[1.05] font-bold uppercase";
 
 export function SectionTitle({ id, title }) {
   return (
     <h2
       id={id}
-      className={cn(SECTION_TITLE, "flex items-baseline gap-x-[0.35em] pb-2")}
+      className={cn(SECTION_TITLE, "flex items-baseline gap-x-3 pb-2")}
     >
       <span
         aria-hidden="true"
-        className="bg-paper inline-block size-[0.5em] shrink-0"
+        className="bg-paper size-3 shrink-0 sm:size-4 lg:size-4.5"
       />
       <span className="min-w-0">{title}</span>
     </h2>
@@ -172,25 +169,35 @@ function PageRow({
   detail,
   color = "paper",
   className,
-  wrapDetail = false,
   casing = false,
 }) {
-  const quiet = casing ? "text-ink" : "text-mute";
-  const wrapped = Boolean(detail) && wrapDetail;
-  const line = (
-    <>
+  return (
+    <Action
+      href={href}
+      newTab={href.startsWith("http")}
+      className={cn(
+        "group pixel flex items-baseline gap-x-2 px-1 before:mr-0",
+        detail && "flex-wrap sm:flex-nowrap",
+        casing
+          ? "text-ink hover:bg-win-light focus-visible:bg-win-light"
+          : `${TEXT[color]} hover:bg-paper/8 focus-visible:bg-paper/8`,
+        className,
+      )}
+    >
       <span
         className={cn(
-          "min-w-0 shrink truncate decoration-1 underline-offset-[0.2em] group-hover:underline",
-          casing && `px-[0.4ch] ${field(color)}`,
+          "min-w-0 uppercase decoration-1 underline-offset-4 group-hover:underline",
+          casing && `px-1 ${FIELD[color]}`,
         )}
       >
-        <Hand />
         {label}
       </span>
       {detail ? (
         <span
-          className={cn("hidden min-w-0 shrink-2 truncate sm:inline", quiet)}
+          className={cn(
+            "order-last min-w-0 basis-full sm:order-none sm:basis-auto",
+            casing ? "text-ink" : "text-mute",
+          )}
         >
           {detail}
         </span>
@@ -198,42 +205,17 @@ function PageRow({
       <span
         aria-hidden="true"
         className={cn(
-          "h-[4px] min-w-[1ch] flex-1 bg-[linear-gradient(to_left,currentColor_2px,transparent_0)] bg-size-[9px_4px] bg-right",
+          "h-[4px] min-w-2 flex-1 bg-[linear-gradient(to_left,currentColor_2px,transparent_0)] bg-size-[9px_4px] bg-right",
           casing
             ? "text-win-shade group-hover:text-ink"
             : "text-edge group-hover:text-mute",
         )}
       />
-      <span className={cn("shrink-0", casing ? "text-ink" : "text-paper")}>
+      <span
+        className={cn("shrink-0 uppercase", casing ? "text-ink" : "text-paper")}
+      >
         {number}
       </span>
-    </>
-  );
-
-  return (
-    <Action
-      href={href}
-      newTab={href.startsWith("http")}
-      className={cn(
-        "group pixel px-[0.5ch]",
-        casing
-          ? "hover:bg-win-light focus-visible:bg-win-light"
-          : "hover:bg-paper/8 focus-visible:bg-paper/8",
-        wrapped ? "block" : "flex items-baseline gap-[1ch]",
-        casing ? "text-ink" : TEXT[color],
-        className,
-      )}
-    >
-      {wrapped ? (
-        <>
-          <span className="flex items-baseline gap-[1ch]">{line}</span>
-          <span className={cn("block truncate sm:hidden", quiet)}>
-            {detail}
-          </span>
-        </>
-      ) : (
-        line
-      )}
     </Action>
   );
 }
@@ -253,7 +235,7 @@ export function PageRows({ rows, className, rowClassName, ...props }) {
 export function pageRow(page) {
   return {
     href: page.path,
-    label: page.title.toUpperCase(),
+    label: page.title,
     number: page.number,
     color: page.color,
   };

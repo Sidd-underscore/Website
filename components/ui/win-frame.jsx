@@ -7,7 +7,7 @@ export const WIN_PANEL =
 
 export function TitleBox({ onClick, className, children }) {
   const shape =
-    "flex h-[1.05rem] w-[1.2rem] items-center justify-center text-[0.85em] leading-none last:ml-0.5";
+    "flex h-4.5 w-5 items-center justify-center text-caption leading-none last:ml-0.5";
   if (!onClick) {
     return (
       <span
@@ -22,7 +22,7 @@ export function TitleBox({ onClick, className, children }) {
     <button
       type="button"
       onClick={onClick}
-      className={cn(WIN_BUTTON, shape, className)}
+      className={cn(WIN_BUTTON, "focus-inset-2", shape, className)}
     >
       {children}
     </button>
@@ -46,7 +46,7 @@ export function TitleBar({
   return (
     <div
       className={cn(
-        "pixel bg-blue text-paper flex items-center gap-x-[0.6ch] py-0.5 pr-0.5 pl-[0.5ch]",
+        "pixel bg-blue text-paper flex items-center gap-x-1.5 py-0.5 pr-0.5 pl-1",
         className,
       )}
     >
@@ -69,7 +69,7 @@ function StatusBar({ cells }) {
           as="span"
           key={index}
           className={cn(
-            "min-w-0 truncate px-[0.8ch]",
+            "min-w-0 truncate px-1.5",
             index === 0 ? "flex-1" : "max-w-max",
           )}
         >
@@ -80,17 +80,9 @@ function StatusBar({ cells }) {
   );
 }
 
-export function WinFrame({
-  title,
-  icon,
-  status,
-  toolbar,
-  footer,
-  children,
-  as: Tag = "figure",
-}) {
+export function WinFrame({ title, icon, status, toolbar, footer, children }) {
   return (
-    <Tag className={cn("block min-w-0 p-1", WIN_PANEL)}>
+    <div className={cn("min-w-0 p-1", WIN_PANEL)}>
       <TitleBar icon={icon}>
         <span className="min-w-0 flex-1 truncate uppercase">{title}</span>
       </TitleBar>
@@ -100,6 +92,6 @@ export function WinFrame({
       </WinWell>
       {footer}
       {status ? <StatusBar cells={status} /> : null}
-    </Tag>
+    </div>
   );
 }

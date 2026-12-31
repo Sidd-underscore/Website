@@ -17,17 +17,17 @@ import { PixelIcon } from "@/components/ui/pixel-icon";
 import { RemoteDock } from "@/components/site/remote-dock";
 
 const BADGE =
-  "relative flex h-[32px] w-full items-center gap-x-[4px] overflow-hidden whitespace-nowrap hover:outline-2 aria-[current=page]:outline-2 aria-[current=page]:outline-offset-2 hover:outline-offset-2 aria-[current=page]:outline-ink hover:outline-ink hover:outline-dashed";
+  "outline-ink relative flex h-7 w-full items-center gap-x-1 overflow-hidden whitespace-nowrap outline-offset-2 hover:outline-2 hover:outline-dashed focus-visible:outline-4 focus-visible:outline-dotted aria-[current=page]:outline-2";
 
 const BADGES = {
   blue: {
-    className: "justify-center bg-blue px-[4px] text-paper",
+    className: "justify-center bg-blue px-1 text-paper",
     face: (key) => (
       <>
         <span className="text-title font-bold tracking-tight uppercase">
           {key.label}
-        </span>
-        <span className="pixel bg-paper text-blue hidden px-[0.2ch] leading-none md:inline">
+        </span>{" "}
+        <span className="pixel bg-paper text-blue hidden px-0.5 leading-none md:inline">
           P{key.number}
         </span>
       </>
@@ -37,33 +37,33 @@ const BADGES = {
     className: "border border-green bg-ink text-green",
     face: (key) => (
       <>
-        <span className="pixel flex-1 px-[0.4ch] text-center">
-          {key.label.toUpperCase()}
-        </span>
-        <span className="pixel bg-green text-ink hidden h-full items-center px-[0.4ch] md:flex">
+        <span className="pixel flex-1 px-1 text-center uppercase">
+          {key.label}
+        </span>{" "}
+        <span className="pixel bg-green text-ink hidden h-full items-center px-1 md:flex">
           P{key.number}
         </span>
       </>
     ),
   },
   yellow: {
-    className: "justify-center bg-yellow px-[4px] text-ink",
+    className: "justify-center bg-yellow px-1 text-ink",
     face: (key) => (
       <>
-        <span className="font-poster text-title leading-none">{key.label}</span>
-        <span className="pixel text-yellow bg-ink hidden px-[0.2ch] leading-none md:inline">
+        <span className="font-poster text-title leading-none">{key.label}</span>{" "}
+        <span className="pixel text-yellow bg-ink hidden px-0.5 leading-none md:inline">
           P{key.number}
         </span>
       </>
     ),
   },
   magenta: {
-    className: "justify-center bg-magenta px-[4px] text-ink",
+    className: "justify-center bg-magenta px-1 text-ink",
     face: (key) => (
       <>
         <PixelIcon name="play" size={0.6} />
-        <span className="text-title font-bold uppercase">{key.label}</span>
-        <span className="pixel text-magenta bg-ink hidden px-[0.2ch] leading-none md:inline">
+        <span className="text-title font-bold uppercase">{key.label}</span>{" "}
+        <span className="pixel text-magenta bg-ink hidden px-0.5 leading-none md:inline">
           P{key.number}
         </span>
       </>
@@ -227,24 +227,24 @@ export function SiteShell({ directory, badgePages, children }) {
     <>
       <a
         href="#main"
-        className="pixel bg-yellow text-ink sr-only px-[1ch] focus:not-sr-only focus:fixed focus:top-0 focus:left-0 focus:z-50"
+        className="hand-none pixel bg-blue text-paper sr-only px-2 focus:not-sr-only focus:fixed focus:top-0 focus:left-0 focus:z-50"
       >
         Skip to content
       </a>
 
-      <header className="bg-win text-ink shadow-win-raised focus-dotted-ink sticky top-0 z-40">
+      <header className="hand-none bg-win text-ink shadow-win-raised focus-dotted-ink tall:sticky relative top-0 z-40">
         <Frame className="pixel flex flex-wrap items-center gap-x-4 gap-y-2 py-2 whitespace-nowrap">
           <NextLink
             href="/"
-            aria-label="sidd.studio"
-            className="group w-44 shrink-0 md:w-56"
+            className="group flex h-8 w-44 shrink-0 items-center md:w-56"
           >
+            <span className="sr-only">sidd.studio</span>
             <svg
               aria-hidden="true"
               viewBox="0 0 262 18"
               className="h-auto w-full font-sans text-[20px] font-bold tracking-tighter italic"
             >
-              {["fill-paper", "fill-ink group-hover:fill-blue"].map(
+              {["fill-paper", "fill-ink md:group-hover:fill-blue"].map(
                 (fill, layer) => (
                   <text
                     key={fill}
@@ -278,7 +278,6 @@ export function SiteShell({ directory, badgePages, children }) {
                       aria-current={
                         current?.number === key.number ? "page" : undefined
                       }
-                      aria-label={`${key.label} ${key.number}`}
                       className={cn(BADGE, badge.className)}
                     >
                       {badge.face(key)}

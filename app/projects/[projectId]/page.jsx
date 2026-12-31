@@ -41,6 +41,7 @@ export default async function ProjectPage(props) {
   return (
     <Frame className="flex flex-col gap-y-12 pt-8">
       <PageTitle
+        subpage
         number={pageNumber(projectPath(project))}
         title={project.name}
         color="green"
@@ -48,7 +49,7 @@ export default async function ProjectPage(props) {
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)]">
         <div className="flex min-w-0 flex-col gap-y-6">
-          <p className="text-title leading-snug font-medium">
+          <p className="text-lede leading-snug font-medium">
             {project.description}
           </p>
           <Facts>
@@ -71,8 +72,8 @@ export default async function ProjectPage(props) {
           <ProjectPicture
             image={project.featuredImage.src}
             imageName={project.featuredImageName}
+            imageAlt={project.featuredImageAlt}
             screen={isScreenshot(project)}
-            name={project.name}
             sizes="(min-width: 64rem) 45vw, 100vw"
             eager
           />

@@ -15,19 +15,19 @@ export const metadata = {
 const LINKS = [
   {
     href: CHICAGO.url,
-    label: "WATCH CHICAGO ON FILMS.SIDD.STUDIO",
-    number: "OPEN",
+    label: "Watch Chicago on films.sidd.studio",
+    number: "Open",
     color: "magenta",
   },
   {
     href: CHICAGO.download.url,
-    label: "DOWNLOAD THE MOVIE FOR FREE",
-    number: "OPEN",
+    label: "Download the movie for free",
+    number: "Open",
   },
   {
     href: HOLE_IN_THE_SOCK_URL,
-    label: "HOLE IN THE SOCK FILMS",
-    number: "OPEN",
+    label: "Hole in the Sock Films",
+    number: "Open",
   },
 ];
 
@@ -53,11 +53,11 @@ export default function FilmPage() {
         <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           <ChicagoPlayer />
           <div className="flex min-w-0 flex-col gap-y-4">
-            <p className="text-lede leading-snug font-medium">
+            <h3 className="text-title leading-tight font-bold">
               {CHICAGO.heading}
-            </p>
+            </h3>
             <p className="text-mute">{CHICAGO.description}</p>
-            <PageRows rows={LINKS} rowClassName="-mx-[0.5ch]" />
+            <PageRows rows={LINKS} rowClassName="-mx-1" />
           </div>
         </div>
       </Section>

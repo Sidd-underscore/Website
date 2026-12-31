@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import { FIXED_PAGES } from "@/data/pages";
 import { FilterBar, NothingFound, useFilter } from "@/components/site/filters";
 import { Section } from "@/components/site/section";
@@ -18,10 +19,17 @@ export function Listing({
   children,
   ...props
 }) {
-  const clear = () => filters.forEach((filter) => filter.onChange([]));
+  const filterBarRef = useRef(null);
+
+  function clear() {
+    filters.forEach((filter) => filter.onChange([]));
+    filterBarRef.current.querySelector("button").focus();
+  }
+
   const list = (
     <>
       <FilterBar
+        ref={filterBarRef}
         shown={shown}
         total={total}
         noun={noun}

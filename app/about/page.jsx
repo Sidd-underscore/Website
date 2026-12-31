@@ -1,5 +1,5 @@
 import { Explorer } from "@/components/about/explorer";
-import { Listings } from "@/components/about/listings";
+import { Timeline } from "@/components/about/timeline";
 import { SayHi } from "@/components/site/say-hi";
 import { Section } from "@/components/site/section";
 import { Frame, PageTitle } from "@/components/site/text";
@@ -20,24 +20,25 @@ const folders = ABOUT_COLUMNS.map(({ id, name, color, page, files }) => ({
   items: files.map(summarizeEntry),
 }));
 
-const timeline = TIMELINE.map(({ when, type, title, to }) => {
+const timeline = TIMELINE.map(({ to, ...entry }) => {
   const { href, number } = resolveLink(to);
-  return { when, type, title, href, page: number };
+  return { ...entry, href, page: number };
 });
 
 export default function AboutPage() {
   return (
     <Frame face="about" className="flex flex-col gap-y-20 pt-8">
-      <section aria-labelledby="101">
-        <PageTitle id="101" number={101} title="About" face="about" />
-      </section>
+      <PageTitle number={101} title="About" face="about" />
 
-      <section className="flex flex-col">
+      <section aria-labelledby="explorer-heading">
+        <h2 id="explorer-heading" className="sr-only">
+          Projects, roles and awards
+        </h2>
         <Explorer folders={folders} />
       </section>
 
       <Section id="timeline-heading" title="Timeline" meta="2019 - NOW">
-        <Listings items={timeline} />
+        <Timeline entries={timeline} />
       </Section>
 
       <SayHi />

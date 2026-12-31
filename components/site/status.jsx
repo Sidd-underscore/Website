@@ -3,7 +3,13 @@ import { MosaicText } from "@/components/site/mosaic";
 import { Searching } from "@/components/site/searching";
 import { TEXT } from "@/lib/colors";
 import { cn } from "@/lib/utils";
-import { Frame, PageRows, PageTitle, pageRow } from "@/components/site/text";
+import {
+  Frame,
+  PageRows,
+  PageTitle,
+  SectionTitle,
+  pageRow,
+} from "@/components/site/text";
 import { Button } from "@/components/ui/button";
 
 export function StatusScreen({
@@ -16,8 +22,8 @@ export function StatusScreen({
   children,
 }) {
   return (
-    <Frame className="flex flex-col gap-y-10 pt-8">
-      <PageTitle number={number} title={title} color={color} />
+    <Frame className="flex flex-col gap-y-12 pt-8">
+      <PageTitle subpage number={number} title={title} color={color} />
       <div className="grid gap-x-12 gap-y-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <div className="flex min-w-0 flex-col gap-y-6">
           <div className="w-full max-w-160">
@@ -27,10 +33,8 @@ export function StatusScreen({
           </div>
           {children}
         </div>
-        <nav aria-label={directoryTitle} className="min-w-0">
-          <h2 className="pixel border-line text-mute border-b pb-1">
-            {directoryTitle.toUpperCase()}
-          </h2>
+        <nav aria-labelledby="directory-heading" className="min-w-0">
+          <SectionTitle id="directory-heading" title={directoryTitle} />
           <PageRows rows={directoryPages.map(pageRow)} className="pt-2" />
         </nav>
       </div>
@@ -40,7 +44,7 @@ export function StatusScreen({
 
 export function NotFoundScreen(props) {
   return (
-    <StatusScreen number={404} color="yellow" {...props}>
+    <StatusScreen number={404} color="blue" {...props}>
       <Searching />
     </StatusScreen>
   );
@@ -73,8 +77,8 @@ export function TestCard({ caption = "SIDD.STUDIO" }) {
           <span key={bar} className={index % 2 ? "bg-ink" : bar} />
         ))}
       </div>
-      <div className="bg-ink checker-blue flex h-16 items-center justify-center bg-size-[0.6rem_0.6rem]">
-        <span className="pixel border-paper bg-ink text-paper border-2 px-[2ch]">
+      <div className="bg-ink checker-blue flex h-16 items-center justify-center bg-size-[10px_10px]">
+        <span className="pixel border-paper bg-ink text-paper border-2 px-4">
           {caption}
         </span>
       </div>
@@ -85,7 +89,7 @@ export function TestCard({ caption = "SIDD.STUDIO" }) {
 export function ErrorMessage({ code, onRetry, children }) {
   return (
     <>
-      <p className="text-body-lg max-w-[52ch] leading-snug">{children}</p>
+      <p className="text-body-lg max-w-lg leading-snug">{children}</p>
       {code ? (
         <p className="pixel text-mute">
           ERROR CODE <span className="text-paper">{code}</span>
@@ -115,10 +119,10 @@ const SCRAMBLE = [
 
 // Four kinds of row, so neighbours drift and flicker at different speeds.
 const NOISE = [
-  { blur: "blur-[0.3px]", duration: "18s, 5s" },
-  { blur: "blur-[0.7px]", duration: "25s, 7s" },
-  { blur: "", duration: "15s, 4s" },
-  { blur: "blur-[1px]", duration: "32s, 9s" },
+  { blur: "blur-[0.3px]", duration: "4s, 1.8s" },
+  { blur: "blur-[0.7px]", duration: "4.4s, 2.1s" },
+  { blur: "", duration: "3.6s, 1.5s" },
+  { blur: "blur-[1px]", duration: "4.6s, 2.2s" },
 ];
 
 const SCRAMBLE_COLUMNS = 48;
@@ -145,7 +149,6 @@ export function Scrambled({ rows = 8 }) {
           )}
           style={{
             animationDuration: NOISE[row % NOISE.length].duration,
-            animationDelay: `${row * -0.7}s`,
             animationDirection: row % 2 ? "reverse" : "normal",
             opacity: 0.2 + ((row * 7) % 5) * 0.12,
           }}

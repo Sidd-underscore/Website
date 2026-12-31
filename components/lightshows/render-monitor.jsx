@@ -10,6 +10,7 @@ import {
 import { Section, Toolbar } from "@/components/site/section";
 import { KEY_LIFT } from "@/components/ui/button";
 import { Photo } from "@/components/ui/photo";
+import { PixelIcon } from "@/components/ui/pixel-icon";
 import { cn } from "@/lib/utils";
 
 const RENDER_TIME = 6000;
@@ -21,6 +22,7 @@ export function RenderMonitor({ rigs }) {
   const count = snapshots.length;
   const flip = useAutoFlip(count, rootRef);
   const current = snapshots[flip.index];
+  const currentName = current.name.toLowerCase();
 
   function pickRig(id) {
     setRigId(id);
@@ -57,6 +59,8 @@ export function RenderMonitor({ rigs }) {
         <div className="ml-auto">
           <FlipControls
             label="render"
+            description={currentName}
+            running={flip.running}
             index={flip.index}
             count={count}
             holding={flip.holding}
@@ -75,7 +79,7 @@ export function RenderMonitor({ rigs }) {
 
         <Photo
           src={current.src}
-          alt={`${current.plot ? "Rig plot" : "Lightshow render"}: ${current.name.toLowerCase()}`}
+          alt={`${current.plot ? "Rig plot" : "Lightshow render"}: ${currentName}`}
           ratio="16 / 9"
           fit={current.plot ? "contain" : "cover"}
           sizes="(min-width: 64rem) 62vw, 100vw"
@@ -109,6 +113,11 @@ export function RenderMonitor({ rigs }) {
                     fit={snapshot.plot ? "contain" : "cover"}
                     sizes="(min-width: 640px) 9vw, 24vw"
                   />
+                  {active ? (
+                    <span className="bg-yellow text-ink absolute top-0 left-0 flex size-6 items-center justify-center">
+                      <PixelIcon name="check" />
+                    </span>
+                  ) : null}
                   {snapshot.plot ? (
                     <span className="bg-ink/80 font-pixel text-caption text-cyan absolute inset-x-0 bottom-0 text-center leading-tight">
                       PLOT

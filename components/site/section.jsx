@@ -19,11 +19,14 @@ function CodeHead({ id, title, meta }) {
     <div className="-mx-1 flex justify-between gap-x-4 md:-mx-2">
       <h2
         id={id}
-        className="font-pixel bg-ink text-green min-w-0 -translate-y-1/2 px-[0.4ch] text-2xl leading-none uppercase sm:text-4xl lg:text-5xl"
+        className={cn(
+          SECTION_TITLE,
+          "font-pixel bg-ink text-green -translate-y-1/2 px-1 leading-none font-normal",
+        )}
       >
         {title}
       </h2>
-      <Meta className="bg-ink h-fit -translate-y-1/2 px-[0.6ch]">{meta}</Meta>
+      <Meta className="bg-ink h-fit -translate-y-1/2 px-1.5">{meta}</Meta>
     </div>
   );
 }
@@ -35,7 +38,10 @@ function LightsHead({ id, title, meta }) {
       <div className="flex items-end gap-x-3 pb-3">
         <h2
           id={id}
-          className="font-poster text-yellow min-w-0 flex-1 pt-3 text-4xl leading-[0.9] sm:text-5xl lg:text-6xl"
+          className={cn(
+            SECTION_TITLE,
+            "font-poster text-yellow flex-1 pt-3 font-normal normal-case",
+          )}
         >
           {title}
         </h2>
@@ -84,10 +90,10 @@ function SiteHead({ id, title, meta, page }) {
       {page ? (
         <NextLink
           href={page.path}
-          aria-label={`${page.title}, page ${page.number}`}
-          className="pixel bg-paper text-ink hover:bg-yellow shrink-0 px-[0.6ch]"
+          className="pixel bg-paper text-ink hover:bg-fill-hover hover:text-fill-hover-text hand-none shrink-0 px-1.5"
         >
           P{page.number}
+          <span className="sr-only">, {page.title}</span>
         </NextLink>
       ) : null}
     </div>
@@ -127,9 +133,12 @@ export function Section({
   );
 }
 
-export function Toolbar({ children }) {
+export function Toolbar({ ref, children }) {
   return (
-    <div className="border-edge flex flex-wrap items-center gap-2 border-b-2 border-dotted pb-3">
+    <div
+      ref={ref}
+      className="border-edge flex flex-wrap items-center gap-2 border-b-2 border-dotted pb-3"
+    >
       {children}
     </div>
   );

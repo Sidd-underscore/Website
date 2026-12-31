@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { Sprite } from "@/components/ui/sprite";
 import { WinButton } from "@/components/ui/win-button";
 import { SPRITE } from "@/lib/sprite";
@@ -22,12 +22,14 @@ const LAYERS = [
     // The origin is the middle of the eyes, so a blink closes in place.
     name: "helper-eyes",
     style: FACE_OFFSET,
-    motion: "origin-[51%_24%] motion-safe:animate-helper-eyes",
+    motion:
+      "motion-safe:animate-helper-eyes origin-[51%_24%] group-hover:[animation-iteration-count:infinite] group-focus-visible:[animation-iteration-count:infinite]",
   },
   {
     name: "helper-brows",
     style: FACE_OFFSET,
-    motion: "motion-safe:animate-helper-brows",
+    motion:
+      "motion-safe:animate-helper-brows group-hover:[animation-iteration-count:infinite] group-focus-visible:[animation-iteration-count:infinite]",
   },
 ];
 
@@ -49,7 +51,7 @@ function HelperFigure() {
     <span
       aria-hidden="true"
       className={cn(
-        "motion-safe:animate-helper-bob relative inline-block shrink-0",
+        "motion-safe:animate-helper-bob relative inline-block shrink-0 group-hover:[animation-iteration-count:infinite] group-focus-visible:[animation-iteration-count:infinite]",
         INK_EDGE,
       )}
       style={{ width, height }}
@@ -71,6 +73,13 @@ function HelperFigure() {
 export function Helper({ className }) {
   const [open, setOpen] = useState(true);
   const balloonId = useId();
+  const figureRef = useRef(null);
+
+  function close() {
+    setOpen(false);
+    figureRef.current.focus();
+  }
+
   return (
     <div className={cn("flex items-end gap-x-3", className)}>
       {open ? (
@@ -82,9 +91,9 @@ export function Helper({ className }) {
         >
           <button
             type="button"
-            onClick={() => setOpen(false)}
+            onClick={close}
             aria-label="Close the message"
-            className="font-pixel text-body-lg hover:bg-ink hover:text-win-tip absolute top-1 right-1 flex size-5 cursor-pointer items-center justify-center leading-none"
+            className="font-pixel text-body-lg focus-inset-2 hover:bg-ink hover:text-win-tip absolute top-0.5 right-0.5 flex size-6 cursor-pointer items-center justify-center leading-none"
           >
             {"×"}
           </button>
@@ -94,9 +103,9 @@ export function Helper({ className }) {
               <WinButton
                 key={link.href}
                 href={link.href}
-                className="pixel px-[1ch] py-px uppercase"
+                className="pixel uppercase"
               >
-                <span className="block">{link.label}</span>
+                {link.label}
               </WinButton>
             ))}
           </div>
@@ -112,16 +121,13 @@ export function Helper({ className }) {
         </div>
       ) : null}
       <button
+        ref={figureRef}
         type="button"
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-controls={open ? balloonId : undefined}
-        aria-label={
-          open
-            ? "Sidd's helper (hide the message)"
-            : "Sidd's helper (show the message)"
-        }
-        className="shrink-0 cursor-pointer"
+        aria-label="Message from Sidd's helper"
+        className="group shrink-0 cursor-pointer"
       >
         <HelperFigure />
       </button>

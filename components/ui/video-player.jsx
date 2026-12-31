@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { cn, twoDigits } from "@/lib/utils";
 import { useReducedMotion } from "@/components/site/state";
 import { PixelIcon } from "@/components/ui/pixel-icon";
@@ -15,12 +16,10 @@ function PlayKey({ item, pressed, onPlay }) {
     <WinButton
       aria-pressed={pressed}
       onClick={onPlay}
-      className="flex min-w-[10ch] flex-1 items-center justify-center px-[1.2ch] py-[0.2em]"
+      className="min-w-24 flex-1"
     >
-      <span className="flex items-center gap-x-[0.8ch]">
-        <PixelIcon name="play" />
-        {item.title}
-      </span>
+      <PixelIcon name="play" />
+      {item.title}
     </WinButton>
   );
 }
@@ -38,7 +37,7 @@ function PlayList({
     <WinWell
       as="ol"
       aria-labelledby={labelledBy}
-      className={cn("bg-paper gap-x-[2ch] p-1", columns && "sm:columns-2")}
+      className={cn("bg-paper gap-x-4 p-1", columns && "sm:columns-2")}
     >
       {items.map((item, offset) => {
         const at = start + offset;
@@ -49,9 +48,8 @@ function PlayList({
               type="button"
               aria-current={active ? "true" : undefined}
               onClick={() => onPlay(at)}
-              title={item.title}
               className={cn(
-                "group hover:bg-blue hover:text-paper focus-visible:bg-blue focus-visible:text-paper flex w-full cursor-pointer gap-x-[1ch] px-[0.5ch] text-left",
+                "group focus-dotted-paper focus-inset-2 hover:bg-blue hover:text-paper focus-visible:bg-blue focus-visible:text-paper flex w-full cursor-pointer gap-x-2 px-1 text-left",
                 active ? "bg-blue text-paper" : "text-ink",
               )}
             >
@@ -63,7 +61,7 @@ function PlayList({
               >
                 {twoDigits(offset + 1)}
               </span>
-              <span className="min-w-0 truncate">{item.title}</span>
+              <span className="min-w-0">{item.title}</span>
             </button>
           </li>
         );
@@ -97,9 +95,13 @@ export function VideoPlayer({ name, label, poster, groups }) {
   }
   const step = (by) => play((index + by + videos.length) % videos.length);
 
+  function stop() {
+    flushSync(() => setPlaying(false));
+    screenRef.current.querySelector("button").focus();
+  }
+
   return (
     <WinFrame
-      as="div"
       icon="play"
       title={`${name} - Media Player`}
       footer={
@@ -136,11 +138,11 @@ export function VideoPlayer({ name, label, poster, groups }) {
                 <fieldset
                   key={legendId}
                   className={cn(
-                    "border-win-shade shadow-win-etched border px-[0.6em] pt-[0.35em] pb-[0.6em]",
+                    "border-win-shade shadow-win-etched border px-3 pt-2 pb-3",
                     span,
                   )}
                 >
-                  <legend id={legendId} className="bg-paper px-[0.8ch]">
+                  <legend id={legendId} className="bg-paper px-2">
                     {group.label}
                   </legend>
                   {body}
@@ -155,23 +157,17 @@ export function VideoPlayer({ name, label, poster, groups }) {
 
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <div className="flex items-center gap-1">
-              <WinButton
-                onClick={() => step(-1)}
-                className="flex items-center px-[0.8ch] py-[0.1em]"
-              >
+              <WinButton onClick={() => step(-1)}>
                 <PixelIcon name="prev" label="Previous video" />
               </WinButton>
-              <span className="min-w-[5ch] text-center">
+              <span className="min-w-12 text-center">
                 {twoDigits(index + 1)}/{twoDigits(videos.length)}
               </span>
-              <WinButton
-                onClick={() => step(1)}
-                className="flex items-center px-[0.8ch] py-[0.1em]"
-              >
+              <WinButton onClick={() => step(1)}>
                 <PixelIcon name="next" label="Next video" />
               </WinButton>
             </div>
-            <p aria-live="polite" className="min-w-0 flex-1 truncate">
+            <p aria-live="polite" className="min-w-0 flex-1">
               {playing ? (
                 <>
                   Playing: <span className="font-bold">{video.title}</span>
@@ -179,14 +175,9 @@ export function VideoPlayer({ name, label, poster, groups }) {
               ) : null}
             </p>
             {playing ? (
-              <WinButton
-                onClick={() => setPlaying(false)}
-                className="flex items-center px-[1.2ch] py-[0.1em]"
-              >
-                <span className="flex items-center gap-x-[0.8ch]">
-                  <PixelIcon name="stop" />
-                  Stop
-                </span>
+              <WinButton onClick={stop}>
+                <PixelIcon name="stop" />
+                Stop
               </WinButton>
             ) : null}
           </div>

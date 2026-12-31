@@ -37,7 +37,7 @@ function TailwindIndicator() {
   if (process.env.NODE_ENV === "production") return null;
 
   return (
-    <div className="pixel bg-blue text-paper fixed bottom-12 left-1 z-50 px-[0.5ch]">
+    <div className="pixel bg-blue text-paper fixed bottom-12 left-1 z-50 px-1">
       <div className="block sm:hidden">xs</div>
       <div className="hidden sm:block md:hidden">sm</div>
       <div className="hidden md:block lg:hidden">md</div>

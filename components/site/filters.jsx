@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { flushSync } from "react-dom";
 import { cn } from "@/lib/utils";
-import { BORDER, field } from "@/lib/colors";
+import { BORDER, FIELD } from "@/lib/colors";
 import { Toolbar } from "@/components/site/section";
 import { Label } from "@/components/site/text";
 import { KEY_LIFT, TextButton } from "@/components/ui/button";
@@ -10,7 +11,7 @@ import { PixelIcon } from "@/components/ui/pixel-icon";
 import { DropMenu, MenuItem, MenuSeparator } from "@/components/ui/drop-menu";
 
 const CHIP =
-  "font-pixel flex cursor-pointer items-center gap-x-[0.6ch] border-2 px-[0.8ch] leading-[1.3] uppercase";
+  "font-pixel text-caption flex cursor-pointer items-center gap-x-1.5 border-2 px-2 leading-[1.3] uppercase";
 
 function toggleIn(list, value) {
   return list.includes(value)
@@ -28,7 +29,7 @@ export function FilterKey({ pressed, color, onClick, children }) {
         CHIP,
         KEY_LIFT,
         pressed
-          ? `${BORDER[color]} ${field(color)}`
+          ? `${BORDER[color]} ${FIELD[color]}`
           : "border-edge bg-ink text-paper hover:border-accent",
       )}
     >
@@ -103,17 +104,24 @@ function FilterMenu({ label, counts, selected, onChange }) {
   );
 }
 
-export function FilterBar({ filters, shown, total, noun, onClear }) {
+export function FilterBar({ ref, filters, shown, total, noun, onClear }) {
   const tags = filters.flatMap((filter) =>
     filter.selected.map((value) => ({
       key: filter.label + value,
-      text: value,
-      label: `Remove filter: ${value}`,
+      value,
       remove: () => filter.onChange(toggleIn(filter.selected, value)),
     })),
   );
+
+  function removeTag(index) {
+    flushSync(tags[index].remove);
+    const remaining = ref.current.querySelectorAll("[data-filter-tag]");
+    const nextTag = remaining[Math.min(index, remaining.length - 1)];
+    (nextTag ?? ref.current.querySelector("button")).focus();
+  }
+
   return (
-    <Toolbar>
+    <Toolbar ref={ref}>
       <Label className="mr-1">Filter</Label>
       {filters.map((filter) => (
         <FilterMenu key={filter.label} {...filter} />
@@ -121,33 +129,37 @@ export function FilterBar({ filters, shown, total, noun, onClear }) {
       {tags.length > 0 ? (
         <span aria-hidden="true" className="bg-edge mx-1 h-5 w-px" />
       ) : null}
-      {tags.map((tag) => (
+      {tags.map((tag, index) => (
         <button
           key={tag.key}
           type="button"
-          onClick={tag.remove}
-          aria-label={tag.label}
+          data-filter-tag
+          onClick={() => removeTag(index)}
+          aria-label={`Remove filter: ${tag.value}`}
           className={cn(
             CHIP,
             KEY_LIFT,
-            "border-accent bg-accent text-ink hover:border-accent-hover hover:bg-accent-hover px-[0.6ch]",
+            "border-accent bg-accent text-ink hover:border-fill-hover hover:bg-fill-hover hover:text-fill-hover-text px-1.5",
           )}
         >
-          {tag.text}
+          {tag.value}
           <span aria-hidden="true">{"\u00d7"}</span>
         </button>
       ))}
       {tags.length > 1 ? (
-        <TextButton onClick={onClear} className="text-sm">
+        <TextButton onClick={onClear} className="px-1 py-0.5 text-sm">
           Clear all
         </TextButton>
       ) : null}
 
-      {tags.length > 0 ? (
-        <p aria-live="polite" className="text-mute ml-auto pl-2 text-sm">
-          Currently showing {shown} of {total} {noun}
-        </p>
-      ) : null}
+      <p
+        aria-live="polite"
+        className="text-mute ml-auto pl-2 text-sm empty:absolute"
+      >
+        {tags.length > 0
+          ? `Currently showing ${shown} of ${total} ${noun}`
+          : null}
+      </p>
     </Toolbar>
   );
 }

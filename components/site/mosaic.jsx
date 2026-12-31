@@ -81,8 +81,7 @@ export function MosaicText({ text, className }) {
   return (
     <canvas
       ref={canvasRef}
-      role="img"
-      aria-label={text}
+      aria-hidden="true"
       className={cn("block w-full", className)}
       style={{ aspectRatio: `${WIDTH} / ${HEIGHT}` }}
     />

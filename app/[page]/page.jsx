@@ -1,37 +1,29 @@
-import { forbidden, notFound, redirect, unauthorized } from "next/navigation";
+import { forbidden, redirect, unauthorized } from "next/navigation";
 import { directory } from "@/lib/pages";
 
-const numberedPages = directory.filter((page) => !page.hidden);
-
-function findPage(number) {
-  return numberedPages.find((page) => String(page.number) === number);
-}
+export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return numberedPages.map((page) => ({ page: String(page.number) }));
+  return directory
+    .filter((page) => page.path !== "/404")
+    .map((page) => ({ page: String(page.number) }));
 }
 
-const SERVICE_TITLES = {
-  401: "Sign-in required",
-  403: "Access restricted",
-};
+async function findPage(params) {
+  const { page: number } = await params;
+  return directory.find((page) => String(page.number) === number);
+}
 
 export async function generateMetadata({ params }) {
-  const { page } = await params;
-  return {
-    title: SERVICE_TITLES[page] ?? findPage(page)?.title ?? "Page not found",
-    robots: { index: false },
-  };
+  const { title } = await findPage(params);
+  return { title, robots: { index: false } };
 }
 
 export default async function NumberedPage({ params }) {
-  const { page } = await params;
+  const { number, path } = await findPage(params);
 
-  if (page === "401") unauthorized();
-  if (page === "403") forbidden();
+  if (number === 401) unauthorized();
+  if (number === 403) forbidden();
 
-  const entry = findPage(page);
-  if (!entry) notFound();
-
-  redirect(entry.path);
+  redirect(path);
 }

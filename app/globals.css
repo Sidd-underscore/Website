@@ -23,16 +23,19 @@
   --color-green: #45e52c;
   --color-yellow: #ffe121;
   --color-blue: #1f2bff;
-  --color-blue-lit: #626bff;
+  --color-blue-lit: #646dff;
   --color-magenta: #ff59f2;
   --color-cyan: #00d7ff;
 
   --color-accent: var(--color-paper);
-  --color-accent-hover: var(--color-yellow);
+  --color-accent-hover: var(--color-blue-lit);
+  --color-fill-hover: var(--color-blue);
+  --color-fill-hover-text: var(--color-paper);
 
   --color-win: #c0c0c0;
   --color-win-light: #dfdfdf;
   --color-win-shade: #808080;
+  --color-win-mute: #4f4f4f;
   --color-win-tip: #ffffe1;
 
   --color-shade: #14161b;
@@ -42,6 +45,9 @@
   --text-body-lg: 1.15rem; /* notices, a section's opening paragraph */
   --text-title: 1.3rem; /* names of entries, cards and stories */
   --text-lede: 1.4rem; /* the line beside or under a page title */
+  --text-section: var(--section-title);
+  --text-subpage: var(--subpage-title);
+  --text-page: var(--page-title);
 
   --shadow-win-raised:
     inset -1px -1px var(--color-ink), inset 1px 1px var(--color-paper),
@@ -54,21 +60,21 @@
     inset -2px -2px var(--color-win-light), inset 2px 2px var(--color-win-shade);
   --shadow-win-etched:
     1px 1px 0 var(--color-paper), inset 1px 1px 0 var(--color-paper);
-  --shadow-key: 2px 2px 0 var(--color-yellow);
+  --shadow-key: 2px 2px 0 var(--color-blue);
 
   --ease-step: steps(2);
 
-  --animate-blink: blink 1s steps(1) infinite;
+  --animate-blink: blink 1s steps(1) 4;
   --animate-pop: pop 160ms steps(2) both;
   --animate-hop: hop 420ms steps(1);
   --animate-wipe-right: wipe-right 160ms steps(4) both;
   --animate-wipe-down: wipe-down 160ms steps(4) both;
-  --animate-helper-eyes: helper-eyes 4.6s steps(1) infinite;
-  --animate-helper-brows: helper-brows 9s steps(1) infinite;
-  --animate-helper-bob: helper-bob 2.4s steps(1) infinite;
+  --animate-helper-eyes: helper-eyes 4.6s steps(1);
+  --animate-helper-brows: helper-brows 4.8s steps(1);
+  --animate-helper-bob: helper-bob 2.4s steps(1) 2;
   --animate-helper-balloon: helper-balloon 180ms steps(3) both;
   --animate-scramble:
-    scramble-drift 18s linear infinite, scramble-flicker 5s steps(8) infinite;
+    scramble-drift 4.8s ease-out both, scramble-flicker 2.4s steps(8) 2;
 
   @keyframes blink {
     50% {
@@ -187,6 +193,8 @@
   }
 }
 
+@custom-variant tall (@media (min-height: 30rem));
+
 @custom-variant lifted (&:is(:hover, :focus-visible):not(:active, :disabled));
 
 @custom-variant pressed (&:is(:active, [aria-pressed="true"], [aria-expanded="true"], [aria-selected="true"]));
@@ -195,6 +203,10 @@
 
 @utility pixel {
   @apply font-pixel text-xl leading-[1.2] tracking-normal;
+}
+
+@utility even-capitals {
+  font-size-adjust: cap-height 0.735;
 }
 
 @utility font-pixel {
@@ -209,6 +221,14 @@
     --value(--color-*, [color]) 0 75%,
     transparent 0
   );
+}
+
+@utility hand-none {
+  --hand: none;
+}
+
+@utility focus-solid-* {
+  --focus-ring: 2px solid --value(--color-*);
 }
 
 @utility focus-dotted-* {
@@ -240,14 +260,35 @@
 
 @layer base {
   :root {
-    --gutter: 16px;
+    --hand: "☞" / "";
+    --gutter: 1rem;
+    --section-title: 1.5rem;
+    --subpage-title: 2.25rem;
+    --page-title: 2.75rem;
+
+    @variant sm {
+      --section-title: 1.875rem;
+      --page-title: 5rem;
+    }
 
     @variant md {
-      --gutter: 28px;
+      --gutter: 1.5rem;
+      --subpage-title: 3.25rem;
+      --page-title: 6rem;
+    }
+
+    @variant lg {
+      --section-title: 2.25rem;
+      --subpage-title: 4rem;
+      --page-title: 8rem;
+    }
+
+    @variant xl {
+      --subpage-title: 5rem;
     }
 
     @variant 2xl {
-      --gutter: 40px;
+      --gutter: 2rem;
     }
   }
 
@@ -272,6 +313,14 @@
     --color-accent-hover: var(--color-magenta);
   }
 
+  [data-face="code"],
+  [data-face="lights"],
+  [data-face="film"],
+  [data-accent] {
+    --color-fill-hover: var(--color-accent);
+    --color-fill-hover-text: var(--color-ink);
+  }
+
   *,
   ::after,
   ::before {
@@ -280,7 +329,7 @@
   }
 
   html {
-    @apply bg-ink text-paper scroll-pt-26 scroll-pb-4 overflow-y-scroll text-[17px] scheme-dark md:scroll-pt-20 md:text-[18px] 2xl:text-[19px];
+    @apply bg-ink text-paper tall:scroll-pt-26 tall:scroll-pb-44 tall:md:scroll-pt-20 scroll-py-4 overflow-y-scroll text-[106.25%] scheme-dark md:text-[112.5%] 2xl:text-[118.75%];
   }
 
   body {
@@ -289,12 +338,28 @@
   }
 
   ::selection {
-    @apply bg-yellow text-ink;
+    @apply bg-blue text-paper;
   }
 
   :focus-visible {
-    outline: var(--focus-ring, 2px solid var(--color-yellow));
+    outline: var(--focus-ring, 2px solid var(--color-blue-lit));
     outline-offset: var(--focus-offset, 2px);
+  }
+
+  a::before {
+    --tw-content: var(--hand);
+    content: var(--tw-content);
+    @apply font-pixel motion-safe:animate-wipe-right mr-2 hidden w-5 shrink-0 leading-none;
+  }
+
+  a:focus-visible::before {
+    display: inline-block;
+  }
+
+  @media (hover: hover) {
+    a:hover::before {
+      display: inline-block;
+    }
   }
 
   p,

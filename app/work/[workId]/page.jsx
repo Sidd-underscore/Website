@@ -35,6 +35,7 @@ export default async function WorkPage(props) {
   return (
     <Frame className="flex flex-col gap-y-12 pt-8">
       <PageTitle
+        subpage
         number={pageNumber(workPath(workItem))}
         title={workItem.name}
       />

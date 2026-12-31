@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
 import { useReducedMotion } from "@/components/site/state";
-import { KEY_LIFT } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { PixelIcon } from "@/components/ui/pixel-icon";
+import { Stepper } from "@/components/ui/stepper";
 
 function useOnScreen(ref) {
   const [onScreen, setOnScreen] = useState(false);
@@ -93,65 +93,36 @@ export function FlipProgress({ running, duration, onDone }) {
   );
 }
 
-function StepButton({ name, label, onClick }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="group text-paper hover:bg-paper/10 flex cursor-pointer items-center px-[0.6ch] py-[0.3em]"
-    >
-      <PixelIcon
-        name={name}
-        label={label}
-        className={cn(
-          "ease-step motion-safe:transition-[translate] motion-safe:duration-100",
-          name === "prev"
-            ? "motion-safe:group-hover:-translate-x-0.75 motion-safe:group-active:-translate-x-1.5"
-            : "motion-safe:group-hover:translate-x-0.75 motion-safe:group-active:translate-x-1.5",
-        )}
-      />
-    </button>
-  );
-}
-
 export function FlipControls({
   label,
+  description,
   index,
   count,
+  running,
   holding,
   onStep,
   onToggle,
 }) {
   return (
-    <div className="pixel flex shrink-0 items-center">
-      <StepButton
-        name="prev"
-        label={`Previous ${label}`}
-        onClick={() => onStep(-1)}
+    <div className="flex items-center gap-x-2">
+      <Stepper
+        loops
+        label={label}
+        description={description}
+        index={index}
+        count={count}
+        quiet={running}
+        onStep={onStep}
       />
-      <span className="text-mute min-w-[3.5ch] text-center" aria-hidden="true">
-        {index + 1}/{count}
-      </span>
-      <StepButton
-        name="next"
-        label={`Next ${label}`}
-        onClick={() => onStep(1)}
-      />
-      <button
-        type="button"
+      <Button
+        variant={holding ? "solid" : "outline"}
+        color="yellow"
         onClick={onToggle}
-        className={cn(
-          KEY_LIFT,
-          "ml-[0.8ch] flex cursor-pointer items-center gap-x-[0.6ch] border-2 px-[0.6ch]",
-          holding
-            ? "border-yellow bg-yellow text-ink hover:border-paper hover:bg-paper"
-            : "border-edge bg-ink text-paper hover:border-paper",
-        )}
       >
         <PixelIcon name={holding ? "play" : "pause"} />
-        {holding ? "PLAY" : "PAUSE"}
+        {holding ? "Play" : "Pause"}
         <span className="sr-only"> {label}</span>
-      </button>
+      </Button>
     </div>
   );
 }

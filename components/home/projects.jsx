@@ -28,6 +28,7 @@ export function Projects({
       href: projectPath(project),
       screen: isScreenshot(project),
       imageName: project.featuredImageName,
+      imageAlt: project.featuredImageAlt,
       image: project.featuredImage?.src,
     }));
 

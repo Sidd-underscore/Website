@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
-import { field } from "@/lib/colors";
+import { FIELD } from "@/lib/colors";
 import { Button } from "@/components/ui/button";
 import { Photo } from "@/components/ui/photo";
 import { Sprite } from "@/components/ui/sprite";
@@ -43,9 +43,7 @@ function FileView({ folder, item }) {
           />
         </WinWell>
       ) : null}
-      <p
-        className={cn("pixel w-fit px-[0.5ch] uppercase", field(folder.color))}
-      >
+      <p className={cn("pixel w-fit px-1 uppercase", FIELD[folder.color])}>
         {item.meta}
       </p>
       <p>{item.text}</p>
@@ -88,7 +86,7 @@ function FileTile({ item, selected, focusable, onSelect, onOpen, id }) {
         className={cn(
           "bg-win-light shadow-win-sunken block w-full p-0.5 outline-offset-2",
           selected
-            ? "outline-blue outline-2 outline-solid"
+            ? "outline-blue outline-2 outline-solid group-focus-visible:outline-4"
             : "group-hover:outline-ink group-hover:outline-1 group-hover:outline-solid",
         )}
       >
@@ -109,7 +107,7 @@ function FileTile({ item, selected, focusable, onSelect, onOpen, id }) {
       </span>
       <span
         className={cn(
-          "line-clamp-2 px-[0.5ch] text-center text-sm leading-snug",
+          "line-clamp-2 px-1 text-center text-sm leading-snug",
           selected && "bg-blue text-paper",
         )}
       >
@@ -228,10 +226,15 @@ export function Explorer({ folders }) {
 
   function onTabKeyDown(event) {
     const at = folders.findIndex((entry) => entry.id === folderId);
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-    if (!step) return;
+    const moves = {
+      ArrowRight: at + 1,
+      ArrowLeft: at - 1,
+      Home: 0,
+      End: folders.length - 1,
+    };
+    if (!(event.key in moves)) return;
     event.preventDefault();
-    const next = folders[(at + step + folders.length) % folders.length];
+    const next = folders[(moves[event.key] + folders.length) % folders.length];
     openFolder(next.id);
     document.getElementById(`${id}-tab-${next.id}`)?.focus();
   }
@@ -271,13 +274,11 @@ export function Explorer({ folders }) {
                 aria-controls={`${id}-panel`}
                 tabIndex={current ? 0 : -1}
                 onClick={() => openFolder(entry.id)}
-                className="flex shrink-0 items-center px-[1ch] py-1 uppercase"
+                className="shrink-0 uppercase"
               >
-                <span className="flex items-center gap-x-[0.6ch]">
-                  <FileIcon kind="folder" color={entry.color} />
-                  {entry.name}
-                  <span className="text-win-shade">{entry.number}</span>
-                </span>
+                <FileIcon kind="folder" color={entry.color} />
+                {entry.name}
+                <span className="text-win-mute">{entry.number}</span>
               </WinButton>
             );
           })}
@@ -292,15 +293,15 @@ export function Explorer({ folders }) {
                 tabIndex={-1}
                 disabled={!enabled}
                 onClick={() => scrollTabs(step)}
-                className="disabled:text-win-shade disabled:hover:bg-win flex w-[1.5rem] items-center justify-center text-[0.7em] leading-none disabled:cursor-default"
+                className="disabled:text-win-shade disabled:hover:bg-win w-6 px-0 text-sm leading-none disabled:cursor-default"
               >
-                <span>{glyph}</span>
+                {glyph}
               </WinButton>
             ))}
           </div>
         ) : null}
       </div>
-      <div className="flex min-w-[16rem] flex-1 flex-col gap-y-0.5 sm:flex-row sm:items-center sm:gap-x-[1ch] sm:pl-[0.5ch]">
+      <div className="flex min-w-64 flex-1 flex-col gap-y-0.5 sm:flex-row sm:items-center sm:gap-x-2 sm:pl-1">
         <span id={`${id}-address`}>Address</span>
 
         <DropMenu
@@ -309,18 +310,18 @@ export function Explorer({ folders }) {
           buttonProps={{
             "aria-labelledby": `${id}-address ${id}-path`,
           }}
-          buttonClassName="bg-paper text-ink shadow-win-sunken flex min-w-0 flex-1 cursor-pointer items-stretch p-[2px] text-left"
+          buttonClassName="bg-paper text-ink shadow-win-sunken flex min-w-0 flex-1 cursor-pointer items-stretch p-0.5 text-left"
           trigger={
             <>
               <span
                 id={`${id}-path`}
-                className="min-w-0 flex-1 truncate px-[0.6ch]"
+                className="min-w-0 flex-1 truncate px-1.5"
               >
                 C:\Sidd\{folder.name}\{item.title}
               </span>
               <span
                 aria-hidden="true"
-                className="bg-win text-ink shadow-win-raised flex w-[1.2rem] shrink-0 items-center justify-center text-[0.7em] leading-none"
+                className="bg-win text-ink shadow-win-raised flex w-5 shrink-0 items-center justify-center text-sm leading-none"
               >
                 {"\u25bc"}
               </span>
@@ -355,7 +356,6 @@ export function Explorer({ folders }) {
 
   return (
     <WinFrame
-      as="div"
       title={`C:\\Sidd\\${folder.name}`}
       icon={<FileIcon kind="folder" color={folder.color} />}
       toolbar={toolbar}

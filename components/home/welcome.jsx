@@ -9,10 +9,9 @@ export function Welcome() {
     <div className="grid items-center gap-x-16 gap-y-12 px-5 pt-8 pb-16 sm:px-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:px-12 lg:pt-14 lg:pb-26">
       <div className="flex min-w-0 flex-col gap-y-8">
         <h1>
-          <span className="sr-only">Sidd</span>
           <Image
             src="/images/sidd-wordmark.svg"
-            alt=""
+            alt="Sidd"
             width={776}
             height={200}
             loading="eager"
@@ -22,7 +21,7 @@ export function Welcome() {
             className="block h-auto w-full select-none"
           />
         </h1>
-        <p className="text-2xl leading-snug font-medium lg:text-3xl">
+        <p className="text-section leading-snug font-medium">
           I code, film, and am a theatrical lighting technician.
         </p>
         <p className="text-mute text-body-lg leading-snug">
@@ -36,7 +35,7 @@ export function Welcome() {
         <PageRows
           rows={pages.map(pageRow)}
           className="pt-3"
-          rowClassName="py-[0.15em]"
+          rowClassName="py-0.5"
         />
       </nav>
     </div>

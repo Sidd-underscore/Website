@@ -17,7 +17,7 @@ export const INFO_PAGES = [
 export const STATUS_PAGES = [
   { number: 401, path: "/401", title: "How did we get here?", color: "cyan" },
   { number: 403, path: "/403", title: "Access restricted", color: "magenta" },
-  { number: 404, path: "/404", title: "Page not found", color: "yellow" },
+  { number: 404, path: "/404", title: "Page not found", color: "blue" },
 ];
 
 export const BADGE_PAGES = [

@@ -150,14 +150,14 @@ export function MenuItem({
       aria-checked={role === "menuitem" ? undefined : checked}
       data-closes={closes || undefined}
       onClick={onSelect}
-      className="group font-pixel text-body-lg hover:bg-blue hover:text-paper focus-visible:bg-blue focus-visible:text-paper grid w-full cursor-pointer grid-cols-[1.4rem_minmax(0,1fr)_auto] items-center gap-x-[1ch] px-[0.6ch] py-px text-left uppercase outline-none"
+      className="group pixel hover:bg-blue hover:text-paper focus-visible:bg-blue focus-visible:text-paper focus-dotted-paper focus-inset-2 grid w-full cursor-pointer grid-cols-[1.4rem_minmax(0,1fr)_auto] items-center gap-x-2 px-1.5 py-px text-left uppercase"
     >
       <span aria-hidden="true">
         {checked ? <PixelIcon name="check" /> : null}
       </span>
-      <span className="truncate">{children}</span>
-      <span className="text-win-shade group-hover:text-paper group-focus-visible:text-paper">
-        {detail ?? ""}
+      <span>{children}</span>
+      <span className="text-win-mute group-hover:text-paper group-focus-visible:text-paper">
+        {detail}
       </span>
     </button>
   );
@@ -169,7 +169,7 @@ export function MenuGroup({ label, icon, children }) {
     <div role="group" aria-labelledby={id}>
       <div
         id={id}
-        className="font-pixel text-body-lg text-win-shade flex items-center gap-x-[0.6ch] px-[0.6ch] pt-1 uppercase select-none"
+        className="pixel text-win-mute flex items-center gap-x-1.5 px-1.5 pt-1 uppercase select-none"
       >
         {icon}
         {label}

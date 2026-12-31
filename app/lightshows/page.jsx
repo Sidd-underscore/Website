@@ -66,10 +66,10 @@ function Process() {
                 <Action
                   href={step.href}
                   newTab
-                  className="text-paper hover:text-yellow inline-flex items-center gap-x-[0.6ch] underline decoration-1 underline-offset-[0.2em]"
+                  className="text-paper hover:text-yellow underline decoration-1 underline-offset-4"
                 >
                   {step.tool}
-                  <PixelIcon name="external" />
+                  <PixelIcon name="external" className="ml-1.5" />
                 </Action>
               </p>
               <p className="text-mute">{step.what}</p>
@@ -83,7 +83,7 @@ function Process() {
 
 export default function LightshowsPage() {
   return (
-    <Frame face="lights" className="flex flex-col gap-y-16 pt-8">
+    <Frame face="lights" className="flex flex-col gap-y-20 pt-8">
       <PageTitle number={300} title="Lights" face="lights" />
       <RenderMonitor rigs={rigs} />
 

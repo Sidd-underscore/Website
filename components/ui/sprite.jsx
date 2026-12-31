@@ -46,7 +46,8 @@ export function Sprite({
       aria-hidden={label ? undefined : true}
       className={cn(
         "inline-block shrink-0",
-        paint === "mask" && "bg-current",
+        paint === "mask" &&
+          "bg-current [forced-color-adjust:preserve-parent-color]",
         className,
       )}
       style={{ ...spriteStyle(name, width, height, paint), ...style }}
