@@ -28,6 +28,10 @@ function TiledPattern({ width, height, pixelSize, className, children }) {
   );
 }
 
+function squareAt(x, y) {
+  return `M${x} ${y}h1v1h-1z`;
+}
+
 const DITHER_THRESHOLDS = [
   [0, 8, 2, 10],
   [12, 4, 14, 6],
@@ -43,7 +47,7 @@ function fadingTrailPath() {
     for (let x = 0; x < TRAIL_LENGTH; x++) {
       const density = 1 - x / TRAIL_LENGTH;
       const isFilled = density * 16 > DITHER_THRESHOLDS[y][x % 4];
-      if (isFilled) squares.push(`M${x} ${y}h1v1h-1z`);
+      if (isFilled) squares.push(squareAt(x, y));
     }
   }
   return squares.join("");
@@ -128,5 +132,53 @@ export function Ruler({ className }) {
         <rect key={x} x={x} width={1} height={height} />
       ))}
     </TiledPattern>
+  );
+}
+
+const STAR_CORNER = [
+  "...#......",
+  "...#......",
+  "..###.....",
+  "#######.#.",
+  "..###.....",
+  "...#......",
+  "...#......",
+  "..........",
+  "...#......",
+  "..........",
+];
+
+const STAR_CORNER_PATH = STAR_CORNER.flatMap((row, y) =>
+  [...row].map((square, x) => (square === "#" ? squareAt(x, y) : "")),
+).join("");
+
+function StarCorner({ className }) {
+  return (
+    <svg
+      width={30}
+      height={30}
+      viewBox="0 0 10 10"
+      shapeRendering="crispEdges"
+      fill="currentColor"
+      className={cn("absolute", className)}
+    >
+      <path d={STAR_CORNER_PATH} />
+    </svg>
+  );
+}
+
+export function PixelFrame({ className }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn("pointer-events-none absolute", className)}
+    >
+      <StarCorner className="top-0 left-0" />
+      <StarCorner className="top-0 right-0 -scale-x-100" />
+      <StarCorner className="bottom-0 left-0 -scale-y-100" />
+      <StarCorner className="right-0 bottom-0 -scale-100" />
+      <span className="absolute inset-x-[30px] inset-y-[9px] border-y-[3px] border-current" />
+      <span className="absolute inset-x-[9px] inset-y-[30px] border-x-[3px] border-current" />
+    </span>
   );
 }
