@@ -47,7 +47,7 @@ export const roles = [
     dates: "2023 - Present",
     types: ["a/v", "livestreaming"],
     details: [
-      "Livestream church events to YouTube using OBS & YouTube Studio, as well as PTZ Optics for the cameras",
+      "Livestream church events to YouTube using OBS & YouTube Studio, as well as PTZOptics for the cameras",
       "Run A/V equipment & tech when needed at both mass & church events",
     ],
     description: (
@@ -56,7 +56,7 @@ export const roles = [
           I&apos;ve been a part of the A/V team at the Madeleine Parish since
           2023. I&apos;ve worked on a variety of positions, including
           livestreaming church events to YouTube. Through this, I have lots of
-          experience using OBS and YouTube Studio, as well as PTZ Optics for the
+          experience using OBS and YouTube Studio, as well as PTZOptics for the
           cameras. I also run A/V equipment and tech (like mixing live sound)
           when needed at both mass and church events.
         </p>

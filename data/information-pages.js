@@ -9,8 +9,8 @@ export const CONTACT = {
       id: "work-with-me",
       title: "Work with me",
       paragraphs: [
-        "I take on freelance software development and web development, mostly websites and web apps built with Next.js, React and Tailwind CSS. I also do theatrical lighting, lightshow design, and projections for entertainment projects. My films and livestreaming work is through my production studio films.sidd.studio.",
-        "In your first email, let me know what your projects entails: what you're thinking of making, when you'll need it, and your budget range.",
+        "I take on freelance software development and web development, mostly websites and web apps built with Next.js, React and Tailwind CSS. I also do theatrical lighting, lightshow design, and projections for entertainment projects. My film and livestreaming work is through my production studio films.sidd.studio.",
+        "In your first email, let me know what your project entails: what you're thinking of making, when you'll need it, and your budget range.",
       ],
     },
     {
@@ -49,7 +49,7 @@ export const PRIVACY = {
       id: "analytics",
       title: "Analytics",
       paragraphs: [
-        "I use Vercel Web Analytics to see which pages people visit. It records the page, the time, the site that reffers you here (if applicable), your approximate location, and information about your device such as browser, operating system and device type.",
+        "I use Vercel Web Analytics to see which pages people visit. It records the page, the time, the site that referred you here (if applicable), your approximate location, and information about your device such as browser, operating system and device type.",
         "I also use Vercel Speed Insights to see how fast pages load. It records loading times along with the page, your country, network speed, browser, operating system and device type.",
         "Vercel says neither one is tied to your identity or IP address. Web Analytics uses no third-party cookies. Any identifiers used by Web Analytics and Speed Insights do not last longer than 24 hours.",
       ],
@@ -58,7 +58,7 @@ export const PRIVACY = {
       id: "browser",
       title: "Saved in your browser",
       paragraphs: [
-        "If you change the \"Use keyboard to type\" setting on the remote feature, your browser saves that choice in your browser's local storage and never leaves your device. Clearing this site's cookies and data removes it.",
+        "If you change the \"Use keyboard to type\" setting on the remote feature, your browser saves that choice in your browser's local storage and it never leaves your device. Clearing this site's cookies and data removes it.",
       ],
     },
     {

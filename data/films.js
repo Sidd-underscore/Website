@@ -4,7 +4,7 @@ export const CHICAGO = {
   title: "Chicago",
   heading: "Chicago The Musical (Full Show Live at Lincoln High School 2026)",
   description:
-    "A professional movie of Lincoln High School's highest-grossing show, Chicago The Musical (2026). With a total of 12 TB of raw footage (about 12 hours worth), 100+ costume changes, 120+ LED lighting fixtures, half a mile of power and network cabling, and over 60 cast and crew members, this show was truly spectacular.",
+    "A professional movie of Lincoln High School's highest-grossing show, Chicago The Musical (2026). With a total of 12 TB of raw footage (about 12 hours' worth), 100+ costume changes, 120+ LED lighting fixtures, half a mile of power and network cabling, and over 60 cast and crew members, this show was truly spectacular.",
   url: "https://films.sidd.studio/chicago",
   poster: "https://i.ytimg.com/vi/ccI1HCREFGM/maxresdefault.jpg",
   download: {

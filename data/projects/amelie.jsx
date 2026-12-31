@@ -134,7 +134,7 @@ export const amelie = {
         Over the next month, I went through many, many different hurdles. It
         seemed like everything was working against this project. Anything from
         the placement of the projectors, to the computers crashing, to the
-        projectors disconnecting mid show... It was a ton of trial and error to
+        projectors disconnecting mid-show... It was a ton of trial and error to
         try and make this happen. But, at the end of the day, the shows happened
         and I learned the most things I have ever learned in a project before. I
         am eternally grateful to my tech theatre director for presenting me with
@@ -152,13 +152,13 @@ export const amelie = {
         <li>
           <p>
             For the animations, I relied on Resolve&apos;s Fusion page to hand
-            animate whatever that needed to move. These ranged from drawings
-            meant to emulate a child&apos;s style of drawing, to boats sailing
-            the sea, to realistic fireworks. For the drawings, I hand animated
-            each frame using Fusion&apos;s Paint node in order to recreate that
-            hand-drawn feel. These drawings were used during the scenes when
-            Amélie is a child, so it was crucial for them to be imperfect, just
-            like a child&apos;s drawing, as if it was the mind of Amélie being
+            animate whatever needed to move. These ranged from drawings meant to
+            emulate a child&apos;s style of drawing, to boats sailing the sea,
+            to realistic fireworks. For the drawings, I hand animated each frame
+            using Fusion&apos;s Paint node in order to recreate that hand-drawn
+            feel. These drawings were used during the scenes when Amélie is a
+            child, so it was crucial for them to be imperfect, just like a
+            child&apos;s drawing, as if it was the mind of Amélie being
             projected. For polygons that had to move in repeatable patterns,
             like the boat sailing the sea, I drew out the polygons of the waves
             and boat. Then, I relied on keyframes to do the heavy lifting; they
@@ -238,7 +238,7 @@ export const amelie = {
       </p>
 
       <p>
-        I ended up using two projectors: a giant 18 000 lumen watercooled laser
+        I ended up using two projectors: a giant 18 000 lumen water-cooled laser
         projector to hit the entire set, and a smaller 8 000 lumen projector
         focused purely on backwards projection for the center window. The
         smaller projector was easy enough to set up, but we spent many, many
@@ -285,7 +285,7 @@ export const amelie = {
         the newer version of QLab I had to use, I was able to quickly rework the
         maps and reassign each cue to the updated surface. This saved me loads
         of time, as I didn&apos;t have to manually remap each cue&apos;s
-        location indivdually.
+        location individually.
       </p>
 
       <p>

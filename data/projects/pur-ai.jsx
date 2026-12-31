@@ -31,8 +31,8 @@ export const purAi = {
   story: (
     <>
       <blockquote>
-        This project has been shutdown. The website is still up and running, but
-        the service advertised no longer exists.
+        This project has been shut down. The website is still up and running,
+        but the service advertised no longer exists.
       </blockquote>
 
       <p>

@@ -74,7 +74,7 @@ export const TIMELINE = [
   {
     when: "Now",
     type: "Lights",
-    title: "Theatre technician, Lincoln HS and independant contracting",
+    title: "Theatre technician, Lincoln HS and independent contracting",
     detail:
       "Since 2023, working in electrics and projection departments, as well as building sets.",
     link: { work: "tech-theatre" },

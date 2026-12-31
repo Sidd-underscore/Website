@@ -19,7 +19,7 @@ export const cobaltExtension = {
   id: "cobalt-ext",
   name: "cobalt-ext",
   description:
-    "a browser extension that allows you to conveniently download Instagram reels, YouTube videos/shorts, and videos on Twitter, with a thoughtful design. Powered, but not affiliated with, cobalt.tools",
+    "a browser extension that allows you to conveniently download Instagram reels, YouTube videos/shorts, and videos on Twitter, with a thoughtful design. Powered by, but not affiliated with, cobalt.tools",
   types: ["browser extension", "coding"],
   technologies: [TECHNOLOGIES.javaScript, TECHNOLOGIES.html],
   url: "https://github.com/Sidd-underscore/cobalt-ext",
@@ -32,7 +32,7 @@ export const cobaltExtension = {
         the most convenient way to save what you love, right where you need it
       </blockquote>
       <p>
-        <code>cobalt-ext</code> a browser extension that allows you to
+        <code>cobalt-ext</code> is a browser extension that allows you to
         conveniently download Instagram reels, YouTube videos/shorts, and videos
         on Twitter. it uses the design system of each{" "}
         <Link href="#supported-services">service it supports</Link> to create

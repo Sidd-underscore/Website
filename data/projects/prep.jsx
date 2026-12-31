@@ -37,8 +37,8 @@ export const prep = {
         Northwest, my colleague Brian Wei and I created PREP to empower anyone,
         anytime, on any device with access to emergency warnings, nearby
         shelters and hospitals, and other preparedness information at the moment
-        they might need it most Because it&apos;s a web application, there is no
-        need to download anything. Users simply open it in a browser from a
+        they might need it most. Because it&apos;s a web application, there is
+        no need to download anything. Users simply open it in a browser from a
         phone, tablet, or laptop and are ready to go. This means accessibility
         from anywhere.
       </p>
@@ -111,7 +111,7 @@ export const prep = {
       <h3>Wildfire Alerts</h3>
       <p>
         PREP pulls in alerts from the{" "}
-        <strong>National Interagency Fire Center</strong> through WFIGs.
+        <strong>National Interagency Fire Center</strong> through WFIGS.
         Wildfires are displayed on the map with fire icons. By clicking on them,
         users can view essential information in the sidebar including the burn
         area and containment progress.
@@ -172,7 +172,7 @@ export const prep = {
         <li>City of Portland Open Data: Emergency shelter locations</li>
         <li>National Weather Service API: Real-time weather alerts</li>
         <li>
-          National Interagency Fire Center (WFIGs): Wildfire tracking and alerts
+          National Interagency Fire Center (WFIGS): Wildfire tracking and alerts
         </li>
       </ul>
 

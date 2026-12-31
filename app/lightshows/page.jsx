@@ -25,7 +25,7 @@ const PROCESS_STEPS = [
     tool: "CAPTURE",
     href: "https://www.capture.se/",
     description:
-      "Hang the intruments and truss. Channel and patch the fixtures, then record DMX signals and render the video.",
+      "Hang the instruments and truss. Channel and patch the fixtures, then record DMX signals and render the video.",
   },
   {
     tool: "ETC EOS",
