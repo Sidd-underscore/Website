@@ -8,6 +8,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { cn } from "@/lib/utils";
+import { Sprite } from "@/components/ui/sprite";
 
 const KEY = 16;
 const LINE = 40;
@@ -49,16 +50,17 @@ function drawn() {
   return document.documentElement.classList.contains("drawn-scrollbars");
 }
 
-/**
- * @param {object} props
- * @param {"x"|"y"} [props.axis] Which way the bar scrolls.
- * @param {boolean} [props.page] The page's own bar: fixed to the right of the
- *   window and always shown. Otherwise the bar follows `target`.
- * @param {{ current: HTMLElement | null }} [props.target] The scrolling box,
- *   a sibling in the same positioned parent. Its bar shows only while its
- *   content overflows, like overflow: auto.
- * @param {string} [props.className]
- */
+function ArrowKey({ ref, icon }) {
+  return (
+    <div
+      ref={ref}
+      className="bg-win shadow-win-raised data-pressed:shadow-win-pressed flex size-[16px] shrink-0 data-pressed:*:translate-px"
+    >
+      <Sprite name={icon} width="16px" height="16px" />
+    </div>
+  );
+}
+
 export function ScrollBar({ axis = "y", page = false, target, className }) {
   const [on, setOn] = useState(page);
   const barRef = useRef(null);
@@ -276,14 +278,29 @@ export function ScrollBar({ axis = "y", page = false, target, className }) {
     <div
       ref={barRef}
       aria-hidden="true"
-      data-axis={axis}
-      className={cn("win-scrollbar", page && "page-scrollbar", className)}
+      className={cn(
+        "bg-win absolute flex touch-none select-none",
+        y ? "w-4 flex-col" : "h-4",
+        page &&
+          "fixed inset-y-0 right-0 z-60 hidden in-[.drawn-scrollbars]:flex",
+        className,
+      )}
     >
-      <div ref={backRef} className="win-scrollbar-key" data-key="back" />
-      <div ref={trackRef} className="win-scrollbar-track">
-        <div ref={thumbRef} className="win-scrollbar-thumb" hidden />
+      <ArrowKey ref={backRef} icon={y ? "scroll-up" : "scroll-left"} />
+      <div
+        ref={trackRef}
+        className="bg-ink checker-win-shade relative min-h-0 min-w-0 flex-1 bg-size-[2px_2px]"
+      >
+        <div
+          ref={thumbRef}
+          className={cn(
+            "bg-win shadow-win-raised absolute top-0 left-0",
+            y ? "w-full" : "h-full",
+          )}
+          hidden
+        />
       </div>
-      <div ref={forwardRef} className="win-scrollbar-key" data-key="forward" />
+      <ArrowKey ref={forwardRef} icon={y ? "scroll-down" : "scroll-right"} />
     </div>
   );
 }

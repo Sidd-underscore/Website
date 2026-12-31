@@ -7,6 +7,16 @@ function pad(value) {
   return String(value).padStart(2, "0");
 }
 
+function StepButton(props) {
+  return (
+    <button
+      type="button"
+      className="text-paper hover:bg-paper hover:text-ink disabled:text-edge cursor-pointer px-[1ch] disabled:cursor-default disabled:hover:bg-transparent"
+      {...props}
+    />
+  );
+}
+
 export function PhotoGallery({ photos }) {
   const strip = useRef(null);
   const [index, setIndex] = useState(0);
@@ -54,25 +64,18 @@ export function PhotoGallery({ photos }) {
       <ScrollBar axis="x" target={strip} />
       {photos.length > 1 ? (
         <div className="flex items-baseline gap-[2ch]">
-          <button
-            type="button"
-            onClick={() => go(-1)}
-            disabled={index === 0}
-            className="text-paper hover:bg-paper hover:text-ink disabled:text-edge cursor-pointer px-[1ch] disabled:cursor-default disabled:hover:bg-transparent"
-          >
+          <StepButton onClick={() => go(-1)} disabled={index === 0}>
             PREV
-          </button>
+          </StepButton>
           <span className="text-cyan" aria-live="polite">
             {pad(index + 1)}/{pad(photos.length)}
           </span>
-          <button
-            type="button"
+          <StepButton
             onClick={() => go(1)}
             disabled={index === photos.length - 1}
-            className="text-paper hover:bg-paper hover:text-ink disabled:text-edge cursor-pointer px-[1ch] disabled:cursor-default disabled:hover:bg-transparent"
           >
             NEXT
-          </button>
+          </StepButton>
         </div>
       ) : null}
     </div>

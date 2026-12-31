@@ -1,11 +1,9 @@
 import { FIXED_PAGES } from "@/data/pages";
 import { MosaicText } from "@/components/site/mosaic";
-import { Frame, PageRow, PageTitle, textColour } from "@/components/site/text";
-
-/*
-  The status screens (401, 403, 404, 500): the number in teletext graphics,
-  a word on what happened, and the directory to go somewhere else.
-*/
+import { TEXT } from "@/lib/colors";
+import { cn } from "@/lib/utils";
+import { Frame, PageRows, PageTitle, pageRow } from "@/components/site/text";
+import { Button } from "@/components/ui/button";
 
 export function StatusScreen({
   number,
@@ -28,7 +26,7 @@ export function StatusScreen({
                 rows={8}
                 separated
                 alt={String(number)}
-                className={textColour(color)}
+                className={TEXT[color]}
               />
             )}
           </div>
@@ -46,18 +44,7 @@ export function StatusDirectory({ title = "Directory", pages = FIXED_PAGES }) {
       <h2 className="pixel border-line text-mute border-b pb-1">
         {title.toUpperCase()}
       </h2>
-      <ul className="pt-2">
-        {pages.map((page) => (
-          <li key={page.number}>
-            <PageRow
-              href={page.path}
-              label={page.title.toUpperCase()}
-              number={page.number}
-              color={page.color}
-            />
-          </li>
-        ))}
-      </ul>
+      <PageRows rows={pages.map(pageRow)} className="pt-2" />
     </nav>
   );
 }
@@ -89,7 +76,7 @@ export function TestCard({ caption = "SIDD.STUDIO" }) {
           <span key={bar} className={index % 2 ? "bg-ink" : bar} />
         ))}
       </div>
-      <div className="checker-surface flex h-16 items-center justify-center">
+      <div className="bg-ink checker-blue flex h-16 items-center justify-center bg-size-[0.6rem_0.6rem]">
         <span className="pixel border-paper bg-ink text-paper border-2 px-[2ch]">
           {caption}
         </span>
@@ -98,15 +85,45 @@ export function TestCard({ caption = "SIDD.STUDIO" }) {
   );
 }
 
+export function ErrorMessage({ code, onRetry, children }) {
+  return (
+    <>
+      <p className="text-body-lg max-w-[52ch] leading-snug">{children}</p>
+      {code ? (
+        <p className="pixel text-mute">
+          ERROR CODE <span className="text-paper">{code}</span>
+        </p>
+      ) : null}
+      <div className="flex flex-wrap gap-3">
+        <Button color="red" onClick={() => onRetry()}>
+          Try again
+        </Button>
+        <Button variant="outline" href="/">
+          Back to the index
+        </Button>
+      </div>
+    </>
+  );
+}
+
 // Shade blocks, teletext sextants from Symbols for Legacy Computing, and
 // a few technical symbols.
 const SCRAMBLE = [
   ..."░▒▓█▚▞",
-  ...Array.from({ length: 30 }, (_, i) => String.fromCodePoint(0x1fb00 + i * 2)),
+  ...Array.from({ length: 30 }, (_, i) =>
+    String.fromCodePoint(0x1fb00 + i * 2),
+  ),
   ..."⟁⌁⌬⍟⎔⏣⧖⧗⧫◈◇◆",
 ];
 
-/** Rows of drifting, flickering glyph noise: a locked page's static. */
+// Four kinds of row, so neighbours drift and flicker at different speeds.
+const NOISE = [
+  { blur: "blur-[0.3px]", duration: "18s, 5s" },
+  { blur: "blur-[0.7px]", duration: "25s, 7s" },
+  { blur: "", duration: "15s, 4s" },
+  { blur: "blur-[1px]", duration: "32s, 9s" },
+];
+
 export function Scrambled({ rows = 8, cols = 48 }) {
   const lines = Array.from({ length: rows }, (_, row) =>
     Array.from({ length: cols }, (_, col) => {
@@ -118,13 +135,17 @@ export function Scrambled({ rows = 8, cols = 48 }) {
   return (
     <div
       aria-hidden="true"
-      className="scramble relative overflow-hidden leading-[1.15] whitespace-pre"
+      className="relative overflow-hidden mask-t-from-88% mask-b-from-85% leading-[1.15] whitespace-pre"
     >
       {lines.map((line, row) => (
         <p
           key={row}
-          className={`scramble-row scramble-row-${row % 4} w-max`}
+          className={cn(
+            "motion-safe:animate-scramble w-max tracking-[0.08em] will-change-[transform,opacity]",
+            NOISE[row % NOISE.length].blur,
+          )}
           style={{
+            animationDuration: NOISE[row % NOISE.length].duration,
             animationDelay: `${row * -0.7}s`,
             animationDirection: row % 2 ? "reverse" : "normal",
             opacity: 0.2 + ((row * 7) % 5) * 0.12,
@@ -134,8 +155,9 @@ export function Scrambled({ rows = 8, cols = 48 }) {
           {line}
         </p>
       ))}
-      <div className="scramble-scanlines" />
-      <div className="scramble-glow" />
+
+      <div className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(to_bottom,transparent_0_3px,currentColor_4px)] opacity-[0.035]" />
+      <div className="pointer-events-none absolute inset-0 bg-radial/srgb from-transparent from-15% to-current to-150% opacity-[0.08]" />
     </div>
   );
 }

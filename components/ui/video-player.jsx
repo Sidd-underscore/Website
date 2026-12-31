@@ -3,34 +3,43 @@
 import { useId, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { useReducedMotion } from "@/components/site/state";
-import { Photo } from "@/components/ui/photo";
 import { PixelIcon } from "@/components/ui/pixel-icon";
-import { WinFrame } from "@/components/ui/win-frame";
+import { WinButton } from "@/components/ui/win-button";
+import { WinFrame, WinWell } from "@/components/ui/win-frame";
+import { YouTubeScreen } from "@/components/ui/youtube-screen";
 
 const twoDigits = (n) => String(n).padStart(2, "0");
 const youtubePoster = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
 function PlayKey({ item, pressed, onPlay }) {
   return (
-    <button
-      type="button"
+    <WinButton
       aria-pressed={pressed}
       onClick={onPlay}
-      className="win-button flex min-w-[10ch] flex-1 items-center justify-center px-[1.2ch] py-[0.2em]"
+      className="flex min-w-[10ch] flex-1 items-center justify-center px-[1.2ch] py-[0.2em]"
     >
       <span className="flex items-center gap-x-[0.8ch]">
         <PixelIcon name="play" />
         {item.title}
       </span>
-    </button>
+    </WinButton>
   );
 }
 
-function PlayList({ items, start, current, playing, columns, labelledBy, onPlay }) {
+function PlayList({
+  items,
+  start,
+  current,
+  playing,
+  columns,
+  labelledBy,
+  onPlay,
+}) {
   return (
-    <ol
+    <WinWell
+      as="ol"
       aria-labelledby={labelledBy}
-      className={cn("win-sunken gap-x-[2ch] bg-paper p-1", columns && "sm:columns-2")}
+      className={cn("bg-paper gap-x-[2ch] p-1", columns && "sm:columns-2")}
     >
       {items.map((item, offset) => {
         const at = start + offset;
@@ -43,7 +52,7 @@ function PlayList({ items, start, current, playing, columns, labelledBy, onPlay 
               onClick={() => onPlay(at)}
               title={item.title}
               className={cn(
-                "group flex w-full cursor-pointer gap-x-[1ch] px-[0.5ch] text-left hover:bg-blue hover:text-paper focus-visible:bg-blue focus-visible:text-paper",
+                "group hover:bg-blue hover:text-paper focus-visible:bg-blue focus-visible:text-paper flex w-full cursor-pointer gap-x-[1ch] px-[0.5ch] text-left",
                 active ? "bg-blue text-paper" : "text-ink",
               )}
             >
@@ -60,7 +69,7 @@ function PlayList({ items, start, current, playing, columns, labelledBy, onPlay 
           </li>
         );
       })}
-    </ol>
+    </WinWell>
   );
 }
 
@@ -82,7 +91,10 @@ export function VideoPlayer({ name, label, poster, groups, className }) {
   function play(next) {
     setIndex(next);
     setPlaying(true);
-    screenRef.current?.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
+    screenRef.current?.scrollIntoView({
+      block: "nearest",
+      behavior: reduced ? "auto" : "smooth",
+    });
   }
   const step = (by) => play((index + by + videos.length) % videos.length);
 
@@ -93,7 +105,7 @@ export function VideoPlayer({ name, label, poster, groups, className }) {
       title={`${name} - Media Player`}
       className={className}
       footer={
-        <div className="pixel flex flex-col gap-y-3 px-1 pt-3 pb-1 text-ink normal-case">
+        <div className="pixel text-ink flex flex-col gap-y-3 px-1 pt-3 pb-1 normal-case">
           <div className="grid gap-3 sm:grid-cols-2">
             {groups.map((group, groupIndex) => {
               const legendId = `${baseId}-${groupIndex}`;
@@ -123,8 +135,16 @@ export function VideoPlayer({ name, label, poster, groups, className }) {
                 );
               const span = group.half ? "min-w-0" : "min-w-0 sm:col-span-2";
               return group.label ? (
-                <fieldset key={legendId} className={cn("win-group", span)}>
-                  <legend id={legendId}>{group.label}</legend>
+                <fieldset
+                  key={legendId}
+                  className={cn(
+                    "border-win-shade shadow-win-etched border px-[0.6em] pt-[0.35em] pb-[0.6em]",
+                    span,
+                  )}
+                >
+                  <legend id={legendId} className="bg-paper px-[0.8ch]">
+                    {group.label}
+                  </legend>
                   {body}
                 </fieldset>
               ) : (
@@ -137,23 +157,21 @@ export function VideoPlayer({ name, label, poster, groups, className }) {
 
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <div className="flex items-center gap-1">
-              <button
-                type="button"
+              <WinButton
                 onClick={() => step(-1)}
-                className="win-button flex items-center px-[0.8ch] py-[0.1em]"
+                className="flex items-center px-[0.8ch] py-[0.1em]"
               >
                 <PixelIcon name="prev" label="Previous video" />
-              </button>
+              </WinButton>
               <span className="min-w-[5ch] text-center">
                 {twoDigits(index + 1)}/{twoDigits(videos.length)}
               </span>
-              <button
-                type="button"
+              <WinButton
                 onClick={() => step(1)}
-                className="win-button flex items-center px-[0.8ch] py-[0.1em]"
+                className="flex items-center px-[0.8ch] py-[0.1em]"
               >
                 <PixelIcon name="next" label="Next video" />
-              </button>
+              </WinButton>
             </div>
             <p aria-live="polite" className="min-w-0 flex-1 truncate">
               {playing ? (
@@ -163,57 +181,30 @@ export function VideoPlayer({ name, label, poster, groups, className }) {
               ) : null}
             </p>
             {playing ? (
-              <button
-                type="button"
+              <WinButton
                 onClick={() => setPlaying(false)}
-                className="win-button flex items-center px-[1.2ch] py-[0.1em]"
+                className="flex items-center px-[1.2ch] py-[0.1em]"
               >
                 <span className="flex items-center gap-x-[0.8ch]">
                   <PixelIcon name="stop" />
                   Stop
                 </span>
-              </button>
+              </WinButton>
             ) : null}
           </div>
         </div>
       }
     >
-      <div ref={screenRef} className="relative aspect-video scroll-mt-20 scroll-mb-20 overflow-hidden bg-ink">
-        {playing ? (
-          <iframe
-            key={video.id}
-            src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0`}
-            title={label ? `${label}: ${video.title}` : video.title}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allowFullScreen
-            className="absolute inset-0 h-full w-full"
-          />
-        ) : (
-          <div className="absolute inset-0">
-            <Photo
-              key={video.id}
-              frame={false}
-              src={poster ?? youtubePoster(video.id)}
-              alt=""
-              ratio="16 / 9"
-              sizes="(min-width: 64rem) 60vw, 100vw"
-            />
-            <div className="absolute inset-0 flex items-end justify-center bg-ink/30 p-4">
-              <button
-                type="button"
-                onClick={() => play(index)}
-                className="win-button pixel flex max-w-full items-center px-[1.2ch] py-[0.2em] text-ink normal-case"
-              >
-                <span className="flex min-w-0 items-center gap-x-[0.8ch]">
-                  <PixelIcon name="play" className="shrink-0" />
-                  <span className="truncate">Play {video.title}</span>
-                </span>
-              </button>
-            </div>
-          </div>
-        )}
-      </div>
+      <YouTubeScreen
+        ref={screenRef}
+        embed={`/${video.id}?autoplay=1&rel=0`}
+        title={label ? `${label}: ${video.title}` : video.title}
+        playLabel={video.title}
+        poster={poster ?? youtubePoster(video.id)}
+        playing={playing}
+        onPlay={() => play(index)}
+        className="scroll-my-20"
+      />
     </WinFrame>
   );
 }

@@ -4,6 +4,13 @@ import NextLink from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { PixelIcon } from "@/components/ui/pixel-icon";
+import { WIN_BUTTON, WinButton } from "@/components/ui/win-button";
+import {
+  TitleBar,
+  TitleBox,
+  WIN_PANEL,
+  WinWell,
+} from "@/components/ui/win-frame";
 import { isTyping, useReducedMotion, useSite } from "@/components/site/state";
 import { createZapper } from "@/components/site/remote-zap";
 import { BADGE_PAGES, FIXED_PAGES } from "@/data/pages";
@@ -13,6 +20,8 @@ const MODEL_URL = "/models/remote.glb";
 const COLOR_KEYS = Object.fromEntries(
   BADGE_PAGES.map((badge) => [`key_${badge.key}`, badge]),
 );
+
+const KEYPAD = [..."123456789", "Clear", "0"];
 
 const KEY_ORDER = [
   "key_power",
@@ -304,7 +313,7 @@ export function RemoteDock({
       }
 
       const PRINTS = {
-        status_l: { text: "sidd & co.", ink: "#000000", from: 0.06, to: 1 },
+        status_l: { text: "sidd.studio", ink: "#000000", from: 0.06, to: 1 },
       };
       for (const host of decalHosts) {
         const print = PRINTS[host.name];
@@ -870,8 +879,6 @@ export function RemoteDock({
       className="pointer-events-none fixed right-2 bottom-2 z-30 sm:right-4 sm:bottom-4"
       style={{ width: size.w, height: size.h }}
     >
-      {/* The zapper fills this with zap sprites and moves them itself.
-          It comes before the canvas so the remote is drawn over the zaps. */}
       <div
         ref={zapRef}
         aria-hidden="true"
@@ -901,7 +908,10 @@ export function RemoteDock({
           "focus-visible:outline-yellow absolute right-0 bottom-0 focus-visible:outline-2 focus-visible:outline-dashed",
           open ? "pointer-events-none" : "pointer-events-auto",
           failed
-            ? "win-button pixel flex h-8 w-22 items-center justify-center gap-x-[0.6ch]"
+            ? cn(
+                WIN_BUTTON,
+                "pixel flex h-8 w-22 items-center justify-center gap-x-[0.6ch]",
+              )
             : "h-42 w-28 cursor-pointer",
         )}
       >
@@ -935,52 +945,44 @@ export function RemoteDock({
           <section
             aria-labelledby="remote-directory-title"
             className={cn(
-              "win win-raised remote-in pointer-events-auto absolute p-0.5",
+              WIN_PANEL,
+              "motion-safe:animate-wipe-down pointer-events-auto absolute p-0.5",
               failed
                 ? "right-0 bottom-10 w-60"
                 : "top-[7%] right-[calc(100%+10px)] w-52 max-w-[calc(100vw-100%-1.75rem)]",
             )}
           >
-            <div className="pixel bg-blue text-paper flex items-center gap-x-[0.6ch] py-1 pr-1 pl-[0.5ch]">
-              <PixelIcon name="keypad" className="shrink-0" />
+            <TitleBar
+              icon="keypad"
+              className="py-1 pr-1"
+              boxes={
+                <>
+                  <TitleBox onClick={() => close(true)}>
+                    <span className="sr-only">Put the remote down</span>
+                    <span aria-hidden="true">_</span>
+                  </TitleBox>
+                  <TitleBox className="text-win-shade">□</TitleBox>
+                  <TitleBox onClick={() => close(true)}>
+                    <PixelIcon
+                      name="close"
+                      label="Close, put the remote down"
+                      className="text-[0.94em]"
+                    />
+                  </TitleBox>
+                </>
+              }
+            >
               <h2
                 id="remote-directory-title"
                 className="min-w-0 flex-1 truncate"
               >
                 REMOTE
               </h2>
-              <span className="flex shrink-0 gap-1">
-                <button
-                  type="button"
-                  aria-label="Put the remote down"
-                  onClick={() => close(true)}
-                  className="win-button flex h-[1.05rem] w-[1.2rem] items-center justify-center text-[0.85em] leading-none"
-                >
-                  <span aria-hidden="true">_</span>
-                </button>
-                <span
-                  aria-hidden="true"
-                  className="win-raised text-win-shade flex h-[1.05rem] w-[1.2rem] items-center justify-center text-[0.85em] leading-none"
-                >
-                  □
-                </span>
-                <button
-                  type="button"
-                  onClick={() => close(true)}
-                  className="win-button ml-0.5 flex h-[1.05rem] w-[1.2rem] items-center justify-center"
-                >
-                  <PixelIcon
-                    name="close"
-                    label="Close, put the remote down"
-                    className="text-[0.8em]"
-                  />
-                </button>
-              </span>
-            </div>
+            </TitleBar>
 
             <p className="pixel text-ink mx-1 mt-1">Directory:</p>
 
-            <ul className="win-sunken bg-paper pixel mx-1 mt-1 p-1">
+            <WinWell as="ul" className="bg-paper pixel mx-1 mt-1 p-1">
               {pages.map((page) => {
                 const here = page.number === currentNumber;
                 return (
@@ -990,7 +992,7 @@ export function RemoteDock({
                       aria-current={here ? "page" : undefined}
                       onClick={() => scene.current.pulse?.(null)}
                       className={cn(
-                        "group flex gap-x-[1ch] px-[0.5ch]",
+                        "group focus-dotted-paper focus-inset-2 flex gap-x-[1ch] px-[0.5ch]",
                         here
                           ? "bg-blue text-paper"
                           : "text-ink hover:bg-blue hover:text-paper focus-visible:bg-blue focus-visible:text-paper",
@@ -1010,34 +1012,22 @@ export function RemoteDock({
                   </li>
                 );
               })}
-            </ul>
+            </WinWell>
 
             {failed ? (
               <div className="pixel mx-1 mt-1 grid grid-cols-3 gap-1">
-                {[..."123456789"].map((digit) => (
-                  <button
-                    key={digit}
-                    type="button"
-                    onClick={() => onDigit(digit)}
-                    className="win-button py-[0.15em] text-center"
+                {KEYPAD.map((key) => (
+                  <WinButton
+                    key={key}
+                    onClick={() => (key === "Clear" ? onClear() : onDigit(key))}
+                    className={cn(
+                      "py-[0.15em] text-center",
+                      key === "Clear" && "col-span-2",
+                    )}
                   >
-                    <span className="inline-block">{digit}</span>
-                  </button>
+                    <span className="inline-block">{key}</span>
+                  </WinButton>
                 ))}
-                <button
-                  type="button"
-                  onClick={onClear}
-                  className="win-button col-span-2 py-[0.15em] text-center"
-                >
-                  <span className="inline-block">Clear</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onDigit("0")}
-                  className="win-button py-[0.15em] text-center"
-                >
-                  <span className="inline-block">0</span>
-                </button>
               </div>
             ) : null}
 
@@ -1051,7 +1041,7 @@ export function RemoteDock({
               >
                 <span
                   aria-hidden="true"
-                  className="win-sunken bg-paper text-ink flex size-[0.85em] items-center justify-center"
+                  className="bg-paper text-ink shadow-win-sunken flex size-[0.85em] items-center justify-center"
                 >
                   {keys ? (
                     <PixelIcon name="check" className="text-[0.75em]" />
@@ -1062,21 +1052,22 @@ export function RemoteDock({
             </div>
 
             <div className="pixel mt-1 flex gap-1">
-              <output
+              <WinWell
+                as="output"
                 aria-label="Number keyed in"
-                className="win-sunken min-w-0 flex-1 px-[0.8ch]"
+                className="min-w-0 flex-1 px-[0.8ch]"
               >
                 P{entry}
                 {blanks > 0 ? (
                   <>
-                    <span className="blink">_</span>
+                    <span className="motion-safe:animate-blink">_</span>
                     {"_".repeat(blanks - 1)}
                   </>
                 ) : null}
-              </output>
-              <span className="win-sunken px-[0.8ch]">
+              </WinWell>
+              <WinWell as="span" className="px-[0.8ch]">
                 {searching !== null ? "TUNING" : `P${currentNumber}`}
-              </span>
+              </WinWell>
             </div>
           </section>
         </div>

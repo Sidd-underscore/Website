@@ -10,13 +10,18 @@ export function Photo({
   sizes = "100vw",
   eager = false,
   frame = true,
+  light = false,
   className,
-  children,
 }) {
   const url = typeof src === "string" ? src : src?.src;
   return (
     <div
-      className={cn("photo-ground relative overflow-hidden", frame && "photo-frame", className)}
+      className={cn(
+        "relative overflow-hidden bg-size-[16px_16px]",
+        light ? "bg-paper checker-win-light" : "bg-ink checker-shade",
+        frame && "border-paper border-2",
+        className,
+      )}
       style={{ aspectRatio: ratio }}
     >
       {url ? (
@@ -31,7 +36,6 @@ export function Photo({
           style={position ? { objectPosition: position } : undefined}
         />
       ) : null}
-      {children}
     </div>
   );
 }

@@ -1,19 +1,6 @@
 import { useId } from "react";
 import { cn } from "@/lib/utils";
-import { spriteStyle } from "@/components/ui/sprite";
 import { SHEET, SPRITE } from "@/lib/sprite";
-
-const FILLS = {
-  iris: "y2k-iris",
-  paper: "bg-paper",
-  ink: "bg-ink",
-  red: "bg-red",
-  green: "bg-green",
-  yellow: "bg-yellow",
-  blue: "bg-blue",
-  magenta: "bg-magenta",
-  cyan: "bg-cyan",
-};
 
 const HORIZON = [
   [0, "#c3cde3"],
@@ -30,7 +17,7 @@ const LIGHT = { azimuth: 235, elevation: 55 };
 
 const SHADE = 0.45;
 
-function ChromeGlobe({ alt, className, style }) {
+export function GlobeMark({ alt = "", className }) {
   const id = useId().replace(/[^\w-]/g, "");
   const [x, y, w, h] = SPRITE.StarGlobe;
   const [sheetW, sheetH] = SHEET;
@@ -42,8 +29,10 @@ function ChromeGlobe({ alt, className, style }) {
       role={alt ? "img" : undefined}
       aria-label={alt || undefined}
       aria-hidden={alt ? undefined : true}
-      className={cn("y2k-mark inline-block shrink-0 overflow-visible", className)}
-      style={{ width: "2em", height: "1em", ...style }}
+      className={cn(
+        "inline-block h-[1em] w-[2em] shrink-0 overflow-visible",
+        className,
+      )}
     >
       <defs>
         <mask
@@ -55,7 +44,13 @@ function ChromeGlobe({ alt, className, style }) {
           height={h}
           style={{ maskType: "alpha" }}
         >
-          <image href="/icons.svg" x={-x} y={-y} width={sheetW} height={sheetH} />
+          <image
+            href="/icons.svg"
+            x={-x}
+            y={-y}
+            width={sheetW}
+            height={sheetH}
+          />
         </mask>
         <linearGradient
           id={`horizon-${id}`}
@@ -88,7 +83,12 @@ function ChromeGlobe({ alt, className, style }) {
           >
             <feDistantLight {...LIGHT} />
           </feSpecularLighting>
-          <feComposite in="glint" in2="SourceAlpha" operator="in" result="glint" />
+          <feComposite
+            in="glint"
+            in2="SourceAlpha"
+            operator="in"
+            result="glint"
+          />
           <feDiffuseLighting
             in="bump"
             surfaceScale="1.8"
@@ -98,7 +98,12 @@ function ChromeGlobe({ alt, className, style }) {
           >
             <feDistantLight azimuth={LIGHT.azimuth} elevation="65" />
           </feDiffuseLighting>
-          <feBlend in="SourceGraphic" in2="shade" mode="multiply" result="shaded" />
+          <feBlend
+            in="SourceGraphic"
+            in2="shade"
+            mode="multiply"
+            result="shaded"
+          />
           <feComposite
             in="shaded"
             in2="SourceGraphic"
@@ -121,26 +126,13 @@ function ChromeGlobe({ alt, className, style }) {
         </filter>
       </defs>
       <g filter={ref("metal")}>
-        <rect width={w} height={h} fill={ref("horizon")} mask={ref("stencil")} />
+        <rect
+          width={w}
+          height={h}
+          fill={ref("horizon")}
+          mask={ref("stencil")}
+        />
       </g>
     </svg>
-  );
-}
-
-export function GlobeMark({ fill = "chrome", alt = "", className, style }) {
-  if (fill === "chrome" || !FILLS[fill]) {
-    return <ChromeGlobe alt={alt} className={className} style={style} />;
-  }
-  return (
-    <span
-      role={alt ? "img" : undefined}
-      aria-label={alt || undefined}
-      aria-hidden={alt ? undefined : true}
-      className={cn("y2k-mark inline-block shrink-0", FILLS[fill], className)}
-      style={{
-        ...spriteStyle("StarGlobe", "2em", "1em", "mask"),
-        ...style,
-      }}
-    />
   );
 }

@@ -1,4 +1,5 @@
-import { Frame, PageTitle, SectionTitle } from "@/components/site/text";
+import { Section } from "@/components/site/section";
+import { Frame, PageTitle } from "@/components/site/text";
 import { Listings } from "@/components/about/listings";
 import { resolveLink, summarizeEntry } from "@/lib/pages";
 import { Explorer } from "@/components/about/explorer";
@@ -17,7 +18,7 @@ export function AboutPage() {
   });
 
   return (
-    <Frame data-face="about" className="flex flex-col gap-y-20 pt-8">
+    <Frame face="about" className="flex flex-col gap-y-20 pt-8">
       <section aria-labelledby="101">
         <PageTitle
           id="101"
@@ -32,18 +33,9 @@ export function AboutPage() {
         <Explorer folders={folders} />
       </section>
 
-      <section
-        aria-labelledby="timeline-heading"
-        className="flex flex-col gap-y-5"
-      >
-        <SectionTitle
-          id="timeline-heading"
-          title="Timeline"
-          color="blue"
-          meta="2019 - NOW"
-        />
+      <Section id="timeline-heading" title="Timeline" meta="2019 - NOW">
         <Listings items={timeline} />
-      </section>
+      </Section>
 
       <SayHi />
     </Frame>

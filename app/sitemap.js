@@ -8,6 +8,8 @@ export default function sitemap() {
   const pages = [
     { path: "", changeFrequency: "weekly", priority: 1 },
     { path: "/about", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/contact", changeFrequency: "yearly", priority: 0.5 },
+    { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
     { path: "/coding", changeFrequency: "monthly", priority: 0.5 },
     { path: "/film", changeFrequency: "monthly", priority: 0.5 },
     { path: "/lightshows", changeFrequency: "monthly", priority: 0.5 },

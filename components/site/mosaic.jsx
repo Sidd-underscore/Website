@@ -3,13 +3,6 @@
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
-/*
-  Text in teletext graphics. Each character cell is two sixels wide and
-  three tall; a sixel is on where the text covers more than half of it.
-  The sixels take the element's text colour.
-*/
-
-/** Which sixels the image covers, sampled down to the grid. */
 function sample(image, width, height) {
   const canvas = document.createElement("canvas");
   canvas.width = width;
@@ -69,7 +62,7 @@ export function MosaicText({
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    // Set ten times the grid's size, then sampled down to it.
+
     const escaped = String(text)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")

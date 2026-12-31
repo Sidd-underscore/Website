@@ -11,17 +11,22 @@ import {
   useSyncExternalStore,
 } from "react";
 import { cn } from "@/lib/utils";
-import { SiteContext, isTyping, useReducedMotion } from "@/components/site/state";
+import {
+  SiteContext,
+  isTyping,
+  useReducedMotion,
+} from "@/components/site/state";
+import { Cursor, Frame } from "@/components/site/text";
+import { Grille } from "@/components/ui/pixel-art";
 import { PixelIcon } from "@/components/ui/pixel-icon";
 import { RemoteDock } from "@/components/site/remote-dock";
 
 const BADGE =
-  "relative flex h-[32px] w-full items-center gap-x-[4px] overflow-hidden whitespace-nowrap hover:outline-2 aria-[current=page]:outline-2 aria-[current=page]:outline-offset-2 hover:outline-offset-2 aria-[current=page]:outline-paper hover:outline-paper hover:outline-dashed";
+  "relative flex h-[32px] w-full items-center gap-x-[4px] overflow-hidden whitespace-nowrap hover:outline-2 aria-[current=page]:outline-2 aria-[current=page]:outline-offset-2 hover:outline-offset-2 aria-[current=page]:outline-ink hover:outline-ink hover:outline-dashed";
 
 const BADGES = {
   blue: {
-    className:
-      "justify-center bg-blue px-[4px] text-paper",
+    className: "justify-center bg-blue px-[4px] text-paper",
     face: (key) => (
       <>
         <span className="text-title font-bold tracking-tight uppercase">
@@ -34,13 +39,12 @@ const BADGES = {
     ),
   },
   green: {
-    className:
-      "border border-green bg-ink text-green",
+    className: "border border-green bg-ink text-green",
     face: (key) => (
       <>
         <span className="pixel flex-1 px-[0.4ch] text-center">
           {key.label.toUpperCase()}
-          <span aria-hidden="true" className="glyph-cursor" />
+          <Cursor />
         </span>
         <span className="pixel bg-green text-ink hidden h-full items-center px-[0.4ch] md:flex">
           P{key.number}
@@ -49,11 +53,10 @@ const BADGES = {
     ),
   },
   yellow: {
-    className:
-      "justify-center bg-yellow px-[4px] text-ink",
+    className: "justify-center bg-yellow px-[4px] text-ink",
     face: (key) => (
       <>
-        <span className="poster text-title leading-none">{key.label}</span>
+        <span className="font-poster text-title leading-none">{key.label}</span>
         <span className="pixel text-yellow bg-ink hidden px-[0.2ch] leading-none md:inline">
           P{key.number}
         </span>
@@ -61,11 +64,10 @@ const BADGES = {
     ),
   },
   magenta: {
-    className:
-      "justify-center bg-magenta px-[4px] text-ink",
+    className: "justify-center bg-magenta px-[4px] text-ink",
     face: (key) => (
       <>
-        <PixelIcon name="play" size={0.6} className="shrink-0" />
+        <PixelIcon name="play" size={0.6} />
         <span className="text-title font-bold uppercase">{key.label}</span>
         <span className="pixel text-magenta bg-ink hidden px-[0.2ch] leading-none md:inline">
           P{key.number}
@@ -201,7 +203,6 @@ export function SiteShell({ directory, badgePages, children }) {
           return;
         }
 
-
         setSearching((value) =>
           value === null ? null : value >= 899 ? 100 : value + 1,
         );
@@ -252,26 +253,39 @@ export function SiteShell({ directory, badgePages, children }) {
         Skip to content
       </a>
 
-      <header className="border-line bg-ink sticky top-0 z-40 border-b">
-        <div className="page-frame pixel flex flex-wrap items-center gap-x-[1.5ch] gap-y-1 py-1 whitespace-nowrap">
-          <NextLink href="/">
-            <svg viewBox="0 0 260 16" preserveAspectRatio="none" className="w-full">
-              <text
-                x="0"
-                y="17"
-                textLength="260"
-                lengthAdjust="spacingAndGlyphs"
-                className="fill-paper hover:fill-yellow font-sans font-bold tracking-tighter italic"
-              >
-                SIDD.STUDIO
-              </text>
+      <header className="bg-win text-ink shadow-win-raised focus-dotted-ink sticky top-0 z-40">
+        <Frame className="pixel flex flex-wrap items-center gap-x-4 gap-y-2 py-2 whitespace-nowrap">
+          <NextLink
+            href="/"
+            aria-label="sidd.studio"
+            className="group w-44 shrink-0 md:w-56"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 262 18"
+              className="h-auto w-full font-sans text-[20px] font-bold tracking-tighter italic"
+            >
+              {["fill-paper", "fill-ink group-hover:fill-blue"].map(
+                (fill, layer) => (
+                  <text
+                    key={fill}
+                    x={1 - layer}
+                    y={17 - layer}
+                    textLength="260"
+                    lengthAdjust="spacingAndGlyphs"
+                    className={fill}
+                  >
+                    SIDD.STUDIO
+                  </text>
+                ),
+              )}
             </svg>
           </NextLink>
+          <span className="min-w-0 flex-1">
+            <Grille />
+          </span>
 
-          <nav
-            aria-label="Sections"
-            className="order-last w-full md:order-0 md:ml-auto md:w-auto"
-          >
+          <nav aria-label="Sections" className="w-full md:w-auto">
             <ul className="flex items-center gap-x-1.5 md:gap-x-2.5">
               {badgePages.map((key) => {
                 const page = directory.find(
@@ -295,7 +309,7 @@ export function SiteShell({ directory, badgePages, children }) {
               })}
             </ul>
           </nav>
-        </div>
+        </Frame>
       </header>
 
       <RemoteDock

@@ -1,69 +1,73 @@
 "use client";
 
-import NextLink from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
-import { buttonClass, textColour } from "@/components/site/text";
+import { field } from "@/lib/colors";
+import { Button } from "@/components/ui/button";
 import { FileIcon } from "@/components/ui/file-icon";
 import { Photo } from "@/components/ui/photo";
-import { WinFrame } from "@/components/ui/win-frame";
+import { WinButton } from "@/components/ui/win-button";
+import { WinFrame, WinWell } from "@/components/ui/win-frame";
 import { DropMenu, MenuGroup, MenuItem } from "@/components/ui/drop-menu";
 import { Helper } from "@/components/about/helper";
 import { useReducedMotion } from "@/components/site/state";
-
-const OUTLINE = {
-  green: "outline-green",
-  yellow: "outline-yellow",
-  magenta: "outline-magenta",
-  red: "outline-red",
-};
 
 function opensAt(item) {
   return item.external ? item.number : `P${item.number}`;
 }
 
+// The site's buttons turn white when pointed at, which would vanish here.
+const ON_PAPER = "hover:border-ink hover:bg-ink hover:text-paper";
+
 function FileView({ folder, item }) {
-  const Anchor = item.external ? "a" : NextLink;
   return (
     <div className="flex flex-col gap-y-4">
       <h3 className="text-title leading-tight font-bold">{item.title}</h3>
 
       {item.image ? (
-        <Photo
-          src={item.image}
-          alt=""
-          sizes="(min-width: 64rem) 30vw, 100vw"
-          eager
-        />
+        <WinWell className="p-0.5">
+          <Photo
+            src={item.image}
+            alt=""
+            frame={false}
+            light
+            sizes="(min-width: 64rem) 30vw, 100vw"
+            eager
+          />
+        </WinWell>
       ) : null}
-      <p className={cn("pixel uppercase", textColour(folder.color))}>
+      <p
+        className={cn("pixel w-fit px-[0.5ch] uppercase", field(folder.color))}
+      >
         {item.meta}
       </p>
-      <p className="text-mute">{item.text}</p>
+      <p>{item.text}</p>
       <div className="flex flex-wrap gap-3">
         {item.href ? (
-          <Anchor
+          <Button
             href={item.href}
-            {...(item.external ? { target: "_blank", rel: "noreferrer" } : {})}
-            className={buttonClass("solid", folder.color)}
+            newTab={item.external}
+            color={folder.color}
+            className={ON_PAPER}
           >
             Open {opensAt(item)}
-            {item.external ? (
-              <span className="sr-only"> (opens in a new tab)</span>
-            ) : null}
-          </Anchor>
+          </Button>
         ) : null}
-        <NextLink href={folder.href} className={buttonClass("outline")}>
+        <Button
+          variant="outline"
+          href={folder.href}
+          className={cn("border-ink text-ink", ON_PAPER)}
+        >
           Go to {folder.name} page
-          <span className={textColour(folder.color)}>P{folder.number}</span>
-        </NextLink>
+          <span>P{folder.number}</span>
+        </Button>
       </div>
     </div>
   );
 }
 
-function FileTile({ item, color, selected, focusable, onSelect, onOpen, id }) {
+function FileTile({ item, selected, focusable, onSelect, onOpen, id }) {
   return (
     <li
       id={id}
@@ -76,10 +80,10 @@ function FileTile({ item, color, selected, focusable, onSelect, onOpen, id }) {
     >
       <span
         className={cn(
-          "win-sunken bg-win-light block w-full p-0.5 outline-offset-2",
+          "bg-win-light shadow-win-sunken block w-full p-0.5 outline-offset-2",
           selected
-            ? cn("outline-2 outline-solid", OUTLINE[color])
-            : "group-hover:outline-paper/50 group-hover:outline-1 group-hover:outline-solid",
+            ? "outline-blue outline-2 outline-solid"
+            : "group-hover:outline-ink group-hover:outline-1 group-hover:outline-solid",
         )}
       >
         {item.image ? (
@@ -88,6 +92,7 @@ function FileTile({ item, color, selected, focusable, onSelect, onOpen, id }) {
             alt=""
             ratio="4 / 3"
             frame={false}
+            light
             sizes="12rem"
           />
         ) : (
@@ -99,7 +104,7 @@ function FileTile({ item, color, selected, focusable, onSelect, onOpen, id }) {
       <span
         className={cn(
           "line-clamp-2 px-[0.5ch] text-center text-sm leading-snug",
-          selected ? "bg-blue text-paper" : "text-paper",
+          selected && "bg-blue text-paper",
         )}
       >
         {item.title}
@@ -252,23 +257,22 @@ export function Explorer({ folders }) {
           {folders.map((entry) => {
             const current = entry.id === folderId;
             return (
-              <button
+              <WinButton
                 key={entry.id}
                 id={`${id}-tab-${entry.id}`}
-                type="button"
                 role="tab"
                 aria-selected={current}
                 aria-controls={`${id}-panel`}
                 tabIndex={current ? 0 : -1}
                 onClick={() => openFolder(entry.id)}
-                className="win-button flex shrink-0 items-center gap-x-[0.6ch] px-[1ch] py-1 uppercase"
+                className="flex shrink-0 items-center px-[1ch] py-1 uppercase"
               >
                 <span className="flex items-center gap-x-[0.6ch]">
                   <FileIcon kind="folder" color={entry.color} />
                   {entry.name}
                   <span className="text-win-shade">{entry.number}</span>
                 </span>
-              </button>
+              </WinButton>
             );
           })}
         </div>
@@ -277,16 +281,15 @@ export function Explorer({ folders }) {
           // for pointers and touch.
           <div aria-hidden="true" className="flex shrink-0">
             {tabArrows.map(({ step, glyph, enabled }) => (
-              <button
+              <WinButton
                 key={step}
-                type="button"
                 tabIndex={-1}
                 disabled={!enabled}
                 onClick={() => scrollTabs(step)}
-                className="win-button disabled:text-win-shade disabled:hover:bg-win flex w-[1.5rem] items-center justify-center text-[0.7em] leading-none disabled:cursor-default"
+                className="disabled:text-win-shade disabled:hover:bg-win flex w-[1.5rem] items-center justify-center text-[0.7em] leading-none disabled:cursor-default"
               >
                 <span>{glyph}</span>
-              </button>
+              </WinButton>
             ))}
           </div>
         ) : null}
@@ -300,7 +303,7 @@ export function Explorer({ folders }) {
           buttonProps={{
             "aria-labelledby": `${id}-address ${id}-path`,
           }}
-          buttonClassName="win-sunken bg-paper text-ink flex min-w-0 flex-1 cursor-pointer items-stretch p-[2px] text-left"
+          buttonClassName="bg-paper text-ink shadow-win-sunken flex min-w-0 flex-1 cursor-pointer items-stretch p-[2px] text-left"
           trigger={
             <>
               <span
@@ -311,7 +314,7 @@ export function Explorer({ folders }) {
               </span>
               <span
                 aria-hidden="true"
-                className="win-raised flex w-[1.2rem] shrink-0 items-center justify-center text-[0.7em] leading-none"
+                className="bg-win text-ink shadow-win-raised flex w-[1.2rem] shrink-0 items-center justify-center text-[0.7em] leading-none"
               >
                 {"\u25bc"}
               </span>
@@ -350,7 +353,6 @@ export function Explorer({ folders }) {
       title={`C:\\Sidd\\${folder.name}`}
       icon={<FileIcon kind="folder" color={folder.color} />}
       toolbar={toolbar}
-      bodyClassName="win-screen"
       status={[
         `${items.length} object(s), 1 selected`,
         item.href ? opensAt(item) : `P${folder.number}`,
@@ -360,11 +362,11 @@ export function Explorer({ folders }) {
         id={`${id}-panel`}
         role="tabpanel"
         aria-labelledby={`${id}-tab-${folder.id}`}
-        className="text-paper grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-8 p-4 sm:p-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+        className="grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-8 p-4 sm:p-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
       >
         <div
           ref={viewRef}
-          className="lg:border-line scroll-mt-24 lg:border-r lg:pr-8"
+          className="lg:border-win-shade scroll-mt-4 lg:border-r lg:pr-8"
         >
           <FileView key={item.key} folder={folder} item={item} />
         </div>
@@ -381,7 +383,6 @@ export function Explorer({ folders }) {
                 key={entry.key}
                 id={tileId(entry.key)}
                 item={entry}
-                color={folder.color}
                 selected={entryIndex === index}
                 focusable={entryIndex === index}
                 onSelect={() => select(entry.key)}

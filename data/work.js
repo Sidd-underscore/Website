@@ -1,4 +1,5 @@
 import { Link } from "@/components/ui/link";
+import { VideoEmbed } from "@/components/ui/video-embed";
 
 export const work = [
   {
@@ -61,13 +62,10 @@ export const work = [
         </p>
 
         <p>Watch our latest video:</p>
-        <div className="relative h-0 pb-[56.25%]">
-          <iframe
-            src="https://www.youtube.com/embed?listType=playlist&list=UU8HgNe4HEmo6LhtVmjUzmww"
-            title="The Madeleine Parish's latest livestream"
-            className="absolute top-0 left-0 h-full w-full border-2 border-paper"
-          />
-        </div>
+        <VideoEmbed
+          playlist="UU8HgNe4HEmo6LhtVmjUzmww"
+          title="The Madeleine Parish's latest livestream"
+        />
       </div>
     ),
   },

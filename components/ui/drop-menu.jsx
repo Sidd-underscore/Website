@@ -122,7 +122,7 @@ export function DropMenu({
               if (event.target.closest("[data-closes]")) close(true);
             }}
             className={cn(
-              "win-raised absolute top-full left-0 z-40 mt-1 max-h-[min(24rem,60vh)] w-max max-w-[calc(100vw-2rem)] min-w-56 overflow-y-auto p-1",
+              "bg-win text-ink shadow-win-raised absolute top-full left-0 z-40 mt-1 max-h-[min(24rem,60vh)] w-max max-w-[calc(100vw-2rem)] min-w-56 overflow-y-auto p-1",
               menuClassName,
             )}
           >

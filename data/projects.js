@@ -1,5 +1,5 @@
-import Image from "next/image";
-import { LoopVideo } from "@/components/ui/loop-video";
+import { Caption, Figure } from "@/components/ui/prose";
+import { VideoEmbed } from "@/components/ui/video-embed";
 import { ChicagoPlayer } from "@/components/film/chicago-player";
 import { CHICAGO, HOLE_IN_THE_SOCK_URL } from "@/data/films";
 import { technologyInformation } from "@/data/technologies";
@@ -93,12 +93,11 @@ export const projects = [
     featuredImage: prep_map,
     longDescription: (
       <>
-        <div className="prose prose-neutral prose-blockquote:before:content-[''] prose-blockquote:after:content-[''] prose-code:before:content-[''] prose-code:after:content-['']">
           <p className="bg-blue text-paper px-[1ch]">
             <strong>HONORABLE MENTION</strong> in the 2025 Congressional App
             Challenge, Oregon&apos;s First Congressional District.{" "}
             <Link
-              className="text-paper hover:bg-paper hover:text-ink"
+              className="text-paper"
               href="https://bonamici.house.gov/media/press-releases/bonamici-announces-winner-oregons-first-congressional-districts-2025"
             >
               Read the announcement
@@ -259,15 +258,12 @@ export const projects = [
 
           <h2>Video Overview</h2>
 
-          <div className="border-paper my-8 aspect-video w-full overflow-hidden border-2">
-            <iframe
-              className="h-full w-full"
-              src="https://www.youtube.com/embed/TyQanUBuZEQ"
-              title="PREP - Congressional App Challenge Submission"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-          </div>
+          <VideoEmbed
+            id="TyQanUBuZEQ"
+            title="PREP - Congressional App Challenge Submission"
+            poster="https://i.ytimg.com/vi/TyQanUBuZEQ/maxresdefault.jpg"
+            className="my-8"
+          />
 
           <p className="text-cyan">
             Developed by Brian Wei and Siddharth Modha for the 2025
@@ -276,7 +272,6 @@ export const projects = [
               Recognized by Congresswoman Suzanne Bonamici.
             </Link>
           </p>
-        </div>
       </>
     ),
   },
@@ -294,7 +289,6 @@ export const projects = [
     longDescription: (
       <>
         <h2>Highlights</h2>
-        <div className="mb-4 w-full space-x-4">
           <PhotoGallery
             photos={[
               <ProductImage
@@ -389,12 +383,10 @@ export const projects = [
               />,
             ]}
           />
-          <p className="caption">
+          <Caption>
             <Link href="https://resolvedtools.com">resolvedtools.com</Link>
-          </p>
-        </div>
+          </Caption>
 
-        <div className="prose prose-neutral prose-blockquote:before:content-[''] prose-blockquote:after:content-[''] prose-code:before:content-[''] prose-code:after:content-['']">
           <p>
             RESOLVED started as a single editing toolkit for DaVinci Resolve,
             trusted by thousands of professional editors. As the brand grew, we
@@ -444,7 +436,6 @@ export const projects = [
             editors, with 2,500+ customers and a 4.9/5 average rating across its
             products, and I am incredibly proud of the work we have done.
           </p>
-        </div>
       </>
     ),
     featuredImage: resolved_hero,
@@ -462,7 +453,6 @@ export const projects = [
     longDescription: (
       <>
         <h2>Highlights</h2>
-        <div className="w-full space-x-4">
           <PhotoGallery
             photos={[
               <ProductImage key="amelie_fish_dead" src={amelie_fish_dead} />,
@@ -508,16 +498,14 @@ export const projects = [
               />,
             ]}
           />
-          <p className="caption">
+          <Caption>
             Some photos by{" "}
             <Link href="https://www.instagram.com/maximillion_photos/">
               the incredible Max Hurwitz
             </Link>
             !
-          </p>
-        </div>
+          </Caption>
 
-        <div className="prose prose-neutral prose-blockquote:before:content-[''] prose-blockquote:after:content-[''] prose-code:before:content-[''] prose-code:after:content-['']">
           <p>
             This was probably the most complicated project I&apos;ve ever taken
             charge of.{" "}
@@ -584,13 +572,13 @@ export const projects = [
                 Below is an animation demonstrating how this process works:
               </p>
 
-              <LoopVideo
+              <Figure
+                video
                 src="/images/projects/2025-amelie-projections/scenery-animation-example.mp4"
                 poster="/images/projects/2025-amelie-projections/scenery-animation-example-poster.jpg"
                 label="An animation of how the scenery was layered together"
                 width={854}
                 height={480}
-                className="border-paper h-auto w-full border-2"
               />
             </li>
 
@@ -609,31 +597,23 @@ export const projects = [
                 effect really paid off!
               </p>
 
-              <Image
+              <Figure
                 src="/images/projects/2025-amelie-projections/thin-air-flyers-fusion.png"
                 alt="Screenshot of the Fusion page in DaVinci Resolve"
                 width={2559}
                 height={1391}
-                className="border-paper h-auto w-full border-2"
+                caption="Please excuse the messy nodes, I did this literally opening night!"
               />
 
-              <p className="caption">
-                Please excuse the messy nodes, I did this literally opening
-                night!
-              </p>
-
-              <LoopVideo
+              <Figure
+                video
                 src="/images/projects/2025-amelie-projections/thin-air-flyers-live.mp4"
                 poster="/images/projects/2025-amelie-projections/thin-air-flyers-live-poster.jpg"
                 label="The finished flyers animation when projected"
                 width={854}
                 height={480}
-                className="border-paper h-auto w-full border-2"
+                caption="Thank you to Richard Mills for taking this video!"
               />
-
-              <p className="caption">
-                Thank you to Richard Mills for taking this video!
-              </p>
             </li>
           </ol>
 
@@ -678,12 +658,11 @@ export const projects = [
             is a reenactment of how the maps, called &quot;surfaces&quot; by
             QLab, looked:
           </p>
-          <Image
+          <Figure
             src="/images/projects/2025-amelie-projections/qlab-maps.png"
             alt="QLab Maps"
             width={1948}
             height={1154}
-            className="border-paper h-auto w-full border-2"
           />
 
           <p>
@@ -709,7 +688,6 @@ export const projects = [
             giving me this opportunity, and the entire cast & amazing crew for
             doing this show with me!!!
           </p>
-        </div>
       </>
     ),
     featuredImage: amelie_confetti,
@@ -734,14 +712,13 @@ export const projects = [
           pretty well.
         </p>
 
-        <p className="mt-2">
+        <p>
           The website includes an interactive features section, or
           &quot;bento&quot; section, an email collection system (that runs using
           Discord webhooks), an about page, and more (including a secret page!).
         </p>
 
-        <h2 className="mt-12">Screenshots</h2>
-        <div className="w-full space-x-4">
+        <h2>Screenshots</h2>
           <PhotoGallery
             photos={[
               <ProductImage key="lhscsa_splash_dark" src={lhscsa_splash} />,
@@ -749,7 +726,6 @@ export const projects = [
               <ProductImage key="lhscsa_about_dark" src={lhscsa_about} />,
             ]}
           />
-        </div>
       </>
     ),
     featuredImage: lhscsa_splash,
@@ -766,7 +742,7 @@ export const projects = [
     type: ["design", "coding", "web app"],
     url: "https://purai.sidd.studio",
     longDescription: (
-      <div className="prose prose-neutral prose-blockquote:before:content-[''] prose-blockquote:after:content-[''] prose-code:before:content-[''] prose-code:after:content-['']">
+      <>
         <blockquote>
           This project has been shutdown. The website is still up and running,
           but the service advertised no longer exists.
@@ -790,7 +766,6 @@ export const projects = [
         </p>
 
         <h2>Screenshots</h2>
-        <div className="w-full space-x-4">
           <PhotoGallery
             photos={[
               <ProductImage
@@ -875,8 +850,7 @@ export const projects = [
               />,
             ]}
           />
-        </div>
-      </div>
+      </>
     ),
     featuredImage: purai_homepage_light,
   },
@@ -889,7 +863,7 @@ export const projects = [
     type: ["browser extension", "coding"],
     url: "https://github.com/Sidd-underscore/cobalt-ext",
     longDescription: (
-      <div className="prose prose-neutral prose-blockquote:before:content-[''] prose-blockquote:after:content-[''] prose-code:before:content-[''] prose-code:after:content-['']">
+      <>
         <blockquote>
           the most convenient way to save what you love, right where you need it
         </blockquote>
@@ -986,30 +960,35 @@ export const projects = [
         <PhotoGallery
           photos={[
             <ProductImage
+              size="large"
               key="cobalt-ext_intro"
               src="https://github.com/Sidd-underscore/cobalt-ext/blob/main/screenshots/intro.png?raw=true"
               alt="cobalt-ext integrates directly with services you already use to make your experience with cobalt.tools even more seamless"
               staticImage={true}
             />,
             <ProductImage
+              size="large"
               key="cobalt-ext_instagram"
               src="https://github.com/Sidd-underscore/cobalt-ext/blob/main/screenshots/yt-videos.png?raw=true"
               alt="supports downloading youtube videos"
               staticImage={true}
             />,
             <ProductImage
+              size="large"
               key="cobalt-ext_yt-shorts"
               src="https://github.com/Sidd-underscore/cobalt-ext/blob/main/screenshots/yt-shorts.png?raw=true"
               alt="supports downloading youtube shorts"
               staticImage={true}
             />,
             <ProductImage
+              size="large"
               key="cobalt-ext_instagram-reels"
               src="https://github.com/Sidd-underscore/cobalt-ext/blob/main/screenshots/instagram-reels.png?raw=true"
               alt="supports downloading instagram reels"
               staticImage={true}
             />,
             <ProductImage
+              size="large"
               key="cobalt-ext_twitter"
               src="https://github.com/Sidd-underscore/cobalt-ext/blob/main/screenshots/twitter-videos.png?raw=true"
               alt="supports downloading twitter videos"
@@ -1034,7 +1013,7 @@ export const projects = [
           <code>cobalt-ext</code> is licensed under the{" "}
           <a href="https://choosealicense.com/licenses/mit/">MIT license</a>
         </p>
-      </div>
+      </>
     ),
     featuredImage: cobalt_ext,
   },
@@ -1049,16 +1028,14 @@ export const projects = [
     longDescription: (
       <>
         <h2>Watch the film</h2>
-        <div className="not-prose pb-6">
+        <div className="not-prose mb-6">
           <ChicagoPlayer />
         </div>
-        <div className="prose prose-neutral">
           <p>
             The full movie is free to{" "}
             <a href={CHICAGO.download.url}>download from Dropbox</a> (
             {CHICAGO.download.size}).
           </p>
-        </div>
       </>
     ),
     featuredImage: { src: CHICAGO.poster, width: 1280, height: 720 },

@@ -1,12 +1,11 @@
 @import "tailwindcss";
+@import "./scrollbars.css";
 
 @plugin "@tailwindcss/typography";
 
 @theme {
   --font-sans:
     var(--font-iosevka), "Iosevka", ui-sans-serif, system-ui, sans-serif;
-  /* VT323 has no dingbats, arrows or legacy-computing blocks: those fall
-     through to Iosevka Charon, which draws all of them. */
   --font-pixel:
     var(--font-vt323), var(--font-iosevka), ui-monospace, "Cascadia Mono",
     Consolas, monospace;
@@ -18,14 +17,12 @@
   --color-paper: #ffffff;
   --color-mute: #a4a9b5;
   --color-edge: #686d79;
-  --color-line: #262930;
+  --color-line: #3a3f4b;
 
   --color-red: #ff3b30;
   --color-green: #45e52c;
   --color-yellow: #ffe121;
   --color-blue: #1f2bff;
-  /* About's blue lifted toward white so it can be read as text on black
-     (5:1, where the field blue is under 3:1). Links to About use it. */
   --color-blue-lit: #626bff;
   --color-magenta: #ff59f2;
   --color-cyan: #00d7ff;
@@ -38,17 +35,13 @@
   --color-win-shade: #808080;
   --color-win-tip: #ffffe1;
 
-  --color-pink: #ff80f2;
   --color-shade: #14161b;
   --color-well: #0b0c0f;
 
-  --text-badge: 0.75rem; /* words on the 88x31 badges */
-  --text-chip: 0.95rem; /* page numbers on the badges */
   --text-caption: 1.05rem; /* pixel captions and labels */
   --text-body-lg: 1.15rem; /* notices, a section's opening paragraph */
   --text-title: 1.3rem; /* names of entries, cards and stories */
   --text-lede: 1.4rem; /* the line beside or under a page title */
-  --text-head: 1.6rem; /* column heads, the remote's readout */
 
   --shadow-win-raised:
     inset -1px -1px var(--color-ink), inset 1px 1px var(--color-paper),
@@ -59,554 +52,187 @@
   --shadow-win-pressed:
     inset -1px -1px var(--color-paper), inset 1px 1px var(--color-ink),
     inset -2px -2px var(--color-win-light), inset 2px 2px var(--color-win-shade);
+  --shadow-win-etched:
+    1px 1px 0 var(--color-paper), inset 1px 1px 0 var(--color-paper);
+  --shadow-key: 2px 2px 0 var(--color-yellow);
 
   --ease-step: steps(2);
-  --ease-cut: steps(1);
 
-  --radius-xs: 0;
-  --radius-sm: 0;
-  --radius-md: 0;
-  --radius-lg: 0;
-  --radius-xl: 0;
-  --radius-2xl: 0;
-  --radius-full: 0;
-}
+  --animate-blink: blink 1s steps(1) infinite;
+  --animate-pop: pop 160ms steps(2) both;
+  --animate-hop: hop 420ms steps(1);
+  --animate-drop: drop 600ms steps(1) infinite;
+  --animate-wipe-right: wipe-right 160ms steps(4) both;
+  --animate-wipe-down: wipe-down 160ms steps(4) both;
+  --animate-helper-eyes: helper-eyes 4.6s steps(1) infinite;
+  --animate-helper-brows: helper-brows 9s steps(1) infinite;
+  --animate-helper-bob: helper-bob 2.4s steps(1) infinite;
+  --animate-helper-balloon: helper-balloon 180ms steps(3) both;
+  --animate-scramble:
+    scramble-drift 18s linear infinite, scramble-flicker 5s steps(8) infinite;
 
-:root {
-  --fs: 17px;
-  --gutter: 16px;
-  --radius: 0;
-  --measure: calc(min(100vw, 1480px) - 2 * var(--gutter) - 1rem);
-  --motion-snap: 100ms;
-  --motion-lift: 120ms;
-  --motion-in: 160ms;
-}
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
 
-@media (width >= 48rem) {
-  :root {
-    --fs: 18px;
-    --gutter: 28px;
+  @keyframes pop {
+    from {
+      scale: 1.5;
+    }
+  }
+
+  @keyframes hop {
+    33% {
+      translate: 0 -3px;
+    }
+    66% {
+      translate: 0 -1px;
+    }
+  }
+
+  @keyframes drop {
+    50% {
+      translate: 0 2px;
+    }
+  }
+
+  @keyframes wipe-right {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes wipe-down {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes helper-eyes {
+    0%,
+    94%,
+    100% {
+      scale: 1 1;
+    }
+    96% {
+      scale: 1 0.12;
+    }
+  }
+
+  @keyframes helper-brows {
+    0%,
+    60%,
+    68%,
+    100% {
+      translate: 0 0;
+    }
+    62% {
+      translate: 0 -2px;
+    }
+  }
+
+  @keyframes helper-bob {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -2px;
+    }
+  }
+
+  @keyframes helper-balloon {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+
+  @keyframes scramble-drift {
+    from {
+      transform: translateX(-18%);
+    }
+    to {
+      transform: translateX(-3%);
+    }
+  }
+
+  @keyframes scramble-flicker {
+    0%,
+    100% {
+      opacity: 0.7;
+    }
+    12% {
+      opacity: 0.9;
+    }
+    13% {
+      opacity: 0.25;
+    }
+    14% {
+      opacity: 0.8;
+    }
+    45% {
+      opacity: 0.65;
+    }
+    46% {
+      opacity: 0.95;
+    }
+    47% {
+      opacity: 0.35;
+    }
+    48% {
+      opacity: 0.8;
+    }
   }
 }
 
-@media (width >= 48rem) {
-  html {
-    scroll-padding-top: 4rem;
-  }
-}
+/* face-code:text-green applies on a page whose Frame has face="code". */
+@custom-variant face-about ([data-face="about"] &);
+@custom-variant face-code ([data-face="code"] &);
+@custom-variant face-lights ([data-face="lights"] &);
+@custom-variant face-film ([data-face="film"] &);
 
-@media (width >= 96rem) {
-  :root {
-    --fs: 19px;
-    --gutter: 40px;
-  }
-}
+@custom-variant lifted (&:is(:hover, :focus-visible):not(:active, :disabled));
 
-@layer base {
-  /* Square corners everywhere. */
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-line);
-    border-radius: 0 !important;
-  }
+@custom-variant pressed (&:is(:active, [aria-pressed="true"], [aria-expanded="true"], [aria-selected="true"]));
 
-  html {
-    font-size: var(--fs);
-    background: var(--color-ink);
-    color: var(--color-paper);
-    color-scheme: dark;
-    scroll-padding-top: 5.5rem; /* two header rows on a phone */
-    scroll-padding-bottom: 1rem;
-    -webkit-text-size-adjust: 100%;
-  }
-
-  body {
-    font-size: 1rem;
-    line-height: 1.55;
-    font-synthesis: style;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  ::selection {
-    background: var(--color-yellow);
-    color: var(--color-ink);
-  }
-
-  input,
-  textarea,
-  [contenteditable] {
-    caret-color: var(--color-yellow);
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--color-yellow);
-    outline-offset: 2px;
-  }
-
-  b,
-  strong {
-    font-weight: 700;
-  }
-
-  p,
-  li {
-    text-wrap: pretty;
-  }
-
-  canvas {
-    image-rendering: pixelated;
-  }
-}
+@custom-variant pointed (:is(a, button, summary):is(:hover, :focus-visible) &);
 
 @utility pixel {
-  font-family: var(--font-pixel);
-  font-size: 1.25rem;
-  line-height: 1.2;
-  letter-spacing: 0;
-  font-variant-numeric: tabular-nums;
-  -webkit-font-smoothing: none;
+  @apply font-pixel text-xl leading-[1.2] tracking-normal;
 }
 
-.font-pixel {
+@utility font-pixel {
   -webkit-font-smoothing: none;
   font-variant-numeric: tabular-nums;
 }
 
-@utility page-title {
-  font-weight: 700;
-  text-transform: uppercase;
-  line-height: 0.92;
-  letter-spacing: -0.01em;
-  font-size: min(
-    8rem,
-    calc(var(--measure) / (var(--longest, 8) * 0.54)),
-    max(calc(var(--measure) / (var(--chars, 8) * 0.54)), 2.5rem)
-  );
-}
-
-@utility section-title {
-  font-weight: 700;
-  text-transform: uppercase;
-  line-height: 1.05;
-  letter-spacing: -0.005em;
-  font-size: clamp(1.6rem, 1.1rem + 1.8vw, 2.8rem);
-}
-
-.face-title {
-  font-size: clamp(3rem, 0.5rem + 11vw, 11rem);
-  line-height: 0.9;
-  overflow-wrap: anywhere;
-}
-
-.face-about {
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-}
-
-.face-code {
-  font-family: var(--font-pixel);
-  font-weight: 400;
-  text-transform: uppercase;
-  font-size: clamp(3.75rem, 0.5rem + 14vw, 14rem);
-  line-height: 0.85;
-  -webkit-font-smoothing: none;
-}
-
-/* The badge's ▌ cursor, drawn as a block so it sits on the baseline at any size. */
-.face-code .glyph-cursor::after {
-  content: "";
-  display: inline-block;
-  width: 0.42em;
-  height: 0.62em;
-  margin-left: 0.08em;
-  background: currentColor;
-  vertical-align: baseline;
-}
-
-.face-lights {
-  font-family: var(--font-poster);
-  font-weight: 400;
-  font-size: clamp(4rem, 1rem + 14vw, 14rem);
-  line-height: 0.8;
-}
-
-.face-film {
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-}
-
-.face-number {
-  font-family: var(--font-pixel);
-  font-size: clamp(1.6rem, 1rem + 2.5vw, 3.5rem);
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  -webkit-font-smoothing: none;
-}
-
-[data-face="about"] .section-title {
-  width: fit-content;
-  background: var(--color-blue);
-  color: var(--color-paper);
-  padding: 0.05em 0.3em 0.1em;
-}
-
-[data-face="code"] .section-title {
-  font-family: var(--font-pixel);
-  font-weight: 400;
-  color: var(--color-green);
-  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.6rem);
-  line-height: 1;
-  -webkit-font-smoothing: none;
-}
-
-[data-face="lights"] .section-title {
-  font-family: var(--font-poster);
-  font-weight: 400;
-  text-transform: none;
-  color: var(--color-yellow);
-  font-size: clamp(2.4rem, 1.6rem + 3vw, 4.4rem);
-  line-height: 0.9;
-}
-
-[data-face="film"] .section-title {
-  color: var(--color-magenta);
-  letter-spacing: 0.12em;
-}
-
-/* The shared sections take the page's colour. */
-/* About is the Windows title-bar blue. Blue text can't be read on black,
-   so its hover (text) is paper; links to About use --color-blue-lit. */
-[data-face="about"],
-[data-accent="blue"] {
-  --color-accent: var(--color-blue);
-  --color-accent-hover: var(--color-paper);
-}
-
-[data-accent="red"] {
-  --color-accent: var(--color-red);
-  --color-accent-hover: var(--color-red);
-}
-
-[data-face="code"],
-[data-accent="green"] {
-  --color-accent: var(--color-green);
-  --color-accent-hover: var(--color-green);
-}
-
-[data-face="lights"],
-[data-accent="yellow"] {
-  --color-accent: var(--color-yellow);
-  --color-accent-hover: var(--color-yellow);
-}
-
-[data-face="film"],
-[data-accent="magenta"] {
-  --color-accent: var(--color-magenta);
-  --color-accent-hover: var(--color-magenta);
-}
-
-/* On the blue field the square marker would vanish; the field is the marker. */
-[data-face="about"] .section-title > [aria-hidden="true"]:first-child {
-  display: none;
-}
-
-/* Page frame: content sits inside the gutters, the screen stays black. */
-.page-frame {
-  width: 100%;
-  max-width: 1480px;
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-
-/* A dotted leader between a label and its page number. Its row of dots has
-   no intrinsic width, so it fills a line without ever widening one. */
-.leader {
-  flex: 1 1 0;
-  min-width: 1ch;
-  contain: inline-size;
-  overflow: hidden;
-  white-space: nowrap;
-  color: var(--color-edge);
-}
-
-.leader::before {
-  content: "................................................................................................................................";
-}
-
-/* The bar that fills while a page waits to turn over, drawn as a Windows 98
-   progress bar: a sunken well that fills a block at a time (8px blocks, 2px
-   gaps). It drives the turn: when the last block lands, the next page comes
-   up. FlipProgress counts how many blocks fit and sets the steps, so keep
-   the sizes here in step with components/site/live.jsx. */
-.win-progress {
-  height: 18px;
-  padding: 4px;
-  background: var(--color-well);
-  box-shadow: var(--shadow-win-sunken);
-}
-
-.win-progress-fill {
-  width: calc(var(--blocks, 0) * 10px);
-  height: 100%;
-  mask-image: repeating-linear-gradient(
-    to right,
-    #000 0 8px,
-    transparent 8px 10px
-  );
-  animation: win-progress var(--flip, 6s) both;
-}
-
-@keyframes win-progress {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .win-progress-fill {
-    animation: none;
-    visibility: hidden;
-  }
-}
-
-/* Checkerboard, the pattern a 50% dither leaves behind. */
-.checker-surface {
-  background-color: var(--color-ink);
+@utility checker-* {
   background-image: conic-gradient(
-    var(--checker, var(--color-blue)) 25%,
+    --value(--color-*, [color]) 25%,
     transparent 0 50%,
-    var(--checker, var(--color-blue)) 0 75%,
+    --value(--color-*, [color]) 0 75%,
     transparent 0
   );
-  background-size: 0.6rem 0.6rem;
 }
 
-/* Two rows of checkers under a page title, in the page's colour. */
-.checker-strip {
-  height: 10px;
-  background-image: conic-gradient(
-    currentColor 25%,
-    transparent 0 50%,
-    currentColor 0 75%,
-    transparent 0
-  );
-  background-size: 10px 10px;
+@utility focus-dotted-* {
+  --focus-ring: 1px dotted --value(--color-*);
 }
 
-/* Where a photograph is still loading, or has transparent edges, a dark
-   checker shows through, the way an image editor shows nothing. */
-.photo-ground {
-  background-color: var(--color-ink);
-  background-image: conic-gradient(
-    var(--color-shade) 25%,
-    transparent 0 50%,
-    var(--color-shade) 0 75%,
-    transparent 0
-  );
-  background-size: 16px 16px;
+@utility focus-inset-* {
+  --focus-offset: calc(--value(integer) * -1px);
 }
 
-/* Microinteractions. Colour changes stay instant, the way a teletext screen
-   redraws. Things that move travel in two quick frames, so a press reads
-   as a mechanical key going down rather than a fade. */
-@layer components {
-  .key-lift {
-    transition:
-      translate var(--motion-snap) var(--ease-step),
-      box-shadow var(--motion-snap) var(--ease-step);
-  }
-
-  .key-lift:where(:hover, :focus-visible):not(
-      :disabled,
-      [aria-disabled="true"]
-    ) {
-    translate: -2px -2px;
-    box-shadow: 2px 2px 0 var(--key-shadow, var(--color-yellow));
-  }
-
-  .key-lift:active:not(:disabled, [aria-disabled="true"]) {
-    translate: 0 0;
-    box-shadow: 0 0 0 transparent;
-    transition-duration: 0ms;
-  }
-
-  /* A photograph's frame, which lights up when the photo is a link. */
-  .photo-frame {
-    border: 2px solid var(--color-paper);
-  }
-
-  .photo-frame img {
-    transition: scale 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-
-  :is(a, button):where(:hover, :focus-visible) .photo-frame {
-    border-color: var(--color-yellow);
-  }
-
-  :is(a, button):hover .photo-frame img {
-    scale: 1.035;
-  }
-}
-
-/* Pixel icons that move. Each move is two or three frames, never a tween,
-   so the icons stay pixels. Hover moves play while the pointer is on the
-   control; the rest play once, when an icon first appears. */
-:is(a, button):where(:hover, :focus-visible) [data-icon="external"] {
-  translate: 2px -2px;
-}
-
-:is(a, button):where(:hover, :focus-visible) [data-icon="arrow"] {
-  translate: 3px 0;
-}
-
-[data-icon="external"],
-[data-icon="arrow"],
-[data-icon="close"],
-[data-icon="down"] {
-  transition:
-    translate var(--motion-snap) var(--ease-step),
-    rotate var(--motion-lift) var(--ease-step);
-}
-
-:is(a, button):where(:hover, :focus-visible) [data-icon="close"] {
-  rotate: 90deg;
-}
-
-[data-state="open"] [data-icon="down"],
-details[open] > summary [data-icon="down"] {
-  rotate: 180deg;
-}
-
-/* A row that opens: its arrow leans the way it will go when pointed at. */
-summary:where(:hover, :focus-visible) [data-icon="down"] {
-  translate: 0 2px;
-}
-
-details[open] > summary:where(:hover, :focus-visible) [data-icon="down"] {
-  translate: 0 -2px;
-}
-
-/* The envelope hops when the link to it is under the pointer. */
-:is(a, button):hover [data-icon="mail"] {
-  animation: pi-hop 420ms steps(1);
-}
-
-@keyframes pi-hop {
-  33% {
-    translate: 0 -3px;
-  }
-  66% {
-    translate: 0 -1px;
-  }
-}
-
-/* The download arrow keeps dropping while it's pointed at. */
-:is(a, button):hover [data-icon="download"] {
-  animation: pi-drop 600ms steps(1) infinite;
-}
-
-@keyframes pi-drop {
-  50% {
-    translate: 0 2px;
-  }
-}
-
-/* A tick draws in left to right; play and pause pop as they swap. */
-[data-icon="check"] {
-  animation: pi-draw var(--motion-in) steps(4) both;
-}
-
-@keyframes pi-draw {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-[data-icon="play"],
-[data-icon="pause"] {
-  animation: pi-pop var(--motion-in) var(--ease-step) both;
-}
-
-@keyframes pi-pop {
-  from {
-    scale: 1.5;
-  }
-  to {
-    scale: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-icon] {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
-/* The remote's directory window unrolls, a few rows a frame. */
-.remote-in {
-  animation: remote-in var(--motion-in) steps(4) both;
-}
-
-@keyframes remote-in {
-  from {
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-/* The next place a digit will land. */
-.blink {
-  animation: blink 1s steps(1) infinite;
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .key-lift,
-  .photo-frame img {
-    transition: none;
-  }
-
-  .key-lift:where(:hover, :focus-visible):not(
-      :disabled,
-      [aria-disabled="true"]
-    ) {
-    translate: none;
-    box-shadow: none;
-  }
-
-  :is(a, button):hover .photo-frame img {
-    scale: none;
-  }
-
-  .remote-in,
-  .blink {
-    animation: none;
-  }
-}
-
-/* Long project write-ups come in as Tailwind Typography, tuned to the
-   screen: white text, cyan links, grey for the quiet parts. */
-.write-up .prose {
+@utility prose-screen {
   --tw-prose-body: var(--color-paper);
   --tw-prose-headings: var(--color-paper);
   --tw-prose-lead: var(--color-paper);
@@ -623,704 +249,93 @@ details[open] > summary:where(:hover, :focus-visible) [data-icon="down"] {
   --tw-prose-pre-bg: var(--color-well);
   --tw-prose-th-borders: var(--color-edge);
   --tw-prose-td-borders: var(--color-line);
-  font-size: var(--text-body-lg);
-  line-height: 1.65;
-  /* Text and pictures both run the full width of the page. */
-  max-width: none;
 }
 
-/* Pictures fill the column, framed like every photo on the site. */
-.write-up .prose :where(img, video) {
-  width: 100%;
-  height: auto;
-  margin-block: 1.75em 0;
-}
-
-.write-up .prose :where(img, video) + :where(:not(.caption)) {
-  margin-top: 1.75em;
-}
-
-/* Captions and credits: small print under the picture, left-aligned. */
-.write-up .caption {
-  font-family: var(--font-pixel);
-  font-size: var(--text-caption);
-  -webkit-font-smoothing: none;
-  line-height: 1.3;
-  color: var(--color-mute);
-  text-align: left;
-  margin-block: 0.6em 2em;
-}
-
-.write-up .caption :where(a) {
-  color: var(--color-cyan);
-}
-
-.write-up :where(h2) {
-  font-weight: 700;
-  text-transform: uppercase;
-  font-size: 1.5rem;
-  line-height: 1.1;
-  margin-block: 2.2em 0.6em;
-}
-
-.write-up :where(h3, h4) {
-  font-weight: 700;
-  font-size: var(--text-title);
-  line-height: 1.25;
-  margin-block: 2em 0.5em;
-}
-
-.write-up .prose :where(a) {
-  font-weight: inherit;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-}
-
-.write-up .prose :where(a):hover {
-  color: var(--color-paper);
-}
-
-.write-up .prose :where(code)::before,
-.write-up .prose :where(code)::after {
-  content: none;
-}
-
-/* Hydration guard: invalid nesting paints red in development and production. */
-p ul,
-button button,
-p div {
-  background-color: red !important;
-}
-
-/* ---------------------------------------------------------------------------
-   Early web. The Y2K marks wear gradients; pages get one poster moment.
---------------------------------------------------------------------------- */
-
-.y2k-mark {
-  mask-repeat: no-repeat;
-  -webkit-mask-repeat: no-repeat;
-  vertical-align: middle;
-}
-
-/* One holographic field for the whole screen: each mark shows its own slice,
-   and scrolling slides the bands across them. */
-.y2k-iris {
-  background-image: repeating-linear-gradient(
-    120deg,
-    var(--color-pink) 0,
-    var(--color-yellow) 7rem,
-    var(--color-green) 12rem,
-    var(--color-cyan) 17rem,
-    var(--color-pink) 23rem
-  );
-  background-attachment: fixed;
-}
-
-/* The poster ground: a flat blue field with paper type, the way the tour
-   posters print. Once, on About. */
-.ground-blue {
-  background-color: var(--color-blue);
-  color: var(--color-paper);
-}
-
-/* The poster face. Jacquard is a blackletter on a pixel grid: set it in
-   mixed case (blackletter capitals in a row can't be read) and large. */
-@utility poster {
-  font-family: var(--font-poster);
-  font-weight: 400;
-  font-stretch: normal;
-  text-transform: none;
-  letter-spacing: 0;
-  line-height: 0.82;
-}
-
-/* ---------------------------------------------------------------------------
-   Windows 98. The remote opens as a little program window: silver face,
-   bevelled edges, a blue title bar, sunken white fields. Bevels are four
-   inset hairlines, light on the top left and dark on the bottom right;
-   pressing a button swaps them.
---------------------------------------------------------------------------- */
-
-/* Every scrollbar is a Windows 98 one: a 16px bar with a dithered
-   gray-on-black track, a raised silver thumb and bevelled arrow keys
-   that press in. Chrome, Edge and Safari draw it in full; Firefox can only
-   colour its own bar, so it gets a silver thumb on a dark track. */
 @layer base {
-  /* Like Windows 98, the page always has its vertical bar, even when there
-     is nothing to scroll (then it is an empty track with its arrows). */
-  html {
-    overflow-y: scroll;
-  }
+  :root {
+    --gutter: 16px;
 
-  ::-webkit-scrollbar {
-    width: 16px;
-    height: 16px;
-  }
+    @variant md {
+      --gutter: 28px;
+    }
 
-  ::-webkit-scrollbar-track {
-    /* Gray on black rather than Windows' white on silver, so the silver
-       thumb stands out clearly against it. */
-    background-color: var(--color-ink);
-    background-image: conic-gradient(
-      var(--color-win-shade) 25%,
-      transparent 0 50%,
-      var(--color-win-shade) 0 75%,
-      transparent 0
-    );
-    background-size: 2px 2px;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    min-height: 16px;
-    min-width: 16px;
-    background-color: var(--color-win);
-    box-shadow: var(--shadow-win-raised);
-  }
-
-  ::-webkit-scrollbar-corner {
-    background-color: var(--color-win);
-  }
-
-  ::-webkit-scrollbar-button {
-    display: none;
-  }
-
-  ::-webkit-scrollbar-button:single-button:vertical:decrement:start,
-  ::-webkit-scrollbar-button:single-button:vertical:increment:end,
-  ::-webkit-scrollbar-button:single-button:horizontal:decrement:start,
-  ::-webkit-scrollbar-button:single-button:horizontal:increment:end {
-    display: block;
-    width: 16px;
-    height: 16px;
-    background-color: var(--color-win);
-    /* The arrows are cells of the icon sheet (row 4), at half size. */
-    background-image: url("/icons.svg");
-    background-size: 252px 126px;
-    background-repeat: no-repeat;
-    box-shadow: var(--shadow-win-raised);
-  }
-
-  ::-webkit-scrollbar-button:single-button:vertical:decrement:start {
-    background-position: -191px -65px;
-  }
-
-  ::-webkit-scrollbar-button:single-button:vertical:decrement:start:active {
-    background-position: -190px -64px;
-  }
-
-  ::-webkit-scrollbar-button:single-button:vertical:increment:end {
-    background-position: -212px -65px;
-  }
-
-  ::-webkit-scrollbar-button:single-button:vertical:increment:end:active {
-    background-position: -211px -64px;
-  }
-
-  ::-webkit-scrollbar-button:single-button:horizontal:decrement:start {
-    background-position: -233px -65px;
-  }
-
-  ::-webkit-scrollbar-button:single-button:horizontal:decrement:start:active {
-    background-position: -232px -64px;
-  }
-
-  ::-webkit-scrollbar-button:single-button:horizontal:increment:end {
-    background-position: -2px -86px;
-  }
-
-  ::-webkit-scrollbar-button:single-button:horizontal:increment:end:active {
-    background-position: -1px -85px;
-  }
-
-  /* Pressed, the key sinks and its arrow moves a pixel down and right
-     (the :active positions above). */
-  ::-webkit-scrollbar-button:active {
-    box-shadow: var(--shadow-win-pressed);
-  }
-
-  /* Setting scrollbar-color would switch Chrome's drawn bar off, so only
-     browsers without it (Firefox) get the colours. */
-  @supports not selector(::-webkit-scrollbar) {
-    html {
-      scrollbar-color: var(--color-win) var(--color-win-shade);
+    @variant 2xl {
+      --gutter: 40px;
     }
   }
-}
 
-/* Firefox won't draw the bar above, and its own fades away, so there the
-   bar is drawn in HTML (components/ui/win-scrollbar.jsx) with the same
-   parts. The head script in app/layout.jsx sets .drawn-scrollbars on <html>
-   where that is needed: the native bars hide, the page gives up 16px on the
-   right to its fixed bar, and a scrolling box grows a 16px border on the side
-   its bar covers, where a native bar would sit. */
-@layer components {
-  html.drawn-scrollbars {
-    scrollbar-width: none;
+  [data-face="about"] {
+    --color-accent: var(--color-blue);
+    --color-accent-hover: var(--color-paper);
   }
 
-  html.drawn-scrollbars body {
-    margin-right: 16px;
+  [data-face="code"],
+  [data-accent="green"] {
+    --color-accent: var(--color-green);
+    --color-accent-hover: var(--color-green);
   }
 
-  .drawn-scrollbars [data-drawn-scroll] {
-    scrollbar-width: none;
+  [data-face="lights"] {
+    --color-accent: var(--color-yellow);
+    --color-accent-hover: var(--color-yellow);
   }
 
-  .drawn-scrollbars [data-drawn-scroll="y"][data-overflowing] {
-    border-right: 16px solid transparent;
+  [data-face="film"] {
+    --color-accent: var(--color-magenta);
+    --color-accent-hover: var(--color-magenta);
   }
 
-  .drawn-scrollbars [data-drawn-scroll="x"][data-overflowing] {
-    border-bottom: 16px solid transparent;
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-line);
+    border-radius: 0 !important;
   }
 
-  .win-scrollbar {
-    position: absolute;
-    display: flex;
-    background-color: var(--color-win);
-    user-select: none;
-    touch-action: none;
+  html {
+    @apply bg-ink text-paper scroll-pt-26 scroll-pb-4 overflow-y-scroll text-[17px] scheme-dark md:scroll-pt-20 md:text-[18px] 2xl:text-[19px];
+    -webkit-text-size-adjust: 100%;
   }
 
-  .win-scrollbar[hidden] {
-    display: none;
+  body {
+    @apply text-base leading-[1.55] antialiased;
+    font-synthesis: style;
   }
 
-  .win-scrollbar[data-axis="y"] {
-    flex-direction: column;
-    width: 16px;
+  ::selection {
+    @apply bg-yellow text-ink;
   }
 
-  .win-scrollbar[data-axis="x"] {
-    height: 16px;
+  :focus-visible {
+    outline: var(--focus-ring, 2px solid var(--color-yellow));
+    outline-offset: var(--focus-offset, 2px);
   }
 
-  .page-scrollbar {
-    display: none;
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 60;
+  b,
+  strong {
+    @apply font-bold;
   }
 
-  .drawn-scrollbars .page-scrollbar {
-    display: flex;
+  p,
+  li {
+    @apply text-pretty;
   }
 
-  .win-scrollbar-key {
-    flex: none;
-    width: 16px;
-    height: 16px;
-    background-color: var(--color-win);
-    background-image: url("/icons.svg");
-    background-size: 252px 126px;
-    background-repeat: no-repeat;
-    box-shadow: var(--shadow-win-raised);
+  input,
+  textarea,
+  [contenteditable] {
+    @apply caret-yellow;
   }
 
-  .win-scrollbar-key[data-pressed] {
-    box-shadow: var(--shadow-win-pressed);
+  canvas {
+    image-rendering: pixelated;
   }
 
-  [data-axis="y"] > [data-key="back"] {
-    background-position: -191px -65px;
-  }
-
-  [data-axis="y"] > [data-key="back"][data-pressed] {
-    background-position: -190px -64px;
-  }
-
-  [data-axis="y"] > [data-key="forward"] {
-    background-position: -212px -65px;
-  }
-
-  [data-axis="y"] > [data-key="forward"][data-pressed] {
-    background-position: -211px -64px;
-  }
-
-  [data-axis="x"] > [data-key="back"] {
-    background-position: -233px -65px;
-  }
-
-  [data-axis="x"] > [data-key="back"][data-pressed] {
-    background-position: -232px -64px;
-  }
-
-  [data-axis="x"] > [data-key="forward"] {
-    background-position: -2px -86px;
-  }
-
-  [data-axis="x"] > [data-key="forward"][data-pressed] {
-    background-position: -1px -85px;
-  }
-
-  .win-scrollbar-track {
-    position: relative;
-    flex: 1 1 0;
-    min-width: 0;
-    min-height: 0;
-    /* Gray on black rather than Windows' white on silver, so the silver
-       thumb stands out clearly against it. */
-    background-color: var(--color-ink);
-    background-image: conic-gradient(
-      var(--color-win-shade) 25%,
-      transparent 0 50%,
-      var(--color-win-shade) 0 75%,
-      transparent 0
-    );
-    background-size: 2px 2px;
-  }
-
-  .win-scrollbar-thumb {
-    position: absolute;
-    top: 0;
-    left: 0;
-    background-color: var(--color-win);
-    box-shadow: var(--shadow-win-raised);
-  }
-
-  [data-axis="y"] .win-scrollbar-thumb {
-    width: 100%;
-  }
-
-  [data-axis="x"] .win-scrollbar-thumb {
-    height: 100%;
-  }
-}
-
-@layer components {
-  .win-raised {
-    background-color: var(--color-win);
-    color: var(--color-ink);
-    box-shadow: var(--shadow-win-raised);
-  }
-
-  .win-sunken {
-    box-shadow: var(--shadow-win-sunken);
-  }
-
-  /* A group box: an etched frame, a dark line over a light one, with its
-     label sitting in the top edge. */
-  .win-group {
-    min-width: 0;
-    border: 1px solid var(--color-win-shade);
-    box-shadow:
-      1px 1px 0 var(--color-paper),
-      inset 1px 1px 0 var(--color-paper);
-    padding: 0.35em 0.6em 0.6em;
-  }
-
-  .win-group > legend {
-    padding-inline: 0.8ch;
-    background-color: white;
-  }
-
-  .win-button {
-    cursor: pointer;
-    background-color: var(--color-win);
-    color: var(--color-ink);
-    box-shadow: var(--shadow-win-raised);
-  }
-
-  .win-button:hover {
-    background-color: var(--color-win-light);
-  }
-
-  .win-button:active,
-  .win-button:is(
-    [aria-pressed="true"],
-    [aria-expanded="true"],
-    [aria-selected="true"]
-  ) {
-    background-color: var(--color-win-light);
-    box-shadow: var(--shadow-win-pressed);
-  }
-
-  /* The pressed face sits a pixel down and right, as Windows draws it. */
-  .win-button:active > *,
-  .win-button:is(
-      [aria-pressed="true"],
-      [aria-expanded="true"],
-      [aria-selected="true"]
-    )
-    > * {
-    translate: 1px 1px;
-  }
-
-  /* Inside a window, focus is the dotted rectangle Windows draws, in ink:
-     yellow can't be seen on silver. */
-  .win :focus-visible {
-    outline: 1px dotted var(--color-ink);
-    outline-offset: -4px;
-  }
-
-  .win a:focus-visible {
-    outline-color: var(--color-paper);
-    outline-offset: -2px;
-  }
-
-  /* On a window's black screen (the Explorer's files and web view), the
-     dotted focus rectangle is drawn in paper. */
-  .win .win-screen :focus-visible {
-    outline-color: var(--color-paper);
-    outline-offset: 2px;
-  }
-
-  /* ...except on the helper's pale yellow balloon, where it's ink again. */
-  .win .win-screen .win-tip :focus-visible {
-    outline-color: var(--color-ink);
-  }
-}
-
-/* ---------------------------------------------------------------------------
-   Glyphs. A small vocabulary of Unicode symbols, each with one job, drawn by
-   Iosevka Charon (which covers dingbats, arrows, block elements, box drawing
-   and Symbols for Legacy Computing). Animated glyphs swap characters in
-   steps, never ease; reduced motion freezes them on one frame.
---------------------------------------------------------------------------- */
-
-/* ☞ The pointer. A row's label makes room and the hand steps in. */
-.row-label::before {
-  content: "☞";
-  display: inline-block;
-  width: 0;
-  overflow: hidden;
-  vertical-align: bottom;
-  transition: width var(--motion-snap) var(--ease-step);
-}
-
-/* The hand is drawn wider than a VT323 cell, so its room is measured in em. */
-.group:is(:hover, :focus-visible) .row-label::before {
-  width: 1.5em;
-}
-
-/* ▖▘▝▗ Working: a quadrant turning, while something is being looked for. */
-.glyph-spin::after {
-  content: "▖";
-  display: inline-block;
-  width: 1ch;
-  animation: glyph-spin 480ms steps(1) infinite;
-}
-
-@keyframes glyph-spin {
-  0% {
-    content: "▖";
-  }
-  25% {
-    content: "▘";
-  }
-  50% {
-    content: "▝";
-  }
-  75% {
-    content: "▗";
-  }
-}
-
-/* ▌ The cursor, a half block blinking where you could type. */
-.glyph-cursor::after {
-  content: "▌";
-  animation: blink 1s steps(1) infinite;
-}
-
-/* ░▒▓ A locked page's noise: rows drifting sideways at their own speeds,
-   flickering, under scanlines and a faint glow, faded out top and bottom. */
-.scramble {
-  mask-image: linear-gradient(
-    to bottom,
-    transparent,
-    black 12%,
-    black 85%,
-    transparent
-  );
-}
-
-.scramble-row {
-  animation:
-    scramble-drift 18s linear infinite,
-    scramble-flicker 5s steps(8) infinite;
-  will-change: transform, opacity;
-  letter-spacing: 0.08em;
-}
-
-.scramble-row-0 {
-  filter: blur(0.3px);
-}
-
-.scramble-row-1 {
-  animation-duration: 25s, 7s;
-  filter: blur(0.7px);
-}
-
-.scramble-row-2 {
-  animation-duration: 15s, 4s;
-}
-
-.scramble-row-3 {
-  animation-duration: 32s, 9s;
-  filter: blur(1px);
-}
-
-.scramble-scanlines,
-.scramble-glow {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.scramble-scanlines {
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0px,
-    transparent 3px,
-    currentColor 4px
-  );
-  opacity: 0.035;
-}
-
-.scramble-glow {
-  background: radial-gradient(
-    ellipse at 50% 50%,
-    transparent 15%,
-    currentColor 150%
-  );
-  opacity: 0.08;
-}
-
-@keyframes scramble-drift {
-  from {
-    transform: translateX(-18%);
-  }
-  to {
-    transform: translateX(-3%);
-  }
-}
-
-@keyframes scramble-flicker {
-  0%,
-  100% {
-    opacity: 0.7;
-  }
-  12% {
-    opacity: 0.9;
-  }
-  13% {
-    opacity: 0.25;
-  }
-  14% {
-    opacity: 0.8;
-  }
-  45% {
-    opacity: 0.65;
-  }
-  46% {
-    opacity: 0.95;
-  }
-  47% {
-    opacity: 0.35;
-  }
-  48% {
-    opacity: 0.8;
-  }
-}
-
-/* ✦ Small-print bullets in write-ups. */
-.write-up .prose :where(ul > li)::marker {
-  content: "✦  ";
-  color: var(--color-mute);
-}
-
-/* ↗ A link in a write-up that leaves the site says so. */
-.write-up .prose :where(a[href^="http"]:not(:has(img)))::after {
-  content: "\2009↗";
-  text-decoration: none;
-  display: inline-block;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .row-label::before {
-    transition: none;
-  }
-  .glyph-spin::after,
-  .glyph-cursor::after,
-  .scramble-row {
-    animation: none;
-  }
-}
-
-/* ---------------------------------------------------------------------------
-   The About helper (the chrome S): a blink every few seconds, a one-pixel
-   bob, and its balloon popping up in three steps. All still for reduced
-   motion.
---------------------------------------------------------------------------- */
-.helper-eyes {
-  /* The middle of the eyes in their 42 x 42 cell, so a blink closes in place. */
-  transform-origin: 51% 24%;
-  animation: helper-blink 4.6s steps(1) infinite;
-}
-
-.helper-brows {
-  animation: helper-brows 9s steps(1) infinite;
-}
-
-.helper-body {
-  animation: helper-bob 2.4s steps(1) infinite;
-}
-
-.helper-balloon {
-  animation: helper-pop 180ms steps(3) both;
-}
-
-@keyframes helper-blink {
-  0%,
-  94%,
-  100% {
-    scale: 1 1;
-  }
-  96% {
-    scale: 1 0.12;
-  }
-}
-
-@keyframes helper-brows {
-  0%,
-  60%,
-  68%,
-  100% {
-    translate: 0 0;
-  }
-  62% {
-    translate: 0 -2px;
-  }
-}
-
-@keyframes helper-bob {
-  0%,
-  100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 -2px;
-  }
-}
-
-@keyframes helper-pop {
-  from {
-    opacity: 0;
-    translate: 0 6px;
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .helper-eyes,
-  .helper-brows,
-  .helper-body,
-  .helper-balloon {
-    animation: none;
+  p ul,
+  button button,
+  p div {
+    background-color: red !important;
   }
 }

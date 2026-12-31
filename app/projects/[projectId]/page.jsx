@@ -1,8 +1,11 @@
 import { notFound } from "next/navigation";
 import { isScreenshot, Projects } from "@/components/home/projects";
 import { ProjectPicture } from "@/components/home/project-directory";
-import { Frame, PageTitle, buttonClass } from "@/components/site/text";
+import { Frame, PageTitle } from "@/components/site/text";
+import { Button } from "@/components/ui/button";
+import { Fact, Facts } from "@/components/ui/facts";
 import { PixelIcon } from "@/components/ui/pixel-icon";
+import { Prose } from "@/components/ui/prose";
 import { projects } from "@/data/projects";
 import { projectNumber } from "@/lib/pages";
 
@@ -49,31 +52,19 @@ export default async function ProjectPage(props) {
           <p className="text-title leading-snug font-medium">
             {project.description.trim()}
           </p>
-          <dl className="border-line grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 gap-y-2 border-y py-4">
-            <dt className="text-mute text-sm font-bold">Type</dt>
-            <dd className="pixel text-paper uppercase">
-              {project.type.join(", ")}
-            </dd>
+          <Facts>
+            <Fact label="Type">{project.type.join(", ")}</Fact>
             {technologies.length > 0 ? (
-              <>
-                <dt className="text-mute text-sm font-bold">Built with</dt>
-                <dd className="pixel text-green uppercase">
-                  {technologies.join(", ")}
-                </dd>
-              </>
+              <Fact label="Built with" className="text-green">
+                {technologies.join(", ")}
+              </Fact>
             ) : null}
-          </dl>
+          </Facts>
           {project.url ? (
-            <a
-              href={project.url}
-              target="_blank"
-              rel="noreferrer"
-              className={buttonClass("solid", "green")}
-            >
+            <Button href={project.url} newTab color="green">
               Go to the project
               <PixelIcon name="external" />
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
+            </Button>
           ) : null}
         </div>
 
@@ -90,7 +81,7 @@ export default async function ProjectPage(props) {
         ) : null}
       </div>
 
-      <article className="write-up">{project.longDescription}</article>
+      <Prose as="article">{project.longDescription}</Prose>
 
       <Projects title="Other projects" exclude={project.id} className="pt-8" />
     </Frame>

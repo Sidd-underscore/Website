@@ -1,28 +1,10 @@
 "use client";
 
-import NextLink from "next/link";
 import { useState } from "react";
-import { PageTitle, SectionTitle } from "@/components/site/text";
-import {
-  FilterBar,
-  NothingFound,
-  allValues,
-  countValues,
-  passes,
-} from "@/components/site/filters";
-
-function Bullets({ items }) {
-  return (
-    <ul className="flex flex-col gap-y-1">
-      {items.map((item, index) => (
-        <li key={index} className="grid grid-cols-[1rem_minmax(0,1fr)]">
-          <span aria-hidden="true" className="bg-edge mt-[0.62em] size-1" />
-          <span>{item}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
+import { Listing, listingFilter } from "@/components/home/listing";
+import { passes } from "@/components/site/filters";
+import { Bullets } from "@/components/ui/bullets";
+import { EntryLink } from "@/components/ui/link";
 
 export function WorkDetails({ details }) {
   if (typeof details[0] === "object" && details[0]?.title) {
@@ -45,73 +27,47 @@ export function WorkListings({
   title,
   intro,
   defaultTypes,
-  headingLevel = "h2",
+  headingLevel,
   className,
 }) {
   const [types, setTypes] = useState(defaultTypes);
   const shown = items.filter((item) => passes(item.types, types));
 
   return (
-    <section aria-labelledby="work-heading" className={className}>
-      <div className="flex flex-col gap-y-5">
-        {headingLevel === "h1" ? (
-          <PageTitle id="work-heading" number={600} title={title} color="paper">
-            {intro ? (
-              <p className="text-mute max-w-[60ch] text-lg">{intro}</p>
-            ) : null}
-          </PageTitle>
-        ) : (
-          <SectionTitle id="work-heading" title={title} color="accent" />
-        )}
-
-        <FilterBar
-          shown={shown.length}
-          total={items.length}
-          noun="roles"
-          onClear={() => setTypes([])}
-          filters={[
-            {
-              label: "Type",
-              values: allValues(items, "types"),
-              selected: types,
-              counts: countValues(items, "types"),
-              onChange: setTypes,
-            },
-          ]}
-        />
-
-        {shown.length === 0 ? (
-          <NothingFound what="roles" onClear={() => setTypes([])} />
-        ) : (
-          <ol className="flex flex-col">
-            {shown.map((item) => (
-              <li
-                key={item.id}
-                className="group border-line relative grid gap-x-8 gap-y-3 border-b py-5 first:pt-1 md:grid-cols-[minmax(0,1fr)_auto]"
-              >
-                <div className="min-w-0">
-                  <h3 className="text-title leading-tight font-bold">
-                    <NextLink
-                      href={"/work/" + item.id}
-                      className="group-hover:text-accent-hover decoration-2 underline-offset-[0.15em] group-hover:underline after:absolute after:inset-0 after:content-['']"
-                    >
-                      {item.name}
-                    </NextLink>
-                  </h3>
-                  <p className="text-mute">{item.location}</p>
-                </div>
-                <p className="pixel text-mute flex gap-x-[1.5ch] md:justify-end">
-                  <span className="text-paper">{item.dates.toUpperCase()}</span>
-                  <span>P{item.number}</span>
-                </p>
-                <div className="max-w-[75ch] md:col-span-2">
-                  <WorkDetails details={item.details} />
-                </div>
-              </li>
-            ))}
-          </ol>
-        )}
-      </div>
-    </section>
+    <Listing
+      id="work-heading"
+      number={600}
+      title={title}
+      intro={intro}
+      headingLevel={headingLevel}
+      className={className}
+      noun="roles"
+      shown={shown.length}
+      total={items.length}
+      filters={[listingFilter("Type", "types", items, types, setTypes)]}
+    >
+      <ol className="flex flex-col">
+        {shown.map((item) => (
+          <li
+            key={item.id}
+            className="group border-line relative grid gap-x-8 gap-y-3 border-b py-5 last:border-b-0 md:grid-cols-[minmax(0,1fr)_auto]"
+          >
+            <div className="min-w-0">
+              <h3 className="text-title leading-tight font-bold">
+                <EntryLink href={"/work/" + item.id}>{item.name}</EntryLink>
+              </h3>
+              <p className="text-mute">{item.location}</p>
+            </div>
+            <p className="pixel text-mute flex gap-x-[1.5ch] md:justify-end">
+              <span className="text-paper">{item.dates.toUpperCase()}</span>
+              <span>P{item.number}</span>
+            </p>
+            <div className="text-mute max-w-[75ch] md:col-span-2">
+              <WorkDetails details={item.details} />
+            </div>
+          </li>
+        ))}
+      </ol>
+    </Listing>
   );
 }

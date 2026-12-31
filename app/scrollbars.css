@@ -1,0 +1,107 @@
+
+@layer base {
+
+  html {
+    overflow-y: scroll;
+  }
+
+  ::-webkit-scrollbar {
+    width: 16px;
+    height: 16px;
+  }
+
+  ::-webkit-scrollbar-track {
+
+    @apply checker-win-shade bg-ink bg-size-[2px_2px];
+  }
+
+  ::-webkit-scrollbar-thumb {
+    min-height: 16px;
+    min-width: 16px;
+    background-color: var(--color-win);
+    box-shadow: var(--shadow-win-raised);
+  }
+
+  ::-webkit-scrollbar-corner {
+    background-color: var(--color-win);
+  }
+
+  ::-webkit-scrollbar-button {
+    display: none;
+  }
+
+  ::-webkit-scrollbar-button:single-button:vertical:decrement:start,
+  ::-webkit-scrollbar-button:single-button:vertical:increment:end,
+  ::-webkit-scrollbar-button:single-button:horizontal:decrement:start,
+  ::-webkit-scrollbar-button:single-button:horizontal:increment:end {
+    display: block;
+    width: 16px;
+    height: 16px;
+    background-color: var(--color-win);
+    background-image: url("/icons.svg");
+    background-size: 252px 126px;
+    background-repeat: no-repeat;
+    box-shadow: var(--shadow-win-raised);
+  }
+
+  ::-webkit-scrollbar-button:single-button:vertical:decrement:start {
+    background-position: -191px -65px;
+  }
+
+  ::-webkit-scrollbar-button:single-button:vertical:decrement:start:active {
+    background-position: -190px -64px;
+  }
+
+  ::-webkit-scrollbar-button:single-button:vertical:increment:end {
+    background-position: -212px -65px;
+  }
+
+  ::-webkit-scrollbar-button:single-button:vertical:increment:end:active {
+    background-position: -211px -64px;
+  }
+
+  ::-webkit-scrollbar-button:single-button:horizontal:decrement:start {
+    background-position: -233px -65px;
+  }
+
+  ::-webkit-scrollbar-button:single-button:horizontal:decrement:start:active {
+    background-position: -232px -64px;
+  }
+
+  ::-webkit-scrollbar-button:single-button:horizontal:increment:end {
+    background-position: -2px -86px;
+  }
+
+  ::-webkit-scrollbar-button:single-button:horizontal:increment:end:active {
+    background-position: -1px -85px;
+  }
+
+
+  ::-webkit-scrollbar-button:active {
+    box-shadow: var(--shadow-win-pressed);
+  }
+
+
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-color: var(--color-win) var(--color-win-shade);
+    }
+  }
+}@layer components {
+  html.drawn-scrollbars,
+  .drawn-scrollbars [data-drawn-scroll] {
+    scrollbar-width: none;
+  }
+
+  html.drawn-scrollbars body {
+    margin-right: 16px;
+  }
+
+  .drawn-scrollbars [data-drawn-scroll="y"][data-overflowing] {
+    border-right: 16px solid transparent;
+  }
+
+  .drawn-scrollbars [data-drawn-scroll="x"][data-overflowing] {
+    border-bottom: 16px solid transparent;
+  }
+}

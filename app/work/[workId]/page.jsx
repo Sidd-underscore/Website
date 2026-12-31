@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { Work } from "@/components/home/work";
 import { WorkDetails } from "@/components/home/work-listings";
 import { Frame, PageTitle } from "@/components/site/text";
+import { Facts, Fact } from "@/components/ui/facts";
 import { workNumber } from "@/lib/pages";
 import { work } from "@/data/work";
 
@@ -37,21 +38,20 @@ export default async function WorkPage(props) {
       <PageTitle number={workNumber(workItem)} title={workItem.name} color="paper" />
 
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-        <dl className="grid grid-cols-[5rem_minmax(0,1fr)] gap-x-4 gap-y-2 border-y border-line py-4 lg:sticky lg:top-24">
-          <dt className="text-sm font-bold text-mute">Where</dt>
-          <dd className="text-paper">{workItem.location}</dd>
-          <dt className="text-sm font-bold text-mute">When</dt>
-          <dd className="pixel text-paper">{workItem.dates.toUpperCase()}</dd>
-          <dt className="text-sm font-bold text-mute">Type</dt>
-          <dd className="pixel text-paper uppercase">{workItem.type.join(", ")}</dd>
-        </dl>
+        <Facts className="grid-cols-[5rem_minmax(0,1fr)] lg:sticky lg:top-24">
+          <Fact label="Where" plain>
+            {workItem.location}
+          </Fact>
+          <Fact label="When">{workItem.dates}</Fact>
+          <Fact label="Type">{workItem.type.join(", ")}</Fact>
+        </Facts>
 
         <div className="flex min-w-0 flex-col gap-y-6">
           <div className="text-body-lg text-paper">
             <WorkDetails details={workItem.details} />
           </div>
           {workItem.description ? (
-            <div className="write-up leading-relaxed text-mute [&_p+p]:mt-4">
+            <div className="text-mute leading-relaxed">
               {workItem.description}
             </div>
           ) : null}

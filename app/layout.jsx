@@ -77,14 +77,18 @@ export default function RootLayout({ children }) {
       suppressHydrationWarning
       className={`${iosevka.variable} ${jacquard.variable} ${vt323.variable}`}
     >
-      <body className="bg-ink text-paper min-h-dvh font-sans">
+      <body className="text-paper flex min-h-dvh flex-col font-sans">
         <ScrollbarScript />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLd }}
         />
         <SiteShell directory={directory} badgePages={BADGE_PAGES}>
-          <main id="main" tabIndex={-1} className="outline-none">
+          <main
+            id="main"
+            tabIndex={-1}
+            className="bg-ink min-w-0 flex-1 pb-24 outline-none"
+          >
             {children}
           </main>
           <SiteFooter />

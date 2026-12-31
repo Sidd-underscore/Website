@@ -2,17 +2,12 @@
 
 import { createContext, useContext, useSyncExternalStore } from "react";
 
-/*
-  The remote, shared by every page. `keys` says whether typing digits
-  anywhere jumps to a page.
-*/
 export const SiteContext = createContext({ keys: true, toggleKeys() {} });
 
 export function useSite() {
   return useContext(SiteContext);
 }
 
-/** True when a key press is going into a text field, not to the remote. */
 export function isTyping(event) {
   return (
     event.target instanceof Element &&
@@ -30,7 +25,6 @@ function subscribeToReducedMotion(callback) {
   return () => query.removeEventListener("change", callback);
 }
 
-/** True when the visitor asked for less motion. False during server render. */
 export function useReducedMotion() {
   return useSyncExternalStore(
     subscribeToReducedMotion,

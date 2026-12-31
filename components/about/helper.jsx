@@ -1,8 +1,8 @@
 "use client";
 
-import NextLink from "next/link";
 import { useId, useState } from "react";
 import { Sprite } from "@/components/ui/sprite";
+import { WinButton } from "@/components/ui/win-button";
 import { SPRITE } from "@/lib/sprite";
 import { cn } from "@/lib/utils";
 import { SITE } from "@/data/site.mjs";
@@ -10,7 +10,25 @@ import { SITE } from "@/data/site.mjs";
 const MESSAGE =
   "I love to code, work as a theatrical lighting technician, and make films. Explore my projects and work experience in this explorer or click the buttons below for a full list!";
 
-const LAYERS = ["body", "eyes", "brows"];
+const LAYERS = [
+  { name: "helper-body" },
+  {
+    // The origin is the middle of the eyes, so a blink closes in place.
+    name: "helper-eyes",
+    motion: "origin-[51%_24%] motion-safe:animate-helper-eyes",
+  },
+  { name: "helper-brows", motion: "motion-safe:animate-helper-brows" },
+];
+
+// Sidd's helper is white, so on the window's white it needs an ink edge.
+const INK_EDGE =
+  "[filter:drop-shadow(2px_0_0_var(--color-ink))_drop-shadow(-2px_0_0_var(--color-ink))_drop-shadow(0_2px_0_var(--color-ink))_drop-shadow(0_-2px_0_var(--color-ink))]";
+
+const LINKS = [
+  { href: "/projects", label: "Projects" },
+  { href: "/work", label: "Work" },
+  { href: SITE.resume, label: "View Resume" },
+];
 
 const BODY_OFFSET = 6;
 
@@ -25,21 +43,22 @@ function HelperFigure({ scale = 1, className }) {
   return (
     <span
       aria-hidden="true"
-      className={cn("helper-body relative inline-block shrink-0", className)}
+      className={cn(
+        "motion-safe:animate-helper-bob relative inline-block shrink-0",
+        INK_EDGE,
+        className,
+      )}
       style={{ width, height }}
     >
-      {LAYERS.map((layer) => (
+      {LAYERS.map(({ name, motion }) => (
         <Sprite
-          key={layer}
-          name={`helper-${layer}`}
+          key={name}
+          name={name}
           width={width}
           height={height}
-          className={cn(
-            "absolute inset-0",
-            layer !== "body" && `helper-${layer}`,
-          )}
+          className={cn("absolute inset-0", motion)}
           style={
-            layer === "body"
+            name === "helper-body"
               ? { translate: `0 ${BODY_OFFSET * scale}px` }
               : { left: `${FACE_OFFSET * scale}px` }
           }
@@ -59,7 +78,7 @@ export function Helper({ className }) {
           id={balloonId}
           role="note"
           aria-label="A message from Sidd"
-          className="win-tip helper-balloon border-ink bg-win-tip text-ink relative mb-10 max-w-76 min-w-0 flex-1 border p-3 pr-7 text-sm leading-snug shadow-[3px_3px_0_var(--color-ink)]"
+          className="motion-safe:animate-helper-balloon border-ink bg-win-tip text-ink focus-dotted-ink relative mb-10 max-w-76 min-w-0 flex-1 border p-3 pr-7 text-sm leading-snug shadow-[3px_3px_0_black]"
         >
           <button
             type="button"
@@ -71,24 +90,15 @@ export function Helper({ className }) {
           </button>
           <p>{MESSAGE}</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <NextLink
-              href="/projects"
-              className="win-button pixel px-[1ch] py-px uppercase"
-            >
-              <span className="block">Projects</span>
-            </NextLink>
-            <NextLink
-              href="/work"
-              className="win-button pixel px-[1ch] py-px uppercase"
-            >
-              <span className="block">Work</span>
-            </NextLink>
-            <a
-              href={SITE.resume}
-              className="win-button pixel px-[1ch] py-px uppercase"
-            >
-              <span className="block">View Resume</span>
-            </a>
+            {LINKS.map((link) => (
+              <WinButton
+                key={link.href}
+                href={link.href}
+                className="pixel px-[1ch] py-px uppercase"
+              >
+                <span className="block">{link.label}</span>
+              </WinButton>
+            ))}
           </div>
 
           <span

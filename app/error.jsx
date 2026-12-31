@@ -1,9 +1,7 @@
 "use client";
 
-import NextLink from "next/link";
 import { useEffect } from "react";
-import { StatusScreen, TestCard } from "@/components/site/status";
-import { buttonClass } from "@/components/site/text";
+import { ErrorMessage, StatusScreen, TestCard } from "@/components/site/status";
 
 export default function Error({ error, retry, reset }) {
   useEffect(() => {
@@ -21,27 +19,10 @@ export default function Error({ error, retry, reset }) {
         title="Something broke"
         numeral={<TestCard />}
       >
-        <p className="text-body-lg leading-snug">
+        <ErrorMessage code={error?.digest} onRetry={tryAgain}>
           This page hit an error while loading. Try it again, or go back to the
           index.
-        </p>
-        {error?.digest ? (
-          <p className="pixel text-mute">
-            ERROR CODE <span className="text-paper">{error.digest}</span>
-          </p>
-        ) : null}
-        <div className="flex flex-wrap gap-3">
-          <button
-            type="button"
-            onClick={() => tryAgain()}
-            className={buttonClass("solid", "red")}
-          >
-            Try again
-          </button>
-          <NextLink href="/" className={buttonClass("outline")}>
-            Back to the index
-          </NextLink>
-        </div>
+        </ErrorMessage>
       </StatusScreen>
     </>
   );

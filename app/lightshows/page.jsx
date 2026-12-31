@@ -10,7 +10,7 @@ export const metadata = {
 
 export default function LightshowsPage() {
   return (
-    <Frame data-face="lights" className="flex flex-col gap-y-16 pt-8">
+    <Frame face="lights" className="flex flex-col gap-y-16 pt-8">
       <PageTitle number={300} title="Lights" color="yellow" face="lights">
 
       </PageTitle>
