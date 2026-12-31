@@ -61,11 +61,9 @@ export default async function ProjectPage({ params }) {
             {project.description}
           </p>
           <Facts>
-            <Fact label="Type">{project.types.join(", ")}</Fact>
+            <Fact label="TYPE">{project.types.join(", ")}</Fact>
             {project.technologies.length > 0 ? (
-              <Fact label="Built with" className="text-green-11">
-                {project.technologies.join(", ")}
-              </Fact>
+              <Fact label="BUILT WITH">{project.technologies.join(", ")}</Fact>
             ) : null}
           </Facts>
           {project.url ? (

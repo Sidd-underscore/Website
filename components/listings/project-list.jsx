@@ -6,29 +6,49 @@ import { ProjectPicture } from "@/components/listings/project-picture";
 import { useFilter } from "@/components/listings/use-filter";
 import { EntryLink } from "@/components/ui/link";
 
-function ProjectTags({ types, technologies, onPickTechnology }) {
+function ProjectTags({ types, technologies, onPickTechnology, onPickType }) {
   return (
-    <p className="font-pixel text-caption flex flex-wrap items-center gap-x-2.5 gap-y-1 uppercase">
-      {types.map((type) => (
-        <span key={type} className="text-muted">
-          {type}
+    <p className="font-pixel text-small flex flex-wrap items-center gap-y-1 uppercase">
+      <span className="text-edge mr-1">TYPE:</span>
+      {types.map((type, index) => (
+        <span key={type}>
+          <button
+            type="button"
+            onClick={() => onPickType(type)}
+            className="text-accent hover:text-paper relative z-10 cursor-pointer uppercase underline hover:no-underline"
+            aria-label={`Only show ${type} projects`}
+          >
+            {type}
+          </button>
+          {index != types.length - 1 ? <span className="mr-1">,</span> : ""}
         </span>
       ))}
       {technologies.length > 0 ? (
-        <span aria-hidden="true" className="text-edge">
-          /
-        </span>
+        <>
+          <span aria-hidden="true" className="text-edge mx-2">
+            /
+          </span>
+          <span className="text-edge mr-1">Built with:</span>
+        </>
       ) : null}
-      {technologies.map((technology) => (
-        <button
-          key={technology}
-          type="button"
-          onClick={() => onPickTechnology(technology)}
-          className="text-accent hover:text-paper relative z-10 cursor-pointer hover:underline"
-          aria-label={`Only show projects built with ${technology}`}
-        >
-          {technology}
-        </button>
+
+      {technologies.map((technology, index) => (
+        <span key={technology}>
+          <button
+            key={technology}
+            type="button"
+            onClick={() => onPickTechnology(technology)}
+            className="text-accent hover:text-paper relative z-10 cursor-pointer uppercase underline hover:no-underline"
+            aria-label={`Only show projects built with ${technology}`}
+          >
+            {technology}
+          </button>
+          {index != technologies.length - 1 ? (
+            <span className="mr-1">,</span>
+          ) : (
+            ""
+          )}
+        </span>
       ))}
     </p>
   );
@@ -39,12 +59,13 @@ function ProjectRow({
   heading: Heading,
   onPreview,
   onPickTechnology,
+  onPickType,
 }) {
   return (
     <li
       onPointerEnter={onPreview}
       onFocus={onPreview}
-      className="group border-line relative flex flex-col gap-y-1.5 border-b py-4 last:border-b-0"
+      className="group border-line relative flex flex-col gap-y-2 border-b py-4 last:border-b-0"
     >
       <div className="flex items-baseline justify-between gap-x-4">
         <Heading className="text-entry-title min-w-0 leading-tight font-bold">
@@ -54,11 +75,12 @@ function ProjectRow({
           P{project.number}
         </span>
       </div>
-      <p className="text-muted line-clamp-2 max-w-xl">{project.description}</p>
+      <p className="text-muted">{project.description}</p>
       <ProjectTags
         types={project.types}
         technologies={project.technologies}
         onPickTechnology={onPickTechnology}
+        onPickType={onPickType}
       />
     </li>
   );
@@ -115,6 +137,7 @@ export function ProjectList({
               heading={isWholePage ? "h2" : "h3"}
               onPreview={() => setPreviewId(project.id)}
               onPickTechnology={technologyFilter.showOnly}
+              onPickType={typeFilter.showOnly}
             />
           ))}
         </ul>
