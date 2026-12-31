@@ -1,7 +1,7 @@
-import { TrustPage } from "@/components/site/trust-page";
-import { PageRows } from "@/components/site/text";
-import { SITE, SOCIALS } from "@/data/site.mjs";
-import { CONTACT } from "@/data/trust.mjs";
+import { DirectoryList } from "@/components/site/directory-list";
+import { InformationPage } from "@/components/site/information-page";
+import { CONTACT } from "@/data/information-pages";
+import { SITE, SOCIALS } from "@/data/site";
 
 export const metadata = {
   title: CONTACT.title,
@@ -15,8 +15,8 @@ const CHANNELS = [
 
 export default function ContactPage() {
   return (
-    <TrustPage number={102} content={CONTACT}>
-      <PageRows rows={CHANNELS} />
-    </TrustPage>
+    <InformationPage number={102} content={CONTACT}>
+      <DirectoryList rows={CHANNELS} />
+    </InformationPage>
   );
 }

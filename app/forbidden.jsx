@@ -1,10 +1,11 @@
-import { Scrambled, StatusScreen } from "@/components/site/status";
+import { ScrambledText } from "@/components/status/scrambled-text";
+import { StatusScreen } from "@/components/status/status-screen";
 
 export default function Forbidden() {
   return (
     <StatusScreen number={403} color="pink" title="Access restricted">
-      <Scrambled />
-      <p className="text-body-lg max-w-lg leading-snug">
+      <ScrambledText />
+      <p className="text-body-large max-w-lg leading-snug">
         Nothing to see here. Try the directory.
       </p>
     </StatusScreen>

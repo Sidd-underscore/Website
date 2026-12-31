@@ -1,8 +1,8 @@
+import { ButtonOrLink } from "@/components/ui/button-or-link";
 import { cn } from "@/lib/utils";
-import { Action } from "@/components/ui/action";
 
-export const KEY_LIFT =
-  "ease-step motion-safe:transition-[translate,box-shadow] motion-safe:duration-100 motion-safe:lifted:-translate-[2px] motion-safe:lifted:shadow-key active:duration-0";
+export const LIFT_ON_HOVER =
+  "ease-step motion-safe:transition-[translate,box-shadow] motion-safe:duration-100 motion-safe:lifted:-translate-[2px] motion-safe:lifted:shadow-lift active:duration-0";
 
 const SOLID = {
   yellow: "border-yellow-9 bg-yellow-9",
@@ -21,10 +21,10 @@ const VARIANTS = {
 
 export function Button({ variant = "solid", color, className, ...props }) {
   return (
-    <Action
+    <ButtonOrLink
       className={cn(
         "pixel hand-none inline-flex w-fit cursor-pointer items-center gap-x-1.5 border-2 px-2 uppercase",
-        KEY_LIFT,
+        LIFT_ON_HOVER,
         VARIANTS[variant],
         variant === "solid" && SOLID[color],
         className,
@@ -36,7 +36,7 @@ export function Button({ variant = "solid", color, className, ...props }) {
 
 export function TextButton({ className, ...props }) {
   return (
-    <Action
+    <ButtonOrLink
       className={cn(
         "text-paper hover:text-accent-hover cursor-pointer underline decoration-1 underline-offset-4",
         className,

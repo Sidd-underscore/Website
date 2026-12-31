@@ -2,9 +2,9 @@
 
 import { DropdownMenu } from "radix-ui";
 import { useId, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
 import { PixelIcon } from "@/components/ui/pixel-icon";
-import { ScrollBar } from "@/components/ui/win-scrollbar";
+import { WindowsScrollbar } from "@/components/ui/windows-scrollbar";
+import { cn } from "@/lib/utils";
 
 const ITEM =
   "group pixel data-highlighted:bg-indigo-9 data-highlighted:text-paper focus-dotted-paper focus-inset-2 grid cursor-pointer grid-cols-[1.4rem_minmax(0,1fr)_auto] items-center gap-x-2 px-1.5 py-px uppercase select-none";
@@ -35,7 +35,7 @@ export function Menu({ trigger, className, children }) {
         loop
         onInteractOutside={keepOpenForTrigger}
         className={cn(
-          "bg-win text-ink shadow-win-raised z-40 max-w-[calc(100vw-1rem)] min-w-56 outline-none",
+          "bg-windows text-ink shadow-windows-raised z-40 max-w-[calc(100vw-1rem)] min-w-56 outline-none",
           className,
         )}
       >
@@ -45,7 +45,7 @@ export function Menu({ trigger, className, children }) {
         >
           {children}
         </div>
-        <ScrollBar target={listRef} />
+        <WindowsScrollbar target={listRef} />
       </DropdownMenu.Content>
     </DropdownMenu.Root>
   );
@@ -55,7 +55,7 @@ function ItemContent({ detail, children }) {
   return (
     <>
       <span className="col-start-2">{children}</span>
-      <span className="text-win-mute group-data-highlighted:text-paper">
+      <span className="text-windows-muted group-data-highlighted:text-paper">
         {detail}
       </span>
     </>
@@ -115,7 +115,7 @@ export function MenuGroup({ label, icon, children }) {
     <DropdownMenu.Group aria-labelledby={id}>
       <DropdownMenu.Label
         id={id}
-        className="pixel text-win-mute flex items-center gap-x-1.5 px-1.5 pt-1 uppercase select-none"
+        className="pixel text-windows-muted flex items-center gap-x-1.5 px-1.5 pt-1 uppercase select-none"
       >
         {icon}
         {label}
@@ -127,6 +127,6 @@ export function MenuGroup({ label, icon, children }) {
 
 export function MenuSeparator() {
   return (
-    <DropdownMenu.Separator className="border-win-shade border-b-paper my-1 border-t border-b" />
+    <DropdownMenu.Separator className="border-windows-shade border-b-paper my-1 border-t border-b" />
   );
 }

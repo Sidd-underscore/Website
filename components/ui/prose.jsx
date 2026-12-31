@@ -1,13 +1,13 @@
 import Image from "next/image";
+import { LoopingVideo } from "@/components/ui/looping-video";
 import { cn } from "@/lib/utils";
-import { LoopVideo } from "@/components/ui/loop-video";
 
 const PROSE = cn(
-  "prose prose-screen text-body-lg max-w-none leading-[1.65]",
-  "prose-h2:mt-14 prose-h2:mb-4 prose-h2:text-section prose-h2:leading-[1.1] prose-h2:font-bold prose-h2:uppercase",
+  "prose prose-screen text-body-large max-w-none leading-[1.65]",
+  "prose-h2:mt-14 prose-h2:mb-4 prose-h2:text-section-title prose-h2:leading-[1.1] prose-h2:font-bold prose-h2:uppercase",
   // A rule of checks runs out from each heading to the edge.
   "prose-h2:flex prose-h2:items-center prose-h2:gap-x-3 prose-h2:after:checker-edge prose-h2:after:h-[8px] prose-h2:after:min-w-0 prose-h2:after:flex-1 prose-h2:after:bg-size-[8px_8px] prose-h2:after:content-['']",
-  "prose-h3:mt-10 prose-h3:mb-2.5 prose-h3:text-title prose-h3:leading-tight prose-h3:font-bold",
+  "prose-h3:mt-10 prose-h3:mb-2.5 prose-h3:text-entry-title prose-h3:leading-tight prose-h3:font-bold",
   "prose-a:font-normal prose-a:decoration-1 prose-a:underline-offset-4 prose-a:hover:bg-cyan-9 prose-a:hover:text-ink prose-a:hover:no-underline",
   // ↗ A link that leaves the site says so.
   "prose-a:[&[href^=http]]:after:ml-1 prose-a:[&[href^=http]]:after:inline-block prose-a:[&[href^=http]]:after:content-['↗']",
@@ -20,7 +20,7 @@ export function Prose({ children }) {
 
 export function Caption({ as: Tag = "p", children }) {
   return (
-    <Tag className="not-prose font-pixel text-caption text-mute mt-2.5 mb-8 leading-[1.3]">
+    <Tag className="not-prose font-pixel text-caption text-muted mt-2.5 mb-8 leading-[1.3]">
       {children}
     </Tag>
   );
@@ -31,7 +31,7 @@ export function Figure({ caption, video = false, alt, ...media }) {
   return (
     <figure className="not-prose my-8">
       {video ? (
-        <LoopVideo className={className} {...media} />
+        <LoopingVideo className={className} {...media} />
       ) : (
         <Image alt={alt} sizes="100vw" className={className} {...media} />
       )}

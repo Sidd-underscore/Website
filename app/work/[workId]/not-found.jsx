@@ -1,4 +1,4 @@
-import { NotFoundScreen } from "@/components/site/status";
+import { NotFoundScreen } from "@/components/status/status-screen";
 import { workPages } from "@/lib/pages";
 
 export default function RoleNotFound() {

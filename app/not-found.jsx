@@ -1,4 +1,4 @@
-import { NotFoundScreen } from "@/components/site/status";
+import { NotFoundScreen } from "@/components/status/status-screen";
 
 export const metadata = {
   title: "Page not found",

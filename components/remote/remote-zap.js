@@ -1,113 +1,132 @@
 import { spriteStyle } from "@/components/ui/sprite";
-import { SPRITE } from "@/lib/sprite";
+import { SPRITES } from "@/lib/sprites";
 
-const STEPS = [
-  { name: "zap-1", ms: 70, root: [3.94, 0.81], tip: [0.28, 13.73] },
-  { name: "zap-2", ms: 80, root: [7.64, 0.81], tip: [0.42, 28.27] },
-  { name: "zap-3", ms: 110, root: [9.37, 0.81], tip: [0.47, 39.58] },
-].map((step) => ({
-  ...step,
-  axis: Math.atan2(step.tip[1] - step.root[1], step.tip[0] - step.root[0]),
-}));
-
-const BURST = [
-  { turn: 0.05, along: -5, across: 0, size: 1.65, flip: false },
-  { turn: -0.85, along: -3, across: -5, size: 1.05, flip: true },
-  { turn: 0.8, along: -4, across: 5, size: 0.9, flip: false },
+const FRAMES = [
+  {
+    sprite: "zap-1",
+    duration: 70,
+    root: { x: 3.94, y: 0.81 },
+    tip: { x: 0.28, y: 13.73 },
+  },
+  {
+    sprite: "zap-2",
+    duration: 80,
+    root: { x: 7.64, y: 0.81 },
+    tip: { x: 0.42, y: 28.27 },
+  },
+  {
+    sprite: "zap-3",
+    duration: 110,
+    root: { x: 9.37, y: 0.81 },
+    tip: { x: 0.47, y: 39.58 },
+  },
 ];
 
-const WOBBLE = 0.2;
+const BOLTS = [
+  { turn: 0.05, along: -5, across: 0, size: 1.65, flipped: false },
+  { turn: -0.85, along: -3, across: -5, size: 1.05, flipped: true },
+  { turn: 0.8, along: -4, across: 5, size: 0.9, flipped: false },
+];
 
-function makeZap() {
-  const zap = document.createElement("span");
-  Object.assign(zap.style, {
+const LARGEST_WOBBLE = 0.2;
+const REACH_AT_FULL_SIZE = 150;
+
+function createBoltElement() {
+  const element = document.createElement("span");
+  Object.assign(element.style, {
     position: "absolute",
     left: "0",
     top: "0",
     transformOrigin: "0 0",
   });
-  zap.hidden = true;
-  return zap;
+  return element;
 }
 
-function stepAt(elapsed) {
-  let left = elapsed;
-  for (const step of STEPS) {
-    if (left < step.ms) return step;
-    left -= step.ms;
+function frameAt(elapsed) {
+  let remaining = elapsed;
+  for (const frame of FRAMES) {
+    if (remaining < frame.duration) return frame;
+    remaining -= frame.duration;
   }
   return null;
 }
 
-function place(zaps, step, wobbles, { x, y, angle, reach }) {
-  const scale = Math.min(1.75, Math.max(0.9, reach / 150));
-  const [, , width, height] = SPRITE[step.name];
-  const out = [Math.cos(angle), Math.sin(angle)];
-  const side = [-out[1], out[0]];
-  BURST.forEach((burst, index) => {
-    const zap = zaps[index];
-    const k = scale * burst.size;
-    const axis = burst.flip ? Math.PI - step.axis : step.axis;
-    const left = x + (out[0] * burst.along + side[0] * burst.across) * scale;
-    const top = y + (out[1] * burst.along + side[1] * burst.across) * scale;
-    Object.assign(
-      zap.style,
-      spriteStyle(step.name, `${width * k}px`, `${height * k}px`),
-    );
-    zap.style.transform = [
-      `translate(${left}px, ${top}px)`,
-      `rotate(${angle + burst.turn + wobbles[index] - axis}rad)`,
-      `scaleX(${burst.flip ? -1 : 1})`,
-      `translate(${-step.root[0] * k}px, ${-step.root[1] * k}px)`,
-    ].join(" ");
-    zap.hidden = false;
-  });
+function drawnAngle({ root, tip }, flipped) {
+  const angle = Math.atan2(tip.y - root.y, tip.x - root.x);
+  return flipped ? Math.PI - angle : angle;
 }
 
-export function createZapper(host, aim) {
-  const live = new Set();
-  let raf = 0;
+function placeBolt(element, { bolt, wobble, frame, aim }) {
+  const { turn, along, across, size, flipped } = bolt;
+  const { sprite, root } = frame;
+  const { width, height } = SPRITES[sprite];
 
-  function end(burst) {
-    for (const zap of burst.zaps) zap.remove();
-    live.delete(burst);
+  const scale = Math.min(1.75, Math.max(0.9, aim.reach / REACH_AT_FULL_SIZE));
+  const boltScale = scale * size;
+  const cosine = Math.cos(aim.angle);
+  const sine = Math.sin(aim.angle);
+  const left = aim.x + (cosine * along - sine * across) * scale;
+  const top = aim.y + (sine * along + cosine * across) * scale;
+  const rotation = aim.angle + turn + wobble - drawnAngle(frame, flipped);
+
+  Object.assign(
+    element.style,
+    spriteStyle(sprite, `${width * boltScale}px`, `${height * boltScale}px`),
+  );
+  element.style.transform = [
+    `translate(${left}px, ${top}px)`,
+    `rotate(${rotation}rad)`,
+    `scaleX(${flipped ? -1 : 1})`,
+    `translate(${-root.x * boltScale}px, ${-root.y * boltScale}px)`,
+  ].join(" ");
+}
+
+export function createZapper(layer, readAim) {
+  const zaps = new Set();
+  let animation = 0;
+
+  function remove(zap) {
+    for (const element of zap.elements) element.remove();
+    zaps.delete(zap);
   }
 
   function follow() {
-    if (!live.size) return;
-    const where = aim();
-    for (const burst of live) {
-      if (where) place(burst.zaps, burst.step, burst.wobbles, where);
-      else for (const zap of burst.zaps) zap.hidden = true;
+    if (zaps.size === 0) return;
+    const aim = readAim();
+    for (const { elements, wobbles, frame } of zaps) {
+      BOLTS.forEach((bolt, index) => {
+        const wobble = wobbles[index];
+        placeBolt(elements[index], { bolt, wobble, frame, aim });
+      });
     }
   }
 
-  function frame(now) {
-    for (const burst of live) {
-      burst.step = stepAt(now - burst.start);
-      if (!burst.step) end(burst);
+  function advance(now) {
+    for (const zap of zaps) {
+      zap.frame = frameAt(now - zap.startedAt);
+      if (!zap.frame) remove(zap);
     }
     follow();
-    raf = live.size ? requestAnimationFrame(frame) : 0;
+    animation = zaps.size > 0 ? requestAnimationFrame(advance) : 0;
   }
 
   function fire() {
-    const zaps = BURST.map(makeZap);
-    host.append(...zaps);
-    live.add({
-      zaps,
-      start: performance.now(),
-      step: STEPS[0],
-      wobbles: BURST.map(() => (Math.random() * 2 - 1) * WOBBLE),
+    const elements = BOLTS.map(createBoltElement);
+    layer.append(...elements);
+    zaps.add({
+      elements,
+      startedAt: performance.now(),
+      frame: FRAMES[0],
+      wobbles: BOLTS.map(() => (Math.random() * 2 - 1) * LARGEST_WOBBLE),
     });
     follow();
-    raf ||= requestAnimationFrame(frame);
+    animation ||= requestAnimationFrame(advance);
   }
 
   function stop() {
-    cancelAnimationFrame(raf);
-    raf = 0;
-    for (const burst of live) end(burst);
+    cancelAnimationFrame(animation);
+    animation = 0;
+    for (const zap of zaps) remove(zap);
   }
 
   return { fire, follow, stop };

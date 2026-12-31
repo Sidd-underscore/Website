@@ -3,12 +3,15 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { Stepper } from "@/components/ui/stepper";
-import { ScrollBar } from "@/components/ui/win-scrollbar";
+import { WindowsScrollbar } from "@/components/ui/windows-scrollbar";
+
+const MAX_HEIGHT_IN_BROWSER_REM = 48;
+const MAX_HEIGHT_IN_VH = 70;
 
 function GalleryPhoto({ src, alt, width = src.width, height = src.height }) {
   const ratio = width / height;
-  const widestInRem = Math.round(48 * ratio);
-  const widestInVh = Math.round(70 * ratio);
+  const widestInRem = Math.round(MAX_HEIGHT_IN_BROWSER_REM * ratio);
+  const widestInVh = Math.round(MAX_HEIGHT_IN_VH * ratio);
   return (
     <li
       className="w-[min(100%,calc(40rem*var(--ratio)),calc(70vh*var(--ratio)))] shrink-0"
@@ -37,50 +40,51 @@ function GalleryPhoto({ src, alt, width = src.width, height = src.height }) {
 }
 
 export function PhotoGallery({ photos }) {
-  const strip = useRef(null);
+  const stripRef = useRef(null);
   const [index, setIndex] = useState(0);
 
-  function nearest() {
-    const { children, scrollLeft } = strip.current;
-    const distances = [...children].map((child) =>
-      Math.abs(child.offsetLeft - scrollLeft),
+  function nearestPhoto() {
+    const { children, scrollLeft } = stripRef.current;
+    const distances = [...children].map((photo) =>
+      Math.abs(photo.offsetLeft - scrollLeft),
     );
     return distances.indexOf(Math.min(...distances));
   }
 
-  function show(next) {
-    strip.current.scrollTo({
-      left: strip.current.children[next].offsetLeft,
+  function showPhoto(nextIndex) {
+    const strip = stripRef.current;
+    strip.scrollTo({
+      left: strip.children[nextIndex].offsetLeft,
       behavior: "instant",
     });
-    setIndex(next);
+    setIndex(nextIndex);
   }
 
-  function onFocus(event) {
+  function showFocusedPhoto(event) {
     if (!event.target.matches(":focus-visible")) return;
     const photo = event.target.closest("li");
-    show([...strip.current.children].indexOf(photo));
+    showPhoto([...stripRef.current.children].indexOf(photo));
   }
 
   return (
     <div className="not-prose relative my-6">
       <ul
-        ref={strip}
-        onScroll={() => setIndex(nearest())}
-        onFocus={onFocus}
+        ref={stripRef}
+        onScroll={() => setIndex(nearestPhoto())}
+        onFocus={showFocusedPhoto}
         className="relative flex gap-4 overflow-x-auto pb-3"
       >
         {photos.map((photo) => (
           <GalleryPhoto key={photo.alt} {...photo} />
         ))}
       </ul>
-      <ScrollBar axis="x" target={strip} />
+      <WindowsScrollbar axis="x" target={stripRef} />
       {photos.length > 1 ? (
         <Stepper
           label="image"
           index={index}
           count={photos.length}
-          onStep={(step) => show(nearest() + step)}
+          onStep={(by) => showPhoto(nearestPhoto() + by)}
         />
       ) : null}
     </div>

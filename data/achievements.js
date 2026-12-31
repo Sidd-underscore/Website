@@ -10,7 +10,7 @@ export const achievements = [
     category: "award",
     ranking: "1st Championship & 3rd High School League",
     id: "oregon-cybersecurity-challenge-cup-2026",
-    type: ["coding", "competition", "award", "cybersecurity"],
+    types: ["coding", "competition", "award", "cybersecurity"],
     link: {
       url: "https://ocrs.uoregon.edu/oregon-cybersecurity-challenge-cup/",
       text: "Learn more",
@@ -27,7 +27,7 @@ export const achievements = [
     category: "award",
     ranking: "Honorable Mention",
     id: "congressional-app-challenge-2025",
-    type: ["coding", "competition", "award", "design"],
+    types: ["coding", "competition", "award", "design"],
     link: {
       url: "/projects/prep",
       text: "Learn more",
@@ -45,7 +45,7 @@ export const achievements = [
     category: "award",
     ranking: "2nd Overall & Division II",
     id: "george-fox-cs-2024",
-    type: ["coding", "competition", "award"],
+    types: ["coding", "competition", "award"],
   },
   {
     name: "DELF & DALF French Language Certifications",
@@ -56,7 +56,7 @@ export const achievements = [
     ],
     category: "certification",
     id: "delf-certifications",
-    type: ["languages", "certification", "education"],
+    types: ["languages", "certification", "education"],
     scores: [
       {
         name: "DALF C1",
@@ -84,7 +84,7 @@ export const achievements = [
     ],
     category: "certification",
     id: "ib-scores",
-    type: ["academics", "education"],
+    types: ["academics", "education"],
     scores: [
       {
         name: "IB SL History",
@@ -107,7 +107,7 @@ export const achievements = [
     ],
     category: "certification",
     id: "ap-scores",
-    type: ["academics", "education"],
+    types: ["academics", "education"],
     scores: [
       {
         name: "AP French Language",

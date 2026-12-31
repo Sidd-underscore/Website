@@ -1,20 +1,21 @@
-import { CHICAGO } from "@/data/films";
 import { VideoPlayer } from "@/components/ui/video-player";
+import { CHICAGO } from "@/data/films";
 
 export function ChicagoPlayer({ sizes }) {
+  const { films, clips, poster } = CHICAGO;
   return (
     <VideoPlayer
-      name={`${CHICAGO.title.toLowerCase()}.mp4`}
+      fileName="chicago.mp4"
       label="Chicago, live at Lincoln High School"
-      poster={CHICAGO.poster}
+      poster={poster}
       sizes={sizes}
       groups={[
-        { layout: "keys", items: CHICAGO.films },
+        { layout: "buttons", videos: films },
         {
           layout: "list",
-          label: `Watch a clip (${CHICAGO.clips.length} clips)`,
-          columns: true,
-          items: CHICAGO.clips,
+          label: `Watch a clip (${clips.length} clips)`,
+          twoColumns: true,
+          videos: clips,
         },
       ]}
     />

@@ -1,7 +1,11 @@
 import { notFound } from "next/navigation";
-import { isScreenshot, Projects } from "@/components/home/projects";
-import { ProjectPicture } from "@/components/home/project-picture";
-import { Frame, PageTitle } from "@/components/site/text";
+import {
+  describePicture,
+  ProjectPicture,
+} from "@/components/listings/project-picture";
+import { Projects } from "@/components/listings/projects";
+import { PageFrame } from "@/components/site/page-frame";
+import { PageTitle } from "@/components/site/page-title";
 import { Button } from "@/components/ui/button";
 import { Fact, Facts } from "@/components/ui/facts";
 import { PixelIcon } from "@/components/ui/pixel-icon";
@@ -15,9 +19,13 @@ export function generateStaticParams() {
     .map((project) => ({ projectId: project.id }));
 }
 
-export async function generateMetadata(props) {
-  const { projectId } = await props.params;
-  const project = projects.find((e) => e.id === projectId);
+async function findProject(params) {
+  const { projectId } = await params;
+  return projects.find((project) => project.id === projectId);
+}
+
+export async function generateMetadata({ params }) {
+  const project = await findProject(params);
 
   if (!project) {
     return {
@@ -27,19 +35,19 @@ export async function generateMetadata(props) {
   }
 
   return {
-    title: project.name + " / Projects",
+    title: `${project.name} / Projects`,
     description: project.description,
   };
 }
 
-export default async function ProjectPage(props) {
-  const { projectId } = await props.params;
-  const project = projects.find((e) => e.id === projectId);
-
+export default async function ProjectPage({ params }) {
+  const project = await findProject(params);
   if (!project) notFound();
 
+  const picture = describePicture(project);
+
   return (
-    <Frame className="flex flex-col gap-y-12 pt-8">
+    <PageFrame className="flex flex-col gap-y-12 pt-8">
       <PageTitle
         subpage
         number={pageNumber(projectPath(project))}
@@ -49,11 +57,11 @@ export default async function ProjectPage(props) {
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)]">
         <div className="flex min-w-0 flex-col gap-y-6">
-          <p className="text-lede leading-snug font-medium">
+          <p className="text-lead leading-snug font-medium">
             {project.description}
           </p>
           <Facts>
-            <Fact label="Type">{project.type.join(", ")}</Fact>
+            <Fact label="Type">{project.types.join(", ")}</Fact>
             {project.technologies.length > 0 ? (
               <Fact label="Built with" className="text-green-11">
                 {project.technologies.join(", ")}
@@ -68,21 +76,18 @@ export default async function ProjectPage(props) {
           ) : null}
         </div>
 
-        {project.featuredImage ? (
+        {picture ? (
           <ProjectPicture
-            image={project.featuredImage.src}
-            imageName={project.featuredImageName}
-            imageAlt={project.featuredImageAlt}
-            screen={isScreenshot(project)}
+            picture={picture}
             sizes="(min-width: 64rem) 45vw, 100vw"
             eager
           />
         ) : null}
       </div>
 
-      <Prose>{project.longDescription}</Prose>
+      <Prose>{project.story}</Prose>
 
       <Projects title="Other projects" exclude={project.id} className="pt-8" />
-    </Frame>
+    </PageFrame>
   );
 }

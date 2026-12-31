@@ -1,11 +1,11 @@
-export const technologyInformation = {
-  nextjs: "Next.js",
-  tailwindcss: "TailwindCSS",
+export const TECHNOLOGIES = {
+  nextJs: "Next.js",
+  tailwindCss: "TailwindCSS",
   react: "React",
-  js: "JavaScript",
+  javaScript: "JavaScript",
   html: "HTML",
   capture: "Capture Visualization",
-  etceos: "ETC EOS",
-  davinciresolve: "DaVinci Resolve",
+  etcEos: "ETC EOS",
+  daVinciResolve: "DaVinci Resolve",
   qlab: "QLab",
 };

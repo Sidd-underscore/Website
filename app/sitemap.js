@@ -1,11 +1,11 @@
-import { FIXED_PAGES, INFO_PAGES } from "@/data/pages";
-import { SITE } from "@/data/site.mjs";
+import { FIXED_PAGES, INFORMATION_PAGES } from "@/data/pages";
+import { SITE } from "@/data/site";
 import { projectPages, workPages } from "@/lib/pages";
 
-const SECTION = { changeFrequency: "monthly", priority: 0.5 };
-const ENTRY = { changeFrequency: "yearly", priority: 0.4 };
+const SECTION_HINTS = { changeFrequency: "monthly", priority: 0.5 };
+const ENTRY_HINTS = { changeFrequency: "yearly", priority: 0.4 };
 
-const EXCEPTIONS = {
+const HINTS_BY_PATH = {
   "/": { changeFrequency: "weekly", priority: 1 },
   "/about": { changeFrequency: "monthly", priority: 0.8 },
   "/contact": { changeFrequency: "yearly", priority: 0.5 },
@@ -14,15 +14,19 @@ const EXCEPTIONS = {
 
 export default function sitemap() {
   const lastModified = new Date();
-  const describe = (pages, hints) =>
-    pages.map(({ path }) => ({
+
+  function sitemapEntry(path, defaultHints) {
+    return {
       url: path === "/" ? SITE.url : SITE.url + path,
       lastModified,
-      ...(EXCEPTIONS[path] ?? hints),
-    }));
+      ...(HINTS_BY_PATH[path] ?? defaultHints),
+    };
+  }
 
+  const sections = [...FIXED_PAGES, ...INFORMATION_PAGES];
+  const entries = [...projectPages, ...workPages];
   return [
-    ...describe([...FIXED_PAGES, ...INFO_PAGES], SECTION),
-    ...describe([...projectPages, ...workPages], ENTRY),
+    ...sections.map(({ path }) => sitemapEntry(path, SECTION_HINTS)),
+    ...entries.map(({ path }) => sitemapEntry(path, ENTRY_HINTS)),
   ];
 }

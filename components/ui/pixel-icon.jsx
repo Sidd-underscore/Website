@@ -1,6 +1,6 @@
-import { cn } from "@/lib/utils";
 import { Sprite } from "@/components/ui/sprite";
-import { SPRITE } from "@/lib/sprite";
+import { SPRITES } from "@/lib/sprites";
+import { cn } from "@/lib/utils";
 
 const NUDGE =
   "ease-step motion-safe:transition-[translate,rotate] motion-safe:duration-100";
@@ -17,14 +17,15 @@ const MOTION = {
 };
 
 export function PixelIcon({ name, label, className, size = 0.75 }) {
-  const [, , width, height] = SPRITE[name];
+  const sprite = SPRITES[name];
+  const width = (size * sprite.width) / sprite.height;
   return (
     <Sprite
       key={name}
       name={name}
       paint="mask"
       label={label}
-      width={`${+((size * width) / height).toFixed(4)}em`}
+      width={`${+width.toFixed(4)}em`}
       height={`${size}em`}
       className={cn(MOTION[name], className)}
     />

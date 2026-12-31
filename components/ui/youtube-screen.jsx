@@ -2,10 +2,10 @@
 
 import { useRef } from "react";
 import { flushSync } from "react-dom";
-import { cn } from "@/lib/utils";
 import { Photo } from "@/components/ui/photo";
 import { PixelIcon } from "@/components/ui/pixel-icon";
-import { WinButton } from "@/components/ui/win-button";
+import { WindowsButton } from "@/components/ui/windows-button";
+import { cn } from "@/lib/utils";
 
 export function YouTubeScreen({
   embed,
@@ -51,10 +51,13 @@ export function YouTubeScreen({
             className="absolute inset-0"
           />
           <div className="bg-black-a5 absolute inset-0 flex items-end justify-center p-4">
-            <WinButton onClick={play} className="pixel max-w-full normal-case">
+            <WindowsButton
+              onClick={play}
+              className="pixel max-w-full normal-case"
+            >
               <PixelIcon name="play" />
               <span className="min-w-0">Play {playLabel}</span>
-            </WinButton>
+            </WindowsButton>
           </div>
         </>
       )}

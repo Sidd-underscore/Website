@@ -1,10 +1,10 @@
-import { Achievements } from "@/components/home/achievements";
-import { Projects } from "@/components/home/projects";
 import { Welcome } from "@/components/home/welcome";
-import { Work } from "@/components/home/work";
-import { SayHi } from "@/components/site/say-hi";
-import { Frame } from "@/components/site/text";
-import { SITE } from "@/data/site.mjs";
+import { Achievements } from "@/components/listings/achievements";
+import { Projects } from "@/components/listings/projects";
+import { Work } from "@/components/listings/work";
+import { PageFrame } from "@/components/site/page-frame";
+import { SayHello } from "@/components/site/say-hello";
+import { SITE } from "@/data/site";
 
 export const metadata = {
   title: { absolute: SITE.homeTitle },
@@ -12,12 +12,12 @@ export const metadata = {
 
 export default function HomePage() {
   return (
-    <Frame className="flex flex-col gap-y-20 pt-8">
+    <PageFrame className="flex flex-col gap-y-20 pt-8">
       <Welcome />
       <Projects />
       <Work />
       <Achievements />
-      <SayHi />
-    </Frame>
+      <SayHello />
+    </PageFrame>
   );
 }

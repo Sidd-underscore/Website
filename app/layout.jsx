@@ -1,15 +1,18 @@
 import { slateDark } from "@radix-ui/colors";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import "./globals.css";
-import { fontVariables } from "./fonts";
 import { RemoteControl } from "@/components/remote/remote-control";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
-import { ScrollBar, ScrollbarScript } from "@/components/ui/win-scrollbar";
-import { SITE } from "@/data/site.mjs";
-import { buildJsonLd } from "@/lib/agent-content.mjs";
+import {
+  WindowsScrollbar,
+  WindowsScrollbarScript,
+} from "@/components/ui/windows-scrollbar";
+import { SITE } from "@/data/site";
 import { directory } from "@/lib/pages";
+import { structuredData } from "@/lib/structured-data";
+import { fontVariables } from "./fonts";
+import "./globals.css";
 
 export const metadata = {
   title: { default: SITE.title, template: "%s / Sidd" },
@@ -32,7 +35,10 @@ export const viewport = {
   colorScheme: "dark",
 };
 
-const jsonLd = JSON.stringify(buildJsonLd()).replace(/</g, "\\u003c");
+const structuredDataJson = JSON.stringify(structuredData).replace(
+  /</g,
+  "\\u003c",
+);
 
 function TailwindIndicator() {
   if (process.env.NODE_ENV === "production") return null;
@@ -57,10 +63,10 @@ export default function RootLayout({ children }) {
       className={`dark ${fontVariables}`}
     >
       <body className="text-paper flex min-h-dvh flex-col font-sans">
-        <ScrollbarScript />
+        <WindowsScrollbarScript />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: jsonLd }}
+          dangerouslySetInnerHTML={{ __html: structuredDataJson }}
         />
         <SiteHeader />
         <RemoteControl directory={directory} />
@@ -73,7 +79,7 @@ export default function RootLayout({ children }) {
         </main>
         <SiteFooter />
 
-        <ScrollBar page />
+        <WindowsScrollbar page />
         <TailwindIndicator />
         <Analytics />
         <SpeedInsights />

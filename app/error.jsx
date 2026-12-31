@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect } from "react";
-import { ErrorMessage, StatusScreen, TestCard } from "@/components/site/status";
+import { ErrorMessage } from "@/components/status/error-message";
+import { StatusScreen } from "@/components/status/status-screen";
+import { TestCard } from "@/components/status/test-card";
 
 export default function Error({ error, retry }) {
   useEffect(() => {
@@ -15,7 +17,7 @@ export default function Error({ error, retry }) {
         number={500}
         color="red"
         title="Something broke"
-        numeral={<TestCard />}
+        illustration={<TestCard />}
       >
         <ErrorMessage code={error?.digest} onRetry={retry}>
           This page hit an error while loading. Try it again, or go back to the

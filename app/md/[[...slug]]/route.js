@@ -1,9 +1,9 @@
-import { MARKDOWN_HEADERS, renderMarkdown } from "@/lib/agent-content.mjs";
-import { agentData } from "@/lib/agent-data";
+import { renderMarkdown } from "@/lib/markdown/pages";
+import { MARKDOWN_HEADERS } from "@/lib/markdown/request";
 
 export async function GET(_request, context) {
   const { slug = [] } = await context.params;
-  const { status, body } = renderMarkdown("/" + slug.join("/"), agentData);
+  const { status, body } = renderMarkdown(`/${slug.join("/")}`);
 
   return new Response(body, {
     status,

@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { cn } from "@/lib/utils";
 import { YouTubeScreen } from "@/components/ui/youtube-screen";
+import { cn } from "@/lib/utils";
 
 export function VideoEmbed({ id, playlist, title, poster, className }) {
   const [playing, setPlaying] = useState(false);

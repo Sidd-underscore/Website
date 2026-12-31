@@ -30,7 +30,7 @@
   --color-shade: var(--slate-2);
   --color-line: var(--slate-6);
   --color-edge: var(--slate-9);
-  --color-mute: var(--slate-11);
+  --color-muted: var(--slate-11);
   --color-paper: var(--gray-1);
 
   --color-indigo-9: var(--indigo-9);
@@ -51,32 +51,35 @@
   --color-fill-hover: var(--color-indigo-9);
   --color-fill-hover-text: var(--color-paper);
 
-  --color-win: var(--gray-8);
-  --color-win-light: var(--gray-5);
-  --color-win-shade: var(--gray-10);
-  --color-win-mute: var(--slate-7);
-  --color-win-tip: var(--yellow-2);
+  --color-windows: var(--gray-8);
+  --color-windows-light: var(--gray-5);
+  --color-windows-shade: var(--gray-10);
+  --color-windows-muted: var(--slate-7);
+  --color-windows-tooltip: var(--yellow-2);
 
   --text-caption: 1.05rem; /* pixel captions and labels */
-  --text-body-lg: 1.15rem; /* notices, a section's opening paragraph */
-  --text-title: 1.3rem; /* names of entries, cards and stories */
-  --text-lede: 1.4rem; /* the line beside or under a page title */
-  --text-section: var(--section-title);
-  --text-subpage: var(--subpage-title);
-  --text-page: var(--page-title);
+  --text-body-large: 1.15rem; /* notices, a section's opening paragraph */
+  --text-entry-title: 1.3rem; /* names of entries, cards and stories */
+  --text-lead: 1.4rem; /* the line beside or under a page title */
+  --text-section-title: var(--section-title);
+  --text-subpage-title: var(--subpage-title);
+  --text-page-title: var(--page-title);
 
-  --shadow-win-raised:
+  --shadow-windows-raised:
     inset -1px -1px var(--color-ink), inset 1px 1px var(--color-paper),
-    inset -2px -2px var(--color-win-shade), inset 2px 2px var(--color-win-light);
-  --shadow-win-sunken:
-    inset -1px -1px var(--color-paper), inset 1px 1px var(--color-win-shade),
-    inset -2px -2px var(--color-win-light), inset 2px 2px var(--color-ink);
-  --shadow-win-pressed:
+    inset -2px -2px var(--color-windows-shade),
+    inset 2px 2px var(--color-windows-light);
+  --shadow-windows-sunken:
+    inset -1px -1px var(--color-paper),
+    inset 1px 1px var(--color-windows-shade),
+    inset -2px -2px var(--color-windows-light), inset 2px 2px var(--color-ink);
+  --shadow-windows-pressed:
     inset -1px -1px var(--color-paper), inset 1px 1px var(--color-ink),
-    inset -2px -2px var(--color-win-light), inset 2px 2px var(--color-win-shade);
-  --shadow-win-etched:
+    inset -2px -2px var(--color-windows-light),
+    inset 2px 2px var(--color-windows-shade);
+  --shadow-windows-etched:
     1px 1px 0 var(--color-paper), inset 1px 1px 0 var(--color-paper);
-  --shadow-key: 2px 2px 0 var(--color-indigo-9);
+  --shadow-lift: 2px 2px 0 var(--color-indigo-9);
 
   --ease-step: steps(2);
 
@@ -261,12 +264,12 @@
   --tw-prose-lead: var(--color-paper);
   --tw-prose-links: var(--color-cyan-11);
   --tw-prose-bold: var(--color-paper);
-  --tw-prose-counters: var(--color-mute);
-  --tw-prose-bullets: var(--color-mute);
+  --tw-prose-counters: var(--color-muted);
+  --tw-prose-bullets: var(--color-muted);
   --tw-prose-hr: var(--color-line);
   --tw-prose-quotes: var(--color-paper);
   --tw-prose-quote-borders: var(--color-edge);
-  --tw-prose-captions: var(--color-mute);
+  --tw-prose-captions: var(--color-muted);
   --tw-prose-code: var(--color-green-11);
   --tw-prose-pre-code: var(--color-green-11);
   --tw-prose-pre-bg: var(--color-shade);
@@ -308,30 +311,30 @@
     }
   }
 
-  [data-face="about"] {
+  [data-theme="about"] {
     --color-accent: var(--color-indigo-9);
     --color-accent-hover: var(--color-paper);
   }
 
-  [data-face="code"],
+  [data-theme="code"],
   [data-accent="green"] {
     --color-accent: var(--color-green-11);
     --color-accent-hover: var(--color-green-11);
   }
 
-  [data-face="lights"] {
+  [data-theme="lights"] {
     --color-accent: var(--color-yellow-9);
     --color-accent-hover: var(--color-yellow-9);
   }
 
-  [data-face="film"] {
+  [data-theme="film"] {
     --color-accent: var(--color-pink-11);
     --color-accent-hover: var(--color-pink-11);
   }
 
-  [data-face="code"],
-  [data-face="lights"],
-  [data-face="film"],
+  [data-theme="code"],
+  [data-theme="lights"],
+  [data-theme="film"],
   [data-accent] {
     --color-fill-hover: var(--color-accent);
     --color-fill-hover-text: var(--color-ink);

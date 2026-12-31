@@ -1,17 +1,18 @@
 import NextLink from "next/link";
-import { cn } from "@/lib/utils";
-import { SECTION_TITLE } from "@/components/site/text";
+import { SECTION_TITLE } from "@/components/site/section-title";
 import { DitherTrail, Ruler, Truss } from "@/components/ui/pixel-art";
+import { cn } from "@/lib/utils";
 
 function Meta({ className, children }) {
-  return children ? (
-    <span className={cn("pixel text-mute shrink-0", className)}>
+  if (!children) return null;
+  return (
+    <span className={cn("pixel text-muted shrink-0", className)}>
       {children}
     </span>
-  ) : null;
+  );
 }
 
-function CodeHead({ id, title, meta }) {
+function CodeHeading({ id, title, meta }) {
   return (
     <div className="-mx-1 flex justify-between gap-x-4 md:-mx-2">
       <h2
@@ -28,7 +29,7 @@ function CodeHead({ id, title, meta }) {
   );
 }
 
-function LightsHead({ id, title, meta }) {
+function LightsHeading({ id, title, meta }) {
   return (
     <div>
       <Truss className="text-line" />
@@ -48,7 +49,7 @@ function LightsHead({ id, title, meta }) {
   );
 }
 
-function FilmHead({ id, title, meta }) {
+function FilmHeading({ id, title, meta }) {
   return (
     <div className="text-pink-11">
       <Ruler className="opacity-50" />
@@ -62,7 +63,7 @@ function FilmHead({ id, title, meta }) {
   );
 }
 
-function AboutHead({ id, title, meta }) {
+function AboutHeading({ id, title, meta }) {
   return (
     <div className="text-indigo-9 mb-3 flex items-stretch">
       <h2
@@ -80,7 +81,7 @@ function AboutHead({ id, title, meta }) {
   );
 }
 
-function SiteHead({ id, title, meta, page }) {
+function SiteHeading({ id, title, meta, page }) {
   return (
     <div className="mb-2 flex items-center gap-x-4">
       <h2 id={id} className={SECTION_TITLE}>
@@ -100,16 +101,16 @@ function SiteHead({ id, title, meta, page }) {
   );
 }
 
-const HEADS = {
-  site: SiteHead,
-  about: AboutHead,
-  code: CodeHead,
-  lights: LightsHead,
-  film: FilmHead,
+const HEADINGS = {
+  site: SiteHeading,
+  about: AboutHeading,
+  code: CodeHeading,
+  lights: LightsHeading,
+  film: FilmHeading,
 };
 
 export function Section({
-  face = "site",
+  theme = "site",
   id,
   title,
   meta,
@@ -118,30 +119,19 @@ export function Section({
   children,
   ...props
 }) {
-  const Head = HEADS[face];
+  const Heading = HEADINGS[theme];
   return (
     <section
       aria-labelledby={id}
       className={cn(
         "flex min-w-0 flex-col",
-        face === "code" && "border-green-8 mt-3 border-2 px-3 pb-1 md:px-5",
+        theme === "code" && "border-green-8 mt-3 border-2 px-3 pb-1 md:px-5",
         className,
       )}
       {...props}
     >
-      <Head id={id} title={title} meta={meta} page={page} />
+      <Heading id={id} title={title} meta={meta} page={page} />
       {children}
     </section>
-  );
-}
-
-export function Toolbar({ ref, children }) {
-  return (
-    <div
-      ref={ref}
-      className="border-edge flex flex-wrap items-center gap-2 border-b-2 border-dotted pb-3"
-    >
-      {children}
-    </div>
   );
 }

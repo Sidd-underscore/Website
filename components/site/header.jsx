@@ -1,15 +1,15 @@
 import NextLink from "next/link";
-import { cn } from "@/lib/utils";
 import { NavigationLink } from "@/components/site/navigation-link";
-import { Frame } from "@/components/site/text";
+import { PageFrame } from "@/components/site/page-frame";
 import { Grille } from "@/components/ui/pixel-art";
 import { PixelIcon } from "@/components/ui/pixel-icon";
 import { BADGE_PAGES } from "@/data/pages";
+import { cn } from "@/lib/utils";
 
 const BADGES = {
   indigo: {
     badge: "bg-indigo-9 text-paper justify-center px-1",
-    label: "text-title font-bold tracking-tight uppercase",
+    label: "text-entry-title font-bold tracking-tight uppercase",
     number: "bg-paper text-indigo-9 px-0.5 leading-none md:inline",
   },
   green: {
@@ -19,13 +19,13 @@ const BADGES = {
   },
   yellow: {
     badge: "bg-yellow-9 text-ink justify-center px-1",
-    label: "font-poster text-title leading-none",
+    label: "font-poster text-entry-title leading-none",
     number: "text-yellow-9 bg-ink px-0.5 leading-none md:inline",
   },
   pink: {
     badge: "bg-pink-11 text-ink justify-center px-1",
     icon: "play",
-    label: "text-title font-bold uppercase",
+    label: "text-entry-title font-bold uppercase",
     number: "text-pink-11 bg-ink px-0.5 leading-none md:inline",
   },
 };
@@ -47,6 +47,20 @@ function PageBadge({ page }) {
   );
 }
 
+function LogoText({ x, y, className }) {
+  return (
+    <text
+      x={x}
+      y={y}
+      textLength="260"
+      lengthAdjust="spacingAndGlyphs"
+      className={className}
+    >
+      SIDD.STUDIO
+    </text>
+  );
+}
+
 function Logo() {
   return (
     <NextLink
@@ -59,20 +73,12 @@ function Logo() {
         viewBox="0 0 262 18"
         className="h-auto w-full font-sans text-[20px] font-bold tracking-tighter italic"
       >
-        {["fill-paper", "fill-ink md:group-hover:fill-indigo-9"].map(
-          (fill, layer) => (
-            <text
-              key={fill}
-              x={1 - layer}
-              y={17 - layer}
-              textLength="260"
-              lengthAdjust="spacingAndGlyphs"
-              className={fill}
-            >
-              SIDD.STUDIO
-            </text>
-          ),
-        )}
+        <LogoText x={1} y={17} className="fill-paper" />
+        <LogoText
+          x={0}
+          y={16}
+          className="fill-ink md:group-hover:fill-indigo-9"
+        />
       </svg>
     </NextLink>
   );
@@ -88,8 +94,8 @@ export function SiteHeader() {
         Skip to content
       </a>
 
-      <header className="hand-none bg-win text-ink shadow-win-raised focus-dotted-ink tall:sticky relative top-0 z-40">
-        <Frame className="pixel flex flex-wrap items-center gap-x-4 gap-y-2 py-2 whitespace-nowrap">
+      <header className="hand-none bg-windows text-ink shadow-windows-raised focus-dotted-ink tall:sticky relative top-0 z-40">
+        <PageFrame className="pixel flex flex-wrap items-center gap-x-4 gap-y-2 py-2 whitespace-nowrap">
           <Logo />
           <span className="min-w-0 flex-1">
             <Grille />
@@ -104,7 +110,7 @@ export function SiteHeader() {
               ))}
             </ul>
           </nav>
-        </Frame>
+        </PageFrame>
       </header>
     </>
   );

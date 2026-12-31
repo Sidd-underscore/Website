@@ -17,7 +17,7 @@ export function Photo({
     <div
       className={cn(
         "relative overflow-hidden bg-size-[16px_16px]",
-        light ? "bg-paper checker-win-light" : "bg-ink checker-shade",
+        light ? "bg-paper checker-windows-light" : "bg-ink checker-shade",
         frame && "border-paper border-2",
         className,
       )}

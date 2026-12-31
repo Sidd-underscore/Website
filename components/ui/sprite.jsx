@@ -1,33 +1,37 @@
+import { SHEET_SIZE, SPRITES } from "@/lib/sprites";
 import { cn } from "@/lib/utils";
-import { SHEET, SPRITE } from "@/lib/sprite";
 
 const SHEET_URL = "url(/icons.svg)";
 
-function times(length, factor) {
+function scaled(length, factor) {
   return `calc(${length} * ${+factor.toFixed(5)})`;
 }
 
 export function spriteStyle(name, width, height, paint = "image") {
-  const [x, y, w, h] = SPRITE[name];
-  const size = `${times(width, SHEET[0] / w)} ${times(height, SHEET[1] / h)}`;
-  const position = `${times(width, -x / w)} ${times(height, -y / h)}`;
-  return paint === "mask"
-    ? {
-        width,
-        height,
-        maskImage: SHEET_URL,
-        maskSize: size,
-        maskPosition: position,
-        maskRepeat: "no-repeat",
-      }
-    : {
-        width,
-        height,
-        backgroundImage: SHEET_URL,
-        backgroundSize: size,
-        backgroundPosition: position,
-        backgroundRepeat: "no-repeat",
-      };
+  const sprite = SPRITES[name];
+  const sheetWidth = scaled(width, SHEET_SIZE.width / sprite.width);
+  const sheetHeight = scaled(height, SHEET_SIZE.height / sprite.height);
+  const left = scaled(width, -sprite.x / sprite.width);
+  const top = scaled(height, -sprite.y / sprite.height);
+
+  if (paint === "mask") {
+    return {
+      width,
+      height,
+      maskImage: SHEET_URL,
+      maskSize: `${sheetWidth} ${sheetHeight}`,
+      maskPosition: `${left} ${top}`,
+      maskRepeat: "no-repeat",
+    };
+  }
+  return {
+    width,
+    height,
+    backgroundImage: SHEET_URL,
+    backgroundSize: `${sheetWidth} ${sheetHeight}`,
+    backgroundPosition: `${left} ${top}`,
+    backgroundRepeat: "no-repeat",
+  };
 }
 
 export function Sprite({

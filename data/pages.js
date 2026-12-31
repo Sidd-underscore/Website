@@ -35,7 +35,7 @@ export const FIXED_PAGES = [
 
 export const BADGE_PAGES = FIXED_PAGES.filter((page) => page.badge);
 
-export const INFO_PAGES = [
+export const INFORMATION_PAGES = [
   { number: 102, path: "/contact", title: "Contact", color: "paper" },
   { number: 103, path: "/privacy", title: "Privacy", color: "paper" },
 ];

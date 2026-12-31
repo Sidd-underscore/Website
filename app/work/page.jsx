@@ -1,5 +1,5 @@
-import { Work } from "@/components/home/work";
-import { Frame } from "@/components/site/text";
+import { Work } from "@/components/listings/work";
+import { PageFrame } from "@/components/site/page-frame";
 
 export const metadata = {
   title: "Work",
@@ -9,8 +9,8 @@ export const metadata = {
 
 export default function WorkPage() {
   return (
-    <Frame className="pt-8">
+    <PageFrame className="pt-8">
       <Work headingLevel="h1" />
-    </Frame>
+    </PageFrame>
   );
 }

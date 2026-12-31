@@ -1,5 +1,5 @@
+import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
-import { Label } from "@/components/site/text";
 
 export function Facts({ className, ...props }) {
   return (

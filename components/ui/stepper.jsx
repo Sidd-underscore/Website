@@ -1,8 +1,9 @@
-import { cn, twoDigits } from "@/lib/utils";
 import { PixelIcon } from "@/components/ui/pixel-icon";
+import { cn, twoDigits } from "@/lib/utils";
 
 const NUDGE = {
-  prev: "motion-safe:group-hover:-translate-x-0.75 motion-safe:group-active:-translate-x-1.5",
+  previous:
+    "motion-safe:group-hover:-translate-x-0.75 motion-safe:group-active:-translate-x-1.5",
   next: "motion-safe:group-hover:translate-x-0.75 motion-safe:group-active:translate-x-1.5",
 };
 
@@ -38,14 +39,14 @@ export function Stepper({
   return (
     <div className="pixel flex shrink-0 items-center">
       <StepButton
-        icon="prev"
+        icon="previous"
         label={`Previous ${label}`}
         disabled={!loops && index === 0}
         onClick={() => onStep(-1)}
       />
       <p
         aria-live={quiet ? "off" : "polite"}
-        className="text-mute min-w-14 text-center"
+        className="text-muted min-w-14 text-center"
       >
         <span aria-hidden="true">
           {twoDigits(index + 1)}/{twoDigits(count)}

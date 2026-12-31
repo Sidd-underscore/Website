@@ -1,32 +1,13 @@
 import { useId } from "react";
 import { cn } from "@/lib/utils";
 
-const DITHER = [
-  [0, 8, 2, 10],
-  [12, 4, 14, 6],
-  [3, 11, 1, 9],
-  [15, 7, 13, 5],
-];
-
-function ditherPath(width, height, density) {
-  let path = "";
-  for (let y = 0; y < height; y++) {
-    for (let x = 0; x < width; x++) {
-      const start = x;
-      while (x < width && density(x, y) * 16 > DITHER[y % 4][x % 4]) x++;
-      if (x > start) path += `M${start} ${y}h${x - start}v1h${start - x}z`;
-    }
-  }
-  return path;
-}
-
-function Tiles({ width, height, size, className, children }) {
+function TiledPattern({ width, height, pixelSize, className, children }) {
   const id = useId();
   return (
     <svg
       aria-hidden="true"
       width="100%"
-      height={height * size}
+      height={height * pixelSize}
       shapeRendering="crispEdges"
       fill="currentColor"
       className={cn("pointer-events-none block shrink-0", className)}
@@ -37,7 +18,7 @@ function Tiles({ width, height, size, className, children }) {
           width={width}
           height={height}
           patternUnits="userSpaceOnUse"
-          patternTransform={`scale(${size})`}
+          patternTransform={`scale(${pixelSize})`}
         >
           {children}
         </pattern>
@@ -47,8 +28,28 @@ function Tiles({ width, height, size, className, children }) {
   );
 }
 
-const TRAIL = 72;
-const TRAIL_PATH = ditherPath(TRAIL, 4, (x) => 1 - x / TRAIL);
+const DITHER_THRESHOLDS = [
+  [0, 8, 2, 10],
+  [12, 4, 14, 6],
+  [3, 11, 1, 9],
+  [15, 7, 13, 5],
+];
+const TRAIL_LENGTH = 72;
+const TRAIL_HEIGHT = DITHER_THRESHOLDS.length;
+
+function fadingTrailPath() {
+  const squares = [];
+  for (let y = 0; y < TRAIL_HEIGHT; y++) {
+    for (let x = 0; x < TRAIL_LENGTH; x++) {
+      const density = 1 - x / TRAIL_LENGTH;
+      const isFilled = density * 16 > DITHER_THRESHOLDS[y][x % 4];
+      if (isFilled) squares.push(`M${x} ${y}h1v1h-1z`);
+    }
+  }
+  return squares.join("");
+}
+
+const TRAIL_PATH = fadingTrailPath();
 
 export function DitherTrail({ className }) {
   return (
@@ -56,39 +57,47 @@ export function DitherTrail({ className }) {
       aria-hidden="true"
       className={cn("block min-w-0 overflow-hidden", className)}
     >
-      <Tiles width={TRAIL} height={4} size={4} className="h-full w-[288px]">
+      <TiledPattern
+        width={TRAIL_LENGTH}
+        height={TRAIL_HEIGHT}
+        pixelSize={4}
+        className="h-full w-[288px]"
+      >
         <path d={TRAIL_PATH} />
-      </Tiles>
+      </TiledPattern>
     </span>
   );
 }
 
+const DIAGONAL_STEPS = [0, 1, 2, 3, 4, 5];
+
 export function Truss({ className }) {
-  const steps = [0, 1, 2, 3, 4, 5];
   return (
-    <Tiles width={12} height={8} size={2} className={className}>
+    <TiledPattern width={12} height={8} pixelSize={2} className={className}>
       <rect width={12} height={1} />
       <rect y={7} width={12} height={1} />
-      {steps.map((step) => (
-        <rect key={step} x={step} y={6 - step} width={1} height={1} />
+      {DIAGONAL_STEPS.map((step) => (
+        <g key={step}>
+          <rect x={step} y={6 - step} width={1} height={1} />
+          <rect x={6 + step} y={1 + step} width={1} height={1} />
+        </g>
       ))}
-      {steps.map((step) => (
-        <rect key={step} x={6 + step} y={1 + step} width={1} height={1} />
-      ))}
-    </Tiles>
+    </TiledPattern>
   );
 }
 
+const GRILLE_HOLES = [
+  { x: 0, y: 0 },
+  { x: 2, y: 2 },
+  { x: 0, y: 4 },
+  { x: 2, y: 6 },
+  { x: 0, y: 8 },
+];
+
 export function Grille() {
   return (
-    <Tiles width={4} height={10} size={2}>
-      {[
-        [0, 0],
-        [2, 2],
-        [0, 4],
-        [2, 6],
-        [0, 8],
-      ].map(([x, y]) => (
+    <TiledPattern width={4} height={10} pixelSize={2}>
+      {GRILLE_HOLES.map(({ x, y }) => (
         <g key={y}>
           <rect x={x} y={y} width={1} height={1} className="fill-ink" />
           <rect
@@ -100,16 +109,24 @@ export function Grille() {
           />
         </g>
       ))}
-    </Tiles>
+    </TiledPattern>
   );
 }
 
+const RULER_MARKS = [
+  { x: 0, height: 4 },
+  { x: 8, height: 2 },
+  { x: 16, height: 2 },
+  { x: 24, height: 2 },
+  { x: 32, height: 2 },
+];
+
 export function Ruler({ className }) {
   return (
-    <Tiles width={40} height={4} size={2} className={className}>
-      {[0, 8, 16, 24, 32].map((x) => (
-        <rect key={x} x={x} width={1} height={x === 0 ? 4 : 2} />
+    <TiledPattern width={40} height={4} pixelSize={2} className={className}>
+      {RULER_MARKS.map(({ x, height }) => (
+        <rect key={x} x={x} width={1} height={height} />
       ))}
-    </Tiles>
+    </TiledPattern>
   );
 }

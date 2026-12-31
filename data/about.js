@@ -1,4 +1,4 @@
-export const ABOUT_COLUMNS = [
+export const EXPLORER_FOLDERS = [
   {
     id: "code",
     page: 200,
@@ -54,14 +54,14 @@ export const TIMELINE = [
     title: "Software development intern, PayLynxs",
     detail:
       "Since summer 2026, engineering in-house workflow automation tooling.",
-    to: { work: "swe-paylynxs" },
+    link: { work: "swe-paylynxs" },
   },
   {
     when: "Now",
     type: "Lights",
     title: "Lightshows",
     detail: "Synching lights to music.",
-    to: { page: 300 },
+    link: { page: 300 },
   },
   {
     when: "Now",
@@ -69,7 +69,7 @@ export const TIMELINE = [
     title: "A/V and livestreaming, The Madeleine Parish",
     detail:
       "Since 2023, streaming professionally using OBS and PTZOptics cameras.",
-    to: { work: "av-livestreaming" },
+    link: { work: "av-livestreaming" },
   },
   {
     when: "Now",
@@ -77,7 +77,7 @@ export const TIMELINE = [
     title: "Theatre technician, Lincoln HS and independant contracting",
     detail:
       "Since 2023, working in electrics and projection departments, as well as building sets.",
-    to: { work: "tech-theatre" },
+    link: { work: "tech-theatre" },
   },
   {
     when: "2026",
@@ -91,14 +91,14 @@ export const TIMELINE = [
     type: "Lights",
     title: "Electrician, Hadestown and Newsies",
     detail: "Broadway Rose Theatre.",
-    to: { work: "tech-theatre" },
+    link: { work: "tech-theatre" },
   },
   {
     when: "2026",
     type: "Lights",
     title: "Lead Electrician and Set Builder, Chicago",
     detail: "Lincoln High School Drama.",
-    to: { work: "tech-theatre" },
+    link: { work: "tech-theatre" },
   },
   {
     when: "2025",
@@ -107,35 +107,35 @@ export const TIMELINE = [
       "Honorable mention, Oregon's 1st District Congressional App Challenge",
     detail:
       "Built Preparedness & Response for Emergency Planning with Brian Wei.",
-    to: { project: "prep" },
+    link: { project: "prep" },
   },
   {
     when: "2025",
     type: "Code",
     title: "Research assistant, Rebound Orthopedics & Neurosurgery",
     detail: "Software for patient-related data research.",
-    to: { work: "rebound-research-assistant" },
+    link: { work: "rebound-research-assistant" },
   },
   {
     when: "2025",
     type: "Film",
     title: "Projections for Amélie",
     detail: "Started Lincoln High's projections department.",
-    to: { project: "amelie" },
+    link: { project: "amelie" },
   },
   {
     when: "2025",
     type: "Lights",
     title: "Lead Electrician and Set Builder, Hadestown",
     detail: "Lincoln High School Drama.",
-    to: { work: "tech-theatre" },
+    link: { work: "tech-theatre" },
   },
   {
     when: "2025",
     type: "Lights",
     title: "Spotlight and Electrician, Les Misérables",
     detail: "Broadway Rose Theatre.",
-    to: { work: "tech-theatre" },
+    link: { work: "tech-theatre" },
   },
   {
     when: "2024",
@@ -148,7 +148,7 @@ export const TIMELINE = [
     type: "Lights",
     title: "Spotlight Operator, The Jungle Book",
     detail: "Broadway Rose Theatre.",
-    to: { work: "tech-theatre" },
+    link: { work: "tech-theatre" },
   },
   {
     when: "2019",
@@ -156,6 +156,6 @@ export const TIMELINE = [
     title: "Coding Discord bots",
     detail:
       "I first learned to code for this, using JavaScript and Discord.js.",
-    to: { page: 200 },
+    link: { page: 200 },
   },
 ];
