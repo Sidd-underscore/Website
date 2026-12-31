@@ -1,3 +1,4 @@
+import { Collapsible } from "radix-ui";
 import { achievements } from "@/data/achievements";
 import { FilteredList } from "@/components/home/listing";
 import { Action } from "@/components/ui/action";
@@ -51,14 +52,16 @@ function AchievementRow({ achievement, heading: Heading }) {
   const { name, date, ranking, category, scores, descriptions, link } =
     achievement;
   return (
-    <li className="border-line border-b last:border-b-0">
-      <details className="group">
-        <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_1.5rem] items-center gap-x-6 gap-y-1 py-5 lg:grid-cols-[9rem_minmax(0,1fr)_auto_1.5rem] [&::-webkit-details-marker]:hidden">
+    <Collapsible.Root asChild>
+      <li className="group border-line border-b last:border-b-0">
+        <div className="relative grid grid-cols-[minmax(0,1fr)_1.5rem] items-center gap-x-6 gap-y-1 py-5 lg:grid-cols-[9rem_minmax(0,1fr)_auto_1.5rem]">
           <span className="pixel text-mute col-span-2 mb-2 uppercase lg:col-span-1 lg:row-span-2 lg:mb-0">
             {date}
           </span>
           <Heading className="text-title group-hover:text-accent-hover col-start-1 leading-tight font-bold lg:col-start-2 lg:self-end">
-            {name}
+            <Collapsible.Trigger className="focus-visible:after:outline-indigo-11 cursor-pointer text-left after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2">
+              {name}
+            </Collapsible.Trigger>
           </Heading>
           <span className="font-pixel text-caption text-mute col-start-1 text-balance uppercase lg:col-start-2 lg:self-start">
             {ranking ?? category}
@@ -69,11 +72,18 @@ function AchievementRow({ achievement, heading: Heading }) {
             aria-hidden="true"
             className="text-mute group-hover:text-paper col-start-2 row-span-2 row-start-2 flex justify-self-end lg:col-start-4 lg:row-start-1"
           >
-            <PixelIcon name="down" size={1} />
+            <PixelIcon
+              name="down"
+              size={1}
+              className="group-hover:translate-y-0.5 group-data-[state=open]:rotate-180 group-data-[state=open]:group-hover:-translate-y-0.5"
+            />
           </span>
-        </summary>
+        </div>
 
-        <div className="grid pt-1 pb-6 lg:grid-cols-[9rem_minmax(0,1fr)] lg:gap-x-6">
+        <Collapsible.Content
+          forceMount
+          className="grid pt-1 pb-6 data-[state=closed]:hidden lg:grid-cols-[9rem_minmax(0,1fr)] lg:gap-x-6"
+        >
           <div className="flex min-w-0 flex-col gap-y-4 lg:col-start-2">
             <Bullets
               items={descriptions}
@@ -81,9 +91,9 @@ function AchievementRow({ achievement, heading: Heading }) {
             />
             {link ? <AchievementLink link={link} /> : null}
           </div>
-        </div>
-      </details>
-    </li>
+        </Collapsible.Content>
+      </li>
+    </Collapsible.Root>
   );
 }
 

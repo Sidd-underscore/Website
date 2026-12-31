@@ -10,7 +10,6 @@ import {
 } from "react";
 import { useReducedMotion } from "@/lib/hooks";
 import { threeDigits } from "@/lib/utils";
-import { RemoteDock } from "@/components/remote/remote-dock";
 import { typedDigit } from "@/components/remote/remote-keys";
 
 const KEYBOARD_SETTING = "sidd-keyboard-tuning";
@@ -42,6 +41,22 @@ function useKeyboardSetting() {
   return [enabled, toggle];
 }
 
+function onceLoadedAndIdle(callback) {
+  const requestIdle =
+    window.requestIdleCallback ?? ((run) => setTimeout(run, 200));
+  const cancelIdle = window.cancelIdleCallback ?? clearTimeout;
+  let idle;
+  const wait = () => {
+    idle = requestIdle(callback, { timeout: 1500 });
+  };
+  if (document.readyState === "complete") wait();
+  else window.addEventListener("load", wait, { once: true });
+  return () => {
+    window.removeEventListener("load", wait);
+    cancelIdle(idle);
+  };
+}
+
 function searchSequence(from, to) {
   const sequence = [];
   for (let step = 1; step < SEARCH_STEPS; step++) {
@@ -69,6 +84,7 @@ export function RemoteControl({ directory }) {
   const reducedMotion = useReducedMotion();
   const [keyboardEnabled, toggleKeyboard] = useKeyboardSetting();
 
+  const [RemoteDock, setRemoteDock] = useState(null);
   const [open, setOpen] = useState(false);
   const [entry, setEntry] = useState("");
   const [searching, setSearching] = useState(null);
@@ -82,6 +98,14 @@ export function RemoteControl({ directory }) {
     setSearching(null);
     setEntry("");
   }
+
+  useEffect(() => {
+    async function loadDock() {
+      const dock = await import("@/components/remote/remote-dock");
+      setRemoteDock(() => dock.RemoteDock);
+    }
+    return onceLoadedAndIdle(loadDock);
+  }, []);
 
   useEffect(() => () => clearInterval(searchTimer.current), [pathname]);
 
@@ -120,6 +144,11 @@ export function RemoteControl({ directory }) {
     }, SEARCH_STEP_TIME);
   }
 
+  function changeOpen(nextOpen) {
+    setOpen(nextOpen);
+    if (!nextOpen) setEntry("");
+  }
+
   function pushDigit(digit) {
     const next = entry.length === 3 ? digit : entry + digit;
     setEntry(next);
@@ -134,7 +163,6 @@ export function RemoteControl({ directory }) {
       setOpen(true);
       pushDigit(digit);
     }
-    if (event.key === "Escape") setEntry("");
   });
 
   useEffect(() => {
@@ -145,19 +173,21 @@ export function RemoteControl({ directory }) {
 
   return (
     <>
-      <RemoteDock
-        directory={directory}
-        entry={entry}
-        searching={searching}
-        currentNumber={currentNumber}
-        open={open}
-        onOpenChange={setOpen}
-        onDigit={pushDigit}
-        onClear={() => setEntry("")}
-        onJump={jumpTo}
-        keyboardEnabled={keyboardEnabled}
-        onKeyboardToggle={toggleKeyboard}
-      />
+      {RemoteDock ? (
+        <RemoteDock
+          directory={directory}
+          entry={entry}
+          searching={searching}
+          currentNumber={currentNumber}
+          open={open}
+          onOpenChange={changeOpen}
+          onDigit={pushDigit}
+          onClear={() => setEntry("")}
+          onJump={jumpTo}
+          keyboardEnabled={keyboardEnabled}
+          onKeyboardToggle={toggleKeyboard}
+        />
+      ) : null}
       <p className="sr-only" aria-live="polite">
         {announcement}
       </p>

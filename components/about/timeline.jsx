@@ -3,14 +3,18 @@
 import { useId, useState } from "react";
 import { cn } from "@/lib/utils";
 import { TEXT } from "@/lib/colors";
-import { FilterKey } from "@/components/site/filters";
+import { ChoiceChips } from "@/components/site/filters";
 import { Toolbar } from "@/components/site/section";
 import { Label } from "@/components/site/text";
 import { EntryLink } from "@/components/ui/link";
 
 const TYPE_COLOR = { Code: "green", Lights: "yellow", Film: "pink" };
 
-const FILTERS = ["All", "Code", "Lights", "Film"];
+const FILTERS = ["All", "Code", "Lights", "Film"].map((type) => ({
+  value: type,
+  label: type,
+  color: TYPE_COLOR[type] ?? "paper",
+}));
 
 const ROW =
   "grid grid-cols-[4.5rem_minmax(0,1fr)_auto] items-baseline gap-x-4 md:grid-cols-[4rem_5.5rem_minmax(0,1fr)_auto]";
@@ -57,18 +61,12 @@ export function Timeline({ entries }) {
     <>
       <Toolbar>
         <Label id={id}>Type</Label>
-        <div role="group" aria-labelledby={id} className="flex flex-wrap gap-2">
-          {FILTERS.map((name) => (
-            <FilterKey
-              key={name}
-              pressed={filter === name}
-              color={TYPE_COLOR[name] ?? "paper"}
-              onClick={() => setFilter(name)}
-            >
-              {name}
-            </FilterKey>
-          ))}
-        </div>
+        <ChoiceChips
+          aria-labelledby={id}
+          value={filter}
+          onChange={setFilter}
+          options={FILTERS}
+        />
         <p className="text-mute text-sm sm:ml-auto" aria-live="polite">
           Showing {shown.length} of {entries.length}
         </p>

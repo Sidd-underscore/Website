@@ -1,7 +1,8 @@
 "use client";
 
+import { RadioGroup } from "radix-ui";
 import { useRef, useState } from "react";
-import { FilterKey } from "@/components/site/filters";
+import { ChoiceChips } from "@/components/site/filters";
 import {
   FlipControls,
   FlipProgress,
@@ -29,6 +30,10 @@ export function RenderMonitor({ rigs }) {
     flip.setIndex(0);
   }
 
+  function pickSnapshot(src) {
+    flip.setIndex(snapshots.findIndex((snapshot) => snapshot.src === src));
+  }
+
   return (
     <Section
       ref={rootRef}
@@ -38,25 +43,19 @@ export function RenderMonitor({ rigs }) {
       {...flip.pauseProps}
     >
       <Toolbar>
-        <div
-          role="group"
+        <span id="stage-label" className="pixel text-paper mr-1">
+          PICK A STAGE:
+        </span>
+        <ChoiceChips
           aria-labelledby="stage-label"
-          className="flex flex-wrap items-center gap-2"
-        >
-          <span id="stage-label" className="pixel text-paper mr-1">
-            PICK A STAGE:
-          </span>
-          {rigs.map((rig) => (
-            <FilterKey
-              key={rig.id}
-              color="yellow"
-              pressed={rig.id === rigId}
-              onClick={() => pickRig(rig.id)}
-            >
-              {rig.name}
-            </FilterKey>
-          ))}
-        </div>
+          value={rigId}
+          onChange={pickRig}
+          options={rigs.map(({ id, name }) => ({
+            value: id,
+            label: name,
+            color: "yellow",
+          }))}
+        />
         <div className="ml-auto">
           <FlipControls
             label="render"
@@ -88,49 +87,40 @@ export function RenderMonitor({ rigs }) {
           className="mt-4"
         />
 
-        <ul
+        <RadioGroup.Root
           aria-label="Renders of this stage"
+          value={current.src}
+          onValueChange={pickSnapshot}
           className="grid grid-cols-4 gap-2 pt-4 sm:grid-cols-8"
         >
-          {snapshots.map((snapshot, snapshotIndex) => {
-            const active = snapshotIndex === flip.index;
-            return (
-              <li key={snapshot.src}>
-                <button
-                  type="button"
-                  aria-pressed={active}
-                  aria-label={`Show ${snapshot.name.toLowerCase()}`}
-                  onClick={() => flip.setIndex(snapshotIndex)}
-                  className={cn(
-                    KEY_LIFT,
-                    "relative block w-full cursor-pointer border-2",
-                    active
-                      ? "border-yellow-9"
-                      : "border-edge hover:border-paper",
-                  )}
-                >
-                  <Photo
-                    frame={false}
-                    src={snapshot.src}
-                    ratio="16 / 9"
-                    fit={snapshot.plot ? "contain" : "cover"}
-                    sizes="(min-width: 40rem) 12vw, 24vw"
-                  />
-                  {active ? (
-                    <span className="bg-yellow-9 text-ink absolute top-0 left-0 flex size-6 items-center justify-center">
-                      <PixelIcon name="check" />
-                    </span>
-                  ) : null}
-                  {snapshot.plot ? (
-                    <span className="bg-black-a10 font-pixel text-caption text-cyan-11 absolute inset-x-0 bottom-0 text-center leading-tight">
-                      PLOT
-                    </span>
-                  ) : null}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+          {snapshots.map((snapshot) => (
+            <RadioGroup.Item
+              key={snapshot.src}
+              value={snapshot.src}
+              aria-label={snapshot.name.toLowerCase()}
+              className={cn(
+                KEY_LIFT,
+                "border-edge hover:border-paper data-[state=checked]:border-yellow-9 relative block w-full cursor-pointer border-2",
+              )}
+            >
+              <Photo
+                frame={false}
+                src={snapshot.src}
+                ratio="16 / 9"
+                fit={snapshot.plot ? "contain" : "cover"}
+                sizes="(min-width: 40rem) 12vw, 24vw"
+              />
+              <RadioGroup.Indicator className="bg-yellow-9 text-ink absolute top-0 left-0 flex size-6 items-center justify-center">
+                <PixelIcon name="check" />
+              </RadioGroup.Indicator>
+              {snapshot.plot ? (
+                <span className="bg-black-a10 font-pixel text-caption text-cyan-11 absolute inset-x-0 bottom-0 text-center leading-tight">
+                  PLOT
+                </span>
+              ) : null}
+            </RadioGroup.Item>
+          ))}
+        </RadioGroup.Root>
       </div>
     </Section>
   );

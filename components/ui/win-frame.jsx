@@ -5,27 +5,27 @@ import { WIN_BUTTON } from "@/components/ui/win-button";
 export const WIN_PANEL =
   "bg-win text-ink shadow-win-raised focus-dotted-ink focus-inset-4";
 
-export function TitleBox({ onClick, className, children }) {
-  const shape =
-    "flex h-4.5 w-5 items-center justify-center text-caption leading-none last:ml-0.5";
-  if (!onClick) {
-    return (
-      <span
-        aria-hidden="true"
-        className={cn("bg-win text-ink shadow-win-raised", shape, className)}
-      >
-        {children}
-      </span>
-    );
-  }
+const TITLE_BOX =
+  "flex h-4.5 w-5 items-center justify-center text-caption leading-none last:ml-0.5";
+
+export function TitleBox({ className, children }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn("bg-win text-ink shadow-win-raised", TITLE_BOX, className)}
+    >
+      {children}
+    </span>
+  );
+}
+
+export function TitleButton(props) {
   return (
     <button
       type="button"
-      onClick={onClick}
-      className={cn(WIN_BUTTON, "focus-inset-2", shape, className)}
-    >
-      {children}
-    </button>
+      className={cn(WIN_BUTTON, "focus-inset-2", TITLE_BOX)}
+      {...props}
+    />
   );
 }
 

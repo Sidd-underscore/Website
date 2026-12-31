@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { RadioGroup, Tabs } from "radix-ui";
 import { useEffect, useId, useRef, useState } from "react";
 import { FIELD } from "@/lib/colors";
 import { useReducedMotion } from "@/lib/hooks";
@@ -10,7 +11,7 @@ import { Photo } from "@/components/ui/photo";
 import { Sprite } from "@/components/ui/sprite";
 import { WinButton } from "@/components/ui/win-button";
 import { WinFrame, WinWell } from "@/components/ui/win-frame";
-import { DropMenu, MenuGroup, MenuItem } from "@/components/ui/drop-menu";
+import { Menu, MenuChoice, MenuChoices, MenuGroup } from "@/components/ui/menu";
 import { Helper } from "@/components/about/helper";
 
 function opensAt(item) {
@@ -71,25 +72,14 @@ function FileView({ folder, item }) {
   );
 }
 
-function FileTile({ item, selected, focusable, onSelect, onOpen, id }) {
+function FileTile({ item, ...props }) {
   return (
-    <li
-      id={id}
-      role="option"
-      aria-selected={selected}
-      tabIndex={focusable ? 0 : -1}
-      onClick={onSelect}
-      onDoubleClick={onOpen}
-      className="group flex cursor-default flex-col items-center gap-y-2 select-none"
+    <RadioGroup.Item
+      value={item.key}
+      className="group flex cursor-default flex-col items-center gap-y-2 select-none focus-visible:outline-none"
+      {...props}
     >
-      <span
-        className={cn(
-          "bg-win-light shadow-win-sunken block w-full p-0.5 outline-offset-2",
-          selected
-            ? "outline-indigo-9 outline-2 outline-solid group-focus-visible:outline-4"
-            : "group-hover:outline-ink group-hover:outline-1 group-hover:outline-solid",
-        )}
-      >
+      <span className="bg-win-light shadow-win-sunken group-hover:outline-ink group-data-[state=checked]:outline-indigo-9 block w-full p-0.5 outline-offset-2 group-hover:outline-1 group-data-[state=checked]:outline-2 group-data-[state=checked]:group-focus-visible:outline-4">
         {item.image ? (
           <Photo
             src={item.image}
@@ -105,15 +95,10 @@ function FileTile({ item, selected, focusable, onSelect, onOpen, id }) {
           </span>
         )}
       </span>
-      <span
-        className={cn(
-          "line-clamp-2 px-1 text-center text-sm leading-snug",
-          selected && "bg-indigo-9 text-paper",
-        )}
-      >
+      <span className="group-data-[state=checked]:bg-indigo-9 group-data-[state=checked]:text-paper line-clamp-2 px-1 text-center text-sm leading-snug">
         {item.title}
       </span>
-    </li>
+    </RadioGroup.Item>
   );
 }
 
@@ -132,13 +117,12 @@ export function Explorer({ folders }) {
   // also when it was picked from the address menu.
   useEffect(() => {
     const strip = tabsRef.current;
-    const tab = document.getElementById(`${id}-tab-${folderId}`);
-    if (!strip || !tab) return;
+    const tab = strip.querySelector("[aria-selected=true]");
     const box = strip.getBoundingClientRect();
     const at = tab.getBoundingClientRect();
     if (at.left < box.left) strip.scrollLeft -= box.left - at.left;
     else if (at.right > box.right) strip.scrollLeft += at.right - box.right;
-  }, [id, folderId]);
+  }, [folderId]);
 
   // When the tabs overflow, Windows shows a pair of arrows beside them.
   // Track which way there is more to see so the arrows can show and dim.
@@ -171,14 +155,14 @@ export function Explorer({ folders }) {
     items.findIndex((entry) => entry.key === selectedKey),
   );
   const item = items[index];
-  const tileId = (key) => `${id}-${folder.id}-${key}`;
 
   function openFolder(next) {
     setFolderId(next);
     setSelectedKey(null);
   }
 
-  function jumpTo(nextFolder, nextKey) {
+  function openAddress(address) {
+    const [nextFolder, nextKey] = address.split("/");
     setFolderId(nextFolder);
     setSelectedKey(nextKey);
   }
@@ -197,46 +181,19 @@ export function Explorer({ folders }) {
     }
   }
 
-  function moveTo(next) {
-    const entry = items[Math.max(0, Math.min(items.length - 1, next))];
-    select(entry.key);
-    document.getElementById(tileId(entry.key))?.focus();
-  }
+  function onTileKeyDown(event) {
+    if (event.key === "Enter") open(item);
 
-  function onListKeyDown(event) {
-    const columns = listRef.current
-      ? getComputedStyle(listRef.current).gridTemplateColumns.split(" ").length
-      : 1;
-    const moves = {
-      ArrowRight: index + 1,
-      ArrowLeft: index - 1,
-      ArrowDown: index + columns,
-      ArrowUp: index - columns,
-      Home: 0,
-      End: items.length - 1,
-    };
-    if (event.key in moves) {
-      event.preventDefault();
-      moveTo(moves[event.key]);
-    } else if (event.key === "Enter") {
-      event.preventDefault();
-      open(item);
-    }
-  }
-
-  function onTabKeyDown(event) {
-    const at = folders.findIndex((entry) => entry.id === folderId);
-    const moves = {
-      ArrowRight: at + 1,
-      ArrowLeft: at - 1,
-      Home: 0,
-      End: folders.length - 1,
-    };
-    if (!(event.key in moves)) return;
+    const direction = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+    if (!direction) return;
     event.preventDefault();
-    const next = folders[(moves[event.key] + folders.length) % folders.length];
-    openFolder(next.id);
-    document.getElementById(`${id}-tab-${next.id}`)?.focus();
+    const { gridTemplateColumns } = getComputedStyle(listRef.current);
+    const columns = gridTemplateColumns.split(" ").length;
+    const lastIndex = items.length - 1;
+    const next = index + direction * columns;
+    const nextIndex = Math.max(0, Math.min(lastIndex, next));
+    select(items[nextIndex].key);
+    listRef.current.children[nextIndex].focus();
   }
 
   function scrollTabs(step) {
@@ -256,33 +213,21 @@ export function Explorer({ folders }) {
   const toolbar = (
     <div className="pixel text-ink mt-0.75 flex flex-wrap items-center gap-0.75">
       <div className="flex max-w-full min-w-0 items-stretch gap-0.75">
-        <div
+        <Tabs.List
           ref={tabsRef}
-          role="tablist"
           aria-label="Folders"
-          onKeyDown={onTabKeyDown}
           className="flex min-w-0 [scrollbar-width:none] gap-0.75 overflow-x-auto sm:flex-wrap [&::-webkit-scrollbar]:hidden"
         >
-          {folders.map((entry) => {
-            const current = entry.id === folderId;
-            return (
-              <WinButton
-                key={entry.id}
-                id={`${id}-tab-${entry.id}`}
-                role="tab"
-                aria-selected={current}
-                aria-controls={`${id}-panel`}
-                tabIndex={current ? 0 : -1}
-                onClick={() => openFolder(entry.id)}
-                className="shrink-0 uppercase"
-              >
+          {folders.map((entry) => (
+            <Tabs.Trigger key={entry.id} value={entry.id} asChild>
+              <WinButton className="shrink-0 uppercase">
                 <FileIcon kind="folder" color={entry.color} />
                 {entry.name}
                 <span className="text-win-mute">{entry.number}</span>
               </WinButton>
-            );
-          })}
-        </div>
+            </Tabs.Trigger>
+          ))}
+        </Tabs.List>
         {tabRoom.back || tabRoom.forward ? (
           // The tabs stay reachable with the arrow keys, so these are only
           // for pointers and touch.
@@ -304,15 +249,14 @@ export function Explorer({ folders }) {
       <div className="flex min-w-64 flex-1 flex-col gap-y-0.5 sm:flex-row sm:items-center sm:gap-x-2 sm:pl-1">
         <span id={`${id}-address`}>Address</span>
 
-        <DropMenu
-          label="Address"
-          className="flex min-w-0 flex-1"
-          buttonProps={{
-            "aria-labelledby": `${id}-address ${id}-path`,
-          }}
-          buttonClassName="bg-paper text-ink shadow-win-sunken flex min-w-0 flex-1 cursor-pointer items-stretch p-0.5 text-left"
+        <Menu
+          className="min-w-[max(14rem,var(--radix-dropdown-menu-trigger-width))]"
           trigger={
-            <>
+            <button
+              type="button"
+              aria-labelledby={`${id}-address ${id}-path`}
+              className="bg-paper text-ink shadow-win-sunken flex min-w-0 flex-1 cursor-pointer items-stretch p-0.5 text-left"
+            >
               <span
                 id={`${id}-path`}
                 className="min-w-0 flex-1 truncate px-1.5"
@@ -323,82 +267,81 @@ export function Explorer({ folders }) {
                 aria-hidden="true"
                 className="bg-win text-ink shadow-win-raised flex w-5 shrink-0 items-center justify-center text-sm leading-none"
               >
-                {"\u25bc"}
+                ▼
               </span>
-            </>
+            </button>
           }
-          menuClassName="min-w-full max-sm:max-w-full"
         >
-          {folders.map((entry) => (
-            <MenuGroup
-              key={entry.id}
-              label={`C:\\Sidd\\${entry.name}\\`}
-              icon={<FileIcon kind="folder" color={entry.color} />}
-            >
-              {entry.items.map((file) => (
-                <MenuItem
-                  key={file.key}
-                  role="menuitemradio"
-                  checked={entry.id === folder.id && file.key === item.key}
-                  detail={file.href ? opensAt(file) : null}
-                  closes
-                  onSelect={() => jumpTo(entry.id, file.key)}
-                >
-                  {file.title}
-                </MenuItem>
-              ))}
-            </MenuGroup>
-          ))}
-        </DropMenu>
+          <MenuChoices
+            value={`${folder.id}/${item.key}`}
+            onChange={openAddress}
+          >
+            {folders.map((entry) => (
+              <MenuGroup
+                key={entry.id}
+                label={`C:\\Sidd\\${entry.name}\\`}
+                icon={<FileIcon kind="folder" color={entry.color} />}
+              >
+                {entry.items.map((file) => (
+                  <MenuChoice
+                    key={file.key}
+                    value={`${entry.id}/${file.key}`}
+                    detail={file.href ? opensAt(file) : null}
+                  >
+                    {file.title}
+                  </MenuChoice>
+                ))}
+              </MenuGroup>
+            ))}
+          </MenuChoices>
+        </Menu>
       </div>
     </div>
   );
 
   return (
-    <WinFrame
-      title={`C:\\Sidd\\${folder.name}`}
-      icon={<FileIcon kind="folder" color={folder.color} />}
-      toolbar={toolbar}
-      status={[
-        `${items.length} object(s), 1 selected`,
-        item.href ? opensAt(item) : `P${folder.number}`,
-      ]}
-    >
-      <div
-        id={`${id}-panel`}
-        role="tabpanel"
-        aria-labelledby={`${id}-tab-${folder.id}`}
-        className="grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-8 p-4 sm:p-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+    <Tabs.Root value={folder.id} onValueChange={openFolder}>
+      <WinFrame
+        title={`C:\\Sidd\\${folder.name}`}
+        icon={<FileIcon kind="folder" color={folder.color} />}
+        toolbar={toolbar}
+        status={[
+          `${items.length} object(s), 1 selected`,
+          item.href ? opensAt(item) : `P${folder.number}`,
+        ]}
       >
-        <div
-          ref={viewRef}
-          className="lg:border-win-shade scroll-mt-4 lg:border-r lg:pr-8"
+        <Tabs.Content
+          value={folder.id}
+          tabIndex={-1}
+          className="grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-8 p-4 sm:p-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
         >
-          <FileView key={item.key} folder={folder} item={item} />
-        </div>
-        <div className="flex min-w-0 flex-col gap-y-8">
-          <ul
-            ref={listRef}
-            role="listbox"
-            aria-label={`${folder.name}: projects, roles and awards`}
-            onKeyDown={onListKeyDown}
-            className="grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] content-start gap-x-4 gap-y-6"
+          <div
+            ref={viewRef}
+            className="lg:border-win-shade scroll-mt-4 lg:border-r lg:pr-8"
           >
-            {items.map((entry, entryIndex) => (
-              <FileTile
-                key={entry.key}
-                id={tileId(entry.key)}
-                item={entry}
-                selected={entryIndex === index}
-                focusable={entryIndex === index}
-                onSelect={() => select(entry.key)}
-                onOpen={() => open(entry)}
-              />
-            ))}
-          </ul>
-          <Helper className="mt-auto justify-end" />
-        </div>
-      </div>
-    </WinFrame>
+            <FileView key={item.key} folder={folder} item={item} />
+          </div>
+          <div className="flex min-w-0 flex-col gap-y-8">
+            <RadioGroup.Root
+              ref={listRef}
+              aria-label={`${folder.name}: projects, roles and awards`}
+              value={item.key}
+              onValueChange={select}
+              className="grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] content-start gap-x-4 gap-y-6"
+            >
+              {items.map((entry) => (
+                <FileTile
+                  key={entry.key}
+                  item={entry}
+                  onDoubleClick={() => open(entry)}
+                  onKeyDown={onTileKeyDown}
+                />
+              ))}
+            </RadioGroup.Root>
+            <Helper className="mt-auto justify-end" />
+          </div>
+        </Tabs.Content>
+      </WinFrame>
+    </Tabs.Root>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { Dialog } from "radix-ui";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { useReducedMotion } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
@@ -15,22 +16,6 @@ import { WIN_BUTTON } from "@/components/ui/win-button";
 
 const NUDGE_TIMES = [4000, 15000];
 const CURSOR_BLINK = 500;
-
-function onceLoadedAndIdle(callback) {
-  const requestIdle =
-    window.requestIdleCallback ?? ((run) => setTimeout(run, 200));
-  const cancelIdle = window.cancelIdleCallback ?? clearTimeout;
-  let idle;
-  const wait = () => {
-    idle = requestIdle(callback, { timeout: 1500 });
-  };
-  if (document.readyState === "complete") wait();
-  else window.addEventListener("load", wait, { once: true });
-  return () => {
-    window.removeEventListener("load", wait);
-    cancelIdle(idle);
-  };
-}
 
 async function loadScene(options) {
   const [{ createRemoteScene }, modelData] = await Promise.all([
@@ -63,14 +48,10 @@ export function RemoteDock({
   const zapLayerRef = useRef(null);
   const focusRingRef = useRef(null);
   const tooltipRef = useRef(null);
-  const toggleRef = useRef(null);
   const firstDigitRef = useRef(null);
   const sceneRef = useRef(null);
 
-  function close({ refocus = false } = {}) {
-    onOpenChange(false);
-    if (refocus) toggleRef.current.focus();
-  }
+  const close = () => onOpenChange(false);
 
   function press(name) {
     const { digit, page, step } = findKey(name);
@@ -79,11 +60,11 @@ export function RemoteDock({
     else if (page) onJump(page);
     else if (step) onJump(neighbourPage(currentNumber, step));
     else if (name === "key_clr") onClear();
-    else close({ refocus: true });
+    else close();
   }
 
   const onKeyPress = useEffectEvent(press);
-  const onMiss = useEffectEvent(() => close());
+  const onMiss = useEffectEvent(close);
   const readState = useEffectEvent(() => ({
     open,
     entry,
@@ -115,10 +96,9 @@ export function RemoteDock({
       }
     }
 
-    const stopWaiting = onceLoadedAndIdle(start);
+    start();
     return () => {
       cancelled = true;
-      stopWaiting();
       sceneRef.current?.dispose();
       sceneRef.current = null;
     };
@@ -150,8 +130,7 @@ export function RemoteDock({
   }, [entry]);
 
   useEffect(() => {
-    if (open) firstDigitRef.current?.focus({ preventScroll: true });
-    else sceneRef.current?.focusKey(null);
+    if (!open) sceneRef.current?.focusKey(null);
   }, [open]);
 
   useEffect(() => {
@@ -164,28 +143,14 @@ export function RemoteDock({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [keyboardEnabled]);
 
-  const onOutsidePointer = useEffectEvent((event) => {
-    if (!dockRef.current.contains(event.target)) close();
-  });
-  const onEscape = useEffectEvent(() => close({ refocus: true }));
+  function startOnFirstDigit(event) {
+    if (failed) return;
+    event.preventDefault();
+    firstDigitRef.current.focus({ preventScroll: true });
+  }
 
-  useEffect(() => {
-    if (!open) return;
-    const onPointerDown = (event) => onOutsidePointer(event);
-    const onKeyDown = (event) => {
-      if (event.key === "Escape") onEscape();
-    };
-    document.addEventListener("pointerdown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("pointerdown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [open]);
-
-  function onBlur(event) {
-    const next = event.relatedTarget;
-    if (open && next && !event.currentTarget.contains(next)) close();
+  function keepOpenForDock(event) {
+    if (dockRef.current.contains(event.target)) event.preventDefault();
   }
 
   function onKeyFocus(event, name) {
@@ -194,64 +159,63 @@ export function RemoteDock({
   }
 
   return (
-    <aside
-      ref={dockRef}
-      aria-label="Remote control"
-      onBlur={onBlur}
-      className="hand-none pointer-events-none fixed right-2 bottom-2 z-30 aspect-2/5 max-h-[min(620px,100dvh-96px)] w-[min(46vw,clamp(170px,40dvh-38px,248px))] sm:right-4 sm:bottom-4"
-    >
-      <div
-        ref={zapLayerRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-      />
-      <canvas
-        ref={canvasRef}
-        aria-hidden="true"
-        className={cn(
-          "absolute inset-0 size-full touch-none",
-          open && !failed ? "pointer-events-auto" : "pointer-events-none",
-          ready ? "opacity-100" : "opacity-0",
-        )}
-      />
-      <div
-        ref={focusRingRef}
-        hidden
-        aria-hidden="true"
-        className="outline-ink pointer-events-none absolute outline-2 outline-dashed"
-      />
-
-      <button
-        ref={toggleRef}
-        type="button"
-        aria-expanded={open}
-        aria-controls={open ? "remote" : undefined}
-        aria-label="Remote"
-        onClick={() => onOpenChange(!open)}
-        onPointerEnter={() => sceneRef.current?.setHovered(true)}
-        onPointerLeave={() => sceneRef.current?.setHovered(false)}
-        onPointerMove={(event) => sceneRef.current?.aimAt(event)}
-        className={cn(
-          "absolute",
-          open ? "pointer-events-none" : "pointer-events-auto",
-          failed
-            ? cn(
-                WIN_BUTTON,
-                "focus-inset-4 pixel right-0 bottom-0 flex h-8 w-22 items-center justify-center gap-x-1.5",
-              )
-            : "outline-indigo-11 focus-visible:ring-ink right-[4%] bottom-[1.5%] aspect-3/5 h-[30%] max-h-[150px] min-h-[72px] cursor-pointer focus-visible:ring-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dashed",
-        )}
+    <Dialog.Root open={open} onOpenChange={onOpenChange} modal={false}>
+      <aside
+        ref={dockRef}
+        aria-label="Remote control"
+        className="hand-none pointer-events-none fixed right-2 bottom-2 z-30 aspect-2/5 max-h-[min(620px,100dvh-96px)] w-[min(46vw,clamp(170px,40dvh-38px,248px))] sm:right-4 sm:bottom-4"
       >
-        {failed ? (
-          <>
-            <PixelIcon name="keypad" />
-            Remote
-          </>
-        ) : null}
-      </button>
+        <div
+          ref={zapLayerRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+        />
+        <canvas
+          ref={canvasRef}
+          aria-hidden="true"
+          className={cn(
+            "absolute inset-0 size-full touch-none",
+            open && !failed ? "pointer-events-auto" : "pointer-events-none",
+            ready ? "opacity-100" : "opacity-0",
+          )}
+        />
+        <div
+          ref={focusRingRef}
+          hidden
+          aria-hidden="true"
+          className="outline-ink pointer-events-none absolute outline-2 outline-dashed"
+        />
 
-      {open ? (
-        <div id="remote">
+        <Dialog.Trigger
+          aria-label="Remote"
+          onPointerEnter={() => sceneRef.current?.setHovered(true)}
+          onPointerLeave={() => sceneRef.current?.setHovered(false)}
+          onPointerMove={(event) => sceneRef.current?.aimAt(event)}
+          className={cn(
+            "absolute",
+            open ? "pointer-events-none" : "pointer-events-auto",
+            failed
+              ? cn(
+                  WIN_BUTTON,
+                  "focus-inset-4 pixel right-0 bottom-0 flex h-8 w-22 items-center justify-center gap-x-1.5",
+                )
+              : "outline-indigo-11 focus-visible:ring-ink right-[4%] bottom-[1.5%] aspect-3/5 h-[30%] max-h-[150px] min-h-[72px] cursor-pointer focus-visible:ring-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dashed",
+          )}
+        >
+          {failed ? (
+            <>
+              <PixelIcon name="keypad" />
+              Remote
+            </>
+          ) : null}
+        </Dialog.Trigger>
+
+        <Dialog.Content
+          aria-describedby={undefined}
+          onOpenAutoFocus={startOnFirstDigit}
+          onInteractOutside={keepOpenForDock}
+          className="outline-none"
+        >
           {failed ? null : (
             <div role="group" aria-label="Keys" className="sr-only">
               {REMOTE_KEYS.map(({ name, tip }) => (
@@ -280,21 +244,20 @@ export function RemoteDock({
                 ? "right-0 bottom-10 max-h-[calc(100dvh-4rem)] w-60"
                 : "tall:top-[7%] tall:bottom-auto right-full bottom-0 mr-2.5 max-h-[calc(100dvh-2rem)] w-52 max-w-[calc(100vw-100%-1.75rem)]"
             }
-            onClose={() => close({ refocus: true })}
             onVisit={() => sceneRef.current?.sendSignal()}
             onDigit={onDigit}
             onClear={onClear}
             onKeyboardToggle={onKeyboardToggle}
           />
-        </div>
-      ) : null}
+        </Dialog.Content>
 
-      <p
-        ref={tooltipRef}
-        hidden
-        aria-hidden="true"
-        className="pixel bg-win-tip text-ink border-ink pointer-events-none absolute z-10 -translate-x-1/2 border px-1.5 whitespace-nowrap"
-      />
-    </aside>
+        <p
+          ref={tooltipRef}
+          hidden
+          aria-hidden="true"
+          className="pixel bg-win-tip text-ink border-ink pointer-events-none absolute z-10 -translate-x-1/2 border px-1.5 whitespace-nowrap"
+        />
+      </aside>
+    </Dialog.Root>
   );
 }

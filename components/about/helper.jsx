@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { Collapsible } from "radix-ui";
+import { useRef, useState } from "react";
 import { Sprite } from "@/components/ui/sprite";
 import { WinButton } from "@/components/ui/win-button";
 import { SPRITE } from "@/lib/sprite";
@@ -72,7 +73,6 @@ function HelperFigure() {
 
 export function Helper({ className }) {
   const [open, setOpen] = useState(true);
-  const balloonId = useId();
   const figureRef = useRef(null);
 
   function close() {
@@ -81,56 +81,54 @@ export function Helper({ className }) {
   }
 
   return (
-    <div className={cn("flex items-end gap-x-3", className)}>
-      {open ? (
-        <div
-          id={balloonId}
-          role="note"
-          aria-label="A message from Sidd"
-          className="motion-safe:animate-helper-balloon border-ink bg-win-tip text-ink focus-dotted-ink relative mb-10 max-w-76 min-w-0 flex-1 border p-3 pr-7 text-sm leading-snug shadow-[3px_3px_0_black]"
+    <Collapsible.Root
+      open={open}
+      onOpenChange={setOpen}
+      className={cn("flex items-end gap-x-3", className)}
+    >
+      <Collapsible.Content
+        role="note"
+        aria-label="A message from Sidd"
+        className="motion-safe:animate-helper-balloon border-ink bg-win-tip text-ink focus-dotted-ink relative mb-10 max-w-76 min-w-0 flex-1 border p-3 pr-7 text-sm leading-snug shadow-[3px_3px_0_var(--color-ink)]"
+      >
+        <button
+          type="button"
+          onClick={close}
+          aria-label="Close the message"
+          className="font-pixel text-body-lg focus-inset-2 hover:bg-ink hover:text-win-tip absolute top-0.5 right-0.5 flex size-6 cursor-pointer items-center justify-center leading-none"
         >
-          <button
-            type="button"
-            onClick={close}
-            aria-label="Close the message"
-            className="font-pixel text-body-lg focus-inset-2 hover:bg-ink hover:text-win-tip absolute top-0.5 right-0.5 flex size-6 cursor-pointer items-center justify-center leading-none"
-          >
-            {"×"}
-          </button>
-          <p>{MESSAGE}</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {LINKS.map((link) => (
-              <WinButton
-                key={link.href}
-                href={link.href}
-                className="pixel uppercase"
-              >
-                {link.label}
-              </WinButton>
-            ))}
-          </div>
-
-          <span
-            aria-hidden="true"
-            className="border-l-ink absolute -right-3.25 bottom-3 h-0 w-0 border-y-[7px] border-l-13 border-y-transparent"
-          />
-          <span
-            aria-hidden="true"
-            className="border-l-win-tip absolute -right-2.75 bottom-3.25 h-0 w-0 border-y-[6px] border-l-11 border-y-transparent"
-          />
+          ×
+        </button>
+        <p>{MESSAGE}</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {LINKS.map((link) => (
+            <WinButton
+              key={link.href}
+              href={link.href}
+              className="pixel uppercase"
+            >
+              {link.label}
+            </WinButton>
+          ))}
         </div>
-      ) : null}
-      <button
+
+        <span
+          aria-hidden="true"
+          className="border-l-ink absolute -right-3.25 bottom-3 h-0 w-0 border-y-[7px] border-l-13 border-y-transparent"
+        />
+        <span
+          aria-hidden="true"
+          className="border-l-win-tip absolute -right-2.75 bottom-3.25 h-0 w-0 border-y-[6px] border-l-11 border-y-transparent"
+        />
+      </Collapsible.Content>
+
+      <Collapsible.Trigger
         ref={figureRef}
-        type="button"
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}
-        aria-controls={open ? balloonId : undefined}
         aria-label="Message from Sidd's helper"
         className="group shrink-0 cursor-pointer"
       >
         <HelperFigure />
-      </button>
-    </div>
+      </Collapsible.Trigger>
+    </Collapsible.Root>
   );
 }

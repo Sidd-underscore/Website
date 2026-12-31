@@ -1,5 +1,6 @@
 "use client";
 
+import { RadioGroup } from "radix-ui";
 import { useState } from "react";
 import { flushSync } from "react-dom";
 import { cn } from "@/lib/utils";
@@ -8,7 +9,12 @@ import { Toolbar } from "@/components/site/section";
 import { Label } from "@/components/site/text";
 import { KEY_LIFT, TextButton } from "@/components/ui/button";
 import { PixelIcon } from "@/components/ui/pixel-icon";
-import { DropMenu, MenuItem, MenuSeparator } from "@/components/ui/drop-menu";
+import {
+  Menu,
+  MenuCheckbox,
+  MenuItem,
+  MenuSeparator,
+} from "@/components/ui/menu";
 
 const CHIP =
   "font-pixel text-caption flex cursor-pointer items-center gap-x-1.5 border-2 px-2 leading-[1.3] uppercase";
@@ -19,23 +25,33 @@ function toggleIn(list, value) {
     : [...list, value];
 }
 
-export function FilterKey({ pressed, color, onClick, children }) {
+export function ChoiceChips({ value, onChange, options, ...props }) {
   return (
-    <button
-      type="button"
-      aria-pressed={pressed}
-      onClick={onClick}
-      className={cn(
-        CHIP,
-        KEY_LIFT,
-        pressed
-          ? `${BORDER[color]} ${FIELD[color]}`
-          : "border-edge bg-ink text-paper hover:border-accent",
-      )}
+    <RadioGroup.Root
+      value={value}
+      onValueChange={onChange}
+      className="flex flex-wrap gap-2"
+      {...props}
     >
-      {pressed ? <PixelIcon name="check" /> : null}
-      {children}
-    </button>
+      {options.map(({ value: option, label, color }) => (
+        <RadioGroup.Item
+          key={option}
+          value={option}
+          className={cn(
+            CHIP,
+            KEY_LIFT,
+            option === value
+              ? `${BORDER[color]} ${FIELD[color]}`
+              : "border-edge bg-ink text-paper hover:border-accent",
+          )}
+        >
+          <RadioGroup.Indicator className="flex">
+            <PixelIcon name="check" />
+          </RadioGroup.Indicator>
+          {label}
+        </RadioGroup.Item>
+      ))}
+    </RadioGroup.Root>
   );
 }
 
@@ -61,46 +77,49 @@ export function useFilter(label, key, items, initial) {
 }
 
 function FilterMenu({ label, counts, selected, onChange }) {
-  const on = selected.length;
+  const active = selected.length > 0;
   return (
-    <DropMenu
-      label={label}
-      buttonClassName={(open) =>
-        cn(
-          CHIP,
-          on
-            ? "border-accent bg-ink text-accent"
-            : "border-edge bg-ink text-paper hover:border-accent",
-          open && "border-paper",
-        )
-      }
-      trigger={(open) => (
-        <>
+    <Menu
+      trigger={
+        <button
+          type="button"
+          className={cn(
+            CHIP,
+            "group data-[state=open]:border-paper",
+            active
+              ? "border-accent bg-ink text-accent"
+              : "border-edge bg-ink text-paper hover:border-accent",
+          )}
+        >
           {label}
-          <span aria-hidden="true">{open ? "\u25b4" : "\u25be"}</span>
-        </>
-      )}
+          <span
+            aria-hidden="true"
+            className="group-data-[state=open]:rotate-180"
+          >
+            ▾
+          </span>
+        </button>
+      }
     >
       {Object.entries(counts).map(([value, count]) => (
-        <MenuItem
+        <MenuCheckbox
           key={value}
-          role="menuitemcheckbox"
           checked={selected.includes(value)}
           detail={count}
-          onSelect={() => onChange(toggleIn(selected, value))}
+          onChange={() => onChange(toggleIn(selected, value))}
         >
           {value}
-        </MenuItem>
+        </MenuCheckbox>
       ))}
-      {on ? (
+      {active ? (
         <>
           <MenuSeparator />
-          <MenuItem closes onSelect={() => onChange([])}>
+          <MenuItem onSelect={() => onChange([])}>
             Clear {label.toLowerCase()}
           </MenuItem>
         </>
       ) : null}
-    </DropMenu>
+    </Menu>
   );
 }
 

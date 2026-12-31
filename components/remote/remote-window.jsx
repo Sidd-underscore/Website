@@ -1,4 +1,5 @@
 import NextLink from "next/link";
+import { Dialog } from "radix-ui";
 import { cn } from "@/lib/utils";
 import { CheckMark } from "@/components/ui/check-mark";
 import { PixelIcon } from "@/components/ui/pixel-icon";
@@ -6,6 +7,7 @@ import { WinButton } from "@/components/ui/win-button";
 import {
   TitleBar,
   TitleBox,
+  TitleButton,
   WIN_PANEL,
   WinWell,
 } from "@/components/ui/win-frame";
@@ -109,15 +111,13 @@ export function RemoteWindow({
   keyboardEnabled,
   showKeypad,
   className,
-  onClose,
   onVisit,
   onDigit,
   onClear,
   onKeyboardToggle,
 }) {
   return (
-    <section
-      aria-labelledby="remote-directory-title"
+    <div
       className={cn(
         WIN_PANEL,
         "motion-safe:animate-wipe-down pointer-events-auto absolute overflow-y-auto p-0.5",
@@ -129,27 +129,28 @@ export function RemoteWindow({
         className="py-1 pr-1"
         boxes={
           <>
-            <TitleBox onClick={onClose}>
-              <span className="sr-only">Put the remote down</span>
-              <span aria-hidden="true">_</span>
-            </TitleBox>
+            <Dialog.Close asChild>
+              <TitleButton>
+                <span className="sr-only">Put the remote down</span>
+                <span aria-hidden="true">_</span>
+              </TitleButton>
+            </Dialog.Close>
             <TitleBox className="text-win-shade">□</TitleBox>
-            <TitleBox onClick={onClose}>
-              <PixelIcon
-                name="close"
-                label="Close, put the remote down"
-                className="text-base"
-              />
-            </TitleBox>
+            <Dialog.Close asChild>
+              <TitleButton>
+                <PixelIcon
+                  name="close"
+                  label="Close, put the remote down"
+                  className="text-base"
+                />
+              </TitleButton>
+            </Dialog.Close>
           </>
         }
       >
-        <h2
-          id="remote-directory-title"
-          className="min-w-0 flex-1 truncate uppercase"
-        >
+        <Dialog.Title className="min-w-0 flex-1 truncate uppercase">
           Remote
-        </h2>
+        </Dialog.Title>
       </TitleBar>
 
       <p className="pixel text-ink mx-1 mt-1">Directory:</p>
@@ -163,6 +164,6 @@ export function RemoteWindow({
           {searching === null ? `P${currentNumber}` : "TUNING"}
         </WinWell>
       </div>
-    </section>
+    </div>
   );
 }
